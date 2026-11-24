@@ -7,6 +7,7 @@
   const story = wrap.querySelector('.story');
   const paper = story.querySelector('.story__paper');
   const fig = hero.querySelector('.world--wildlife .world__fig');
+  const hello = hero.querySelector('.hero__hello');
   const btn = { gam: hero.querySelector('.choice--gaming'), eco: hero.querySelector('.choice--wildlife') };
 
   const mqPhone = matchMedia('(max-width: 700px)');
@@ -135,9 +136,10 @@
     aim((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1);
     if (e.target.closest('.story, .choice') || e.clientY > r.bottom) return;
     const x = e.clientX - r.left, y = e.clientY - r.top, p = x / r.width * 100;
-    // over Emilie herself (her body, not her outstretched arms): back to neutral
-    const fx = fig.offsetLeft, fw = fig.offsetWidth;
-    if (x > fx + fw * .3 && x < fx + fw * .7 && y > fig.offsetTop) { setSide('none'); return; }
+    // over Emilie herself (her body, not her outstretched arms) or her tagline: back to neutral
+    const fx = fig.offsetLeft, fw = fig.offsetWidth, t = hello.getBoundingClientRect();
+    const overHello = e.clientX >= t.left && e.clientX <= t.right && e.clientY >= t.top && e.clientY <= t.bottom;
+    if (overHello || (x > fx + fw * .3 && x < fx + fw * .7 && y > Math.min(fig.offsetTop, t.bottom - r.top))) { setSide('none'); return; }
     if (side === 'none') setSide(p < 50 ? 'gam' : 'eco');
     else if (side === 'gam' && p > seam + 2) setSide('eco');
     else if (side === 'eco' && p < seam - 2) setSide('gam');
