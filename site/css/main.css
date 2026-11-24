@@ -276,19 +276,19 @@ img { display: block; }
 @media (max-width: 700px) {
   .hero {
     --h: min(clamp(440px, 70svh, 600px), max(280px, 100svh - 64px));
-    --lf: clamp(20px, 6.6vw, 26px);
+    --lf: clamp(18px, 5.2vw, 22px);
     --tf: 24px;
-    /* the tagline fits between the labels and her head, so she shrinks rather than collides:
-       labels end at about 14px + --lf + 28px padding + 10px (tilt and shadow); the tagline starts
-       10px below that (4px of it is its own tilt), is 46px tall and sits 12px above her head */
-    --fh: min(80cqh, 96cqw / 1.1587, (100cqh - 124px - var(--lf)) / .975);
+    /* room for the tagline above her head: 14px from the top, 4px of tilt, 46px tall, 12px gap */
+    --fh: min(80cqh, 96cqw / 1.1587, (100cqh - 76px) / .975);
   }
   .hero__hello { bottom: calc(var(--fh) * .975 + 12px); }
   .hero__hello-paper { padding: 10px 18px 12px; }
-  .choice { top: 14px; }
-  .choice--gaming { right: calc(50% + 5px); }
-  .choice--wildlife { left: calc(50% + 5px); }
-  .choice__paper { min-height: 0; padding: 13px clamp(16px, 5vw, 26px) 15px; }
+  /* labels side by side at her hands, near the bottom (Thomas, 25 Nov): too wide for her
+     fingertips on a phone, so they sit over her hands, clear of the bottom edge */
+  .choice { top: min(calc(100cqh - .13 * var(--fh) - 30px), calc(100cqh - var(--lf) - 28px - 26px)); }
+  .choice--gaming { right: auto; left: 8px; }
+  .choice--wildlife { left: auto; right: 8px; }
+  .choice__paper { min-height: 0; padding: 11px clamp(12px, 3.5vw, 18px) 13px; }
 }
 
 /* ---------- reduced motion: no parallax, no animated transitions ---------- */

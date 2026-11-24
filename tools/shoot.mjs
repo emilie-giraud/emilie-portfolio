@@ -186,8 +186,9 @@ const CHECKS = `(() => {
   // her head: top 30% of the figure box, middle 50% of its width
   const head = { left: f.left + f.width * .25, right: f.right - f.width * .25, top: f.top, bottom: f.top + f.height * .3 };
   if (hit(gam, head) || hit(eco, head)) issues.push('a label covers her head');
-  const torso = { left: f.left + f.width * .3, right: f.right - f.width * .3, top: f.top, bottom: f.bottom };
-  if (hit(gam, torso) || hit(eco, torso)) issues.push('a label covers her body');
+  // phone: the labels sit over her hands at hip height, so only her upper body (above her waist, 70%) must stay clear
+  const torso = { left: f.left + f.width * .3, right: f.right - f.width * .3, top: f.top, bottom: phone ? f.top + f.height * .7 : f.bottom };
+  if (hit(gam, torso) || hit(eco, torso)) issues.push(phone ? 'a label covers her upper body' : 'a label covers her body');
   if (!phone) {
     // fingertips: the label's inner edge sits 2-22% of the figure width inside the figure box (hand to wrist)
     const gIn = (gam.right - f.left) / f.width, eIn = (f.right - eco.left) / f.width;
@@ -214,7 +215,6 @@ const CHECKS = `(() => {
   else if (helloInk.top < hero.top + 10) issues.push('tagline too close to the top: ' + (helloInk.top - hero.top).toFixed(1) + 'px');
   if (tagGap < (phone ? 11.5 : 19.5)) issues.push('tagline too close to her head: ' + tagGap.toFixed(1) + 'px');
   if (hit(helloInk, gam) || hit(helloInk, eco)) issues.push('tagline overlaps a label');
-  if (phone && helloInk.top < Math.max(gam.bottom, eco.bottom) + 10) issues.push('tagline less than 10px under the labels: ' + (helloInk.top - Math.max(gam.bottom, eco.bottom)).toFixed(1) + 'px');
   const tagOff = (helloBox.left + helloBox.width / 2) - (f.left + f.width / 2);
   if (Math.abs(tagOff) > 4) issues.push('tagline off-centre by ' + tagOff.toFixed(1) + 'px');
   const tagShown = +getComputedStyle(document.querySelector('.hero__hello')).opacity > .5;
@@ -349,8 +349,8 @@ const md = [
   `Generated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} by \`node tools/shoot.mjs ${SPRINT}\`.`, '',
   `**Automatic checks:** ${bad.length ? `${bad.length} problem state(s), listed below.` : 'no problems found in any state.'}`, '',
   'Files: `<device>-1-neutral.png`, `-2-gaming.png`, `-3-wildlife.png`. Phones are full-page shots (text under the hero). `mock-*` = the approved mock at the same size. `extra-*` = menu, reduced motion, keyboard, no JavaScript.', '',
-  'Checks per state: no horizontal scroll · figure flush on the bottom edge · labels fully visible (with room for the hover tilt), not overlapping each other or her head · labels on her hands (desktop/tablet), never on her body · text sheet inside the hero, clear of both labels, her body and the tagline, opposite the chosen world.', '',
-  'Sprint 2 checks: tagline inside the hero, at least 20px above her head (12px on phone), clear of the labels (10px under them on phone), centred on her within 4px · every nav item’s ink centred on the bar (32px) within 1.5px · "Let’s connect" on one line · Purpose tags inside the band, no line starting with "," or ".". Extra files: `extra-*-nav-2x.png`, `extra-*-purpose.png`, `mock-*-4-purpose.png`.', '',
+  'Checks per state: no horizontal scroll · figure flush on the bottom edge · labels fully visible (with room for the hover tilt), not overlapping each other or her head · labels on her hands (desktop/tablet), never on her body (phone: never above her hips) · text sheet inside the hero, clear of both labels, her body and the tagline, opposite the chosen world.', '',
+  'Sprint 2 checks: tagline inside the hero, at least 20px above her head (12px on phone), clear of the labels, centred on her within 4px · every nav item’s ink centred on the bar (32px) within 1.5px · "Let’s connect" on one line · Purpose tags inside the band, no line starting with "," or ".". Extra files: `extra-*-nav-2x.png`, `extra-*-purpose.png`, `mock-*-4-purpose.png`.', '',
   '| Screen | State | Text | Seam | Parallax | Figure | Tagline gap | Purpose lines | Sheet | Problems |',
   '|---|---|---|---|---|---|---|---|---|---|',
   ...rows.map(r => `| ${r.name} | ${r.state} | ${r.mode}${r.compact ? ' (16px)' : ''} | ${r.x} | ${r.pa === '0' || !r.hover ? 'off' : 'on'} | ${r.fig.w}×${r.fig.h} | ${r.tagShown ? r.tagGap + 'px' : 'faded'} | ${r.lines} | ${r.sheet ? `${Math.round(r.sheet.width)}×${Math.round(r.sheet.height)}` : '–'} | ${r.issues.join('; ') || 'none'} |`),
