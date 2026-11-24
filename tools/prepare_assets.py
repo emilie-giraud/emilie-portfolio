@@ -7,6 +7,8 @@ What it produces (into --out, default ./site/assets/hero):
   fig-gaming-{700,1374}.webp         Emilie cut-out, colour-matched to the gaming scene, papercut border
   fig-wildlife-{700,1374}.webp       same, colour-matched to the wildlife scene
 (the number is the width for backgrounds, the height for figures)
+And into --brand-out (default ./site/assets/brand):
+  sticker-bear.webp                  nav logo sticker: trimmed to its alpha bbox, 240px long side
 
 These are the same treatments used in the approved prototype (reference/prototype). Emilie's face
 is never redrawn: only a light colour shift towards the scene, a light wrap on her edge, and a
@@ -30,7 +32,9 @@ p = argparse.ArgumentParser()
 p.add_argument("--cutout", default=ROOT / "emilie_transparent.png")
 p.add_argument("--gaming", default=ROOT / "backgrounds" / "v3-paper-gamer-hub-HA3.png")
 p.add_argument("--wildlife", default=ROOT / "backgrounds" / "v4-wallabies.png")
+p.add_argument("--bear", default=ROOT / "sticker_bear.png")
 p.add_argument("--out", default=Path(__file__).resolve().parents[1] / "site" / "assets" / "hero")
+p.add_argument("--brand-out", default=Path(__file__).resolve().parents[1] / "site" / "assets" / "brand")
 args = p.parse_args()
 out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
@@ -115,6 +119,16 @@ x0, y0, x1, y1 = WILDLIFE_CROP
 wild = wild.crop((int(W * x0), int(H * y0), int(W * x1), int(H * y1)))
 save_bg(wild, "bg-wildlife")
 save_fig(blend_figure(wild), "fig-wildlife")
+
+# Nav logo sticker: trim the transparent margin, 240px on the long side
+brand = Path(args.brand_out)
+brand.mkdir(parents=True, exist_ok=True)
+bear = Image.open(args.bear).convert("RGBA")
+bear = bear.crop(bear.getchannel("A").getbbox())
+k = 240 / max(bear.size)
+bear = bear.resize((round(bear.width * k), round(bear.height * k)), Image.LANCZOS)
+bear.save(brand / "sticker-bear.webp", "WEBP", quality=90)
+print(f"Sticker: sticker-bear.webp {bear.width}x{bear.height}")
 
 print("Wrote", *sorted(x.name for x in out.glob("*.webp")))
 print(f"Figure: {fg.width}x{fg.height} -> CSS --fig-ratio: {fg.width / fg.height:.4f}  (width / height)")

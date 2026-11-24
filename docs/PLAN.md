@@ -122,3 +122,65 @@ Review: `node tools/shoot.mjs sprint-N/pass-N` → `screenshots/sprint-N/pass-N/
 ## Sprint 1, pass 3 (Thomas's review)
 - Gaming? label: the shadow no longer shifts 1px when selected (mock CSS did 5×4 → 6×5px; read as a jump). Same as Wildlife?, which only changes colour.
 - Labels raised 14px; they always keep ~34px below them so the hover tilt/scale and shadow are never cut by the hero's bottom edge (checked in tools/shoot.mjs). Review set: `screenshots/sprint-1/pass-3/`.
+
+---
+
+# Sprint 2 — nav refresh, hero tagline, Purpose banner
+
+Spec (scope and exact values): `docs/SPRINT_2_SPEC.md` (S2.1–S2.7). Why: `docs/CHANGES-v2.md`. Mock: `reference/prototype/` (v2). Stack and architecture unchanged (ADR 0004; positions in CSS from `--fh`/`--fw`, no JS measuring for layout).
+
+## S2-1. What changes, file by file
+| File | Change |
+|---|---|
+| `tools/prepare_assets.py` | New bear step: `../sticker_bear.png` → trim to alpha bbox → 240px long side → `site/assets/brand/sticker-bear.webp` (q90). Run with `py tools/prepare_assets.py` (`python` isn't on PATH on this machine). Hero outputs are regenerated identically. |
+| `site/index.html` | Nav: logo = sticker `<img alt="" width height>` + "emilie."; "Let’s connect" (no ↗) moved out of the `<ul>` into the bar, between the links and Menu; Instrument Serif preload removed. Hero: `<p class="hero__hello">` tagline after the figures (`<!-- NEEDS EMILIE APPROVAL -->`). New `<section id="purpose" aria-label="Purpose">` after `.hero-wrap`, copy verbatim, tags + `nowrap` groups for "communications," and "environmental restoration.". |
+| `site/css/main.css` | Nav (S2.1–S2.3), `--fh` 86→80% and phone hero height (S2.4), tagline (S2.5), Purpose band (S2.6), new torn shapes as custom properties, Instrument Serif `@font-face` removed, reduced-motion list extended (sticker, tag, key-term tags). |
+| `site/js/hero.js` | Hover rule only: the neutral "over Emilie" zone extends up to the tagline's top. Nothing positions the tagline. |
+| `site/js/nav.js` | Small fix: opening the phone menu moves focus to its first link (the panel's links come before the Menu button in the page order). |
+| `site/fonts/` | Delete `instrument-serif-400.woff2` + `OFL-Instrument-Serif.txt` (only `main.css` and the preload use them). |
+| `tools/shoot.mjs` | New checks + extra shots (S2-5); mock's settings key is now `emilieHeroV2b`. |
+
+## S2-2. Tagline position in CSS (no JS)
+Her hair starts 2.5% down the figure, so head top = `100cqh − .975·--fh`. The tagline is `position:absolute; left:50%; translate:-50% …` (centred on the figure, which is centred on the hero) with `bottom: calc(var(--fh) * .975 + 22px)` (12px on phone), and the same parallax `translate` as the figure.
+Its height is known in CSS: font size + padding (31px desktop, 22px phone) plus a few px for the −2° tilt and the 4px shadow. That gives two new caps on `--fh`, so she shrinks instead of colliding:
+- desktop/tablet: tagline top ≥ 14px → `--fh ≤ (100cqh − 14px − tagline height − 22px) / .975`;
+- phone: tagline top ≥ label bottom + 10px (labels at top 14px, height from `--lf` + padding) → replaces today's `100cqh − 84px` cap.
+`text`-width isn't needed for any of this. Desktop 1440×900 today: `--fh` is limited by 80cqh, so nothing shrinks; the caps only bite on short screens (e.g. 1280×720, phones held sideways).
+
+## S2-3. Torn edges
+Same seeded generator as the mock (`rough(a, n, m)` and `roughTB(a, n)`), run once in Node and pasted as custom properties, like sprint 1: `--torn-cta` (5px), `--torn-hello` (5px), `--torn-term-1…5` (2.5px, 16×4 points, one per tag so they don't look identical), `--torn-band` / `--torn-under` (16px, 60 points, top and bottom only). I'll replay the mock's call order so the shapes match the mock's.
+
+## S2-4. Behaviour and accessibility
+- Tab order: logo → links → Let’s connect → (Menu, phone) → Gaming? → Wildlife? → (Purpose has no focusable items).
+- "Let’s connect" stays visible at every width and never wraps; the menu panel no longer contains it.
+- Tagline: `pointer-events:none`, visible without JS, moves with the parallax, no motion with reduced motion. The existing hidden `<h1>` stays.
+- Purpose: tag hover lift `translateY(-3px)`, off with reduced motion; no heading (labelled by `aria-label`), lands from the nav's "Purpose" link.
+- Phone space under the hero (Thomas, 25 Nov): **no reserve.** With nothing tapped only the prompt shows, so the Purpose banner follows right under it; tapping grows the space and the banner moves down. The `min-height: 230px` on the text under the hero is removed (phone, and the "below" mode on tablets).
+
+## S2-5. Verification (`node tools/shoot.mjs sprint-2/pass-1`)
+New automatic checks, per state:
+- tagline inside the hero; ≥20px above her head on desktop, ≥12px on phone; clear of both labels; centred on the figure ±4px;
+- nav: each item's **ink** centre within ±1.5px of 32px. Measured in the page: text ink via `measureText` (actual glyph ascent/descent from the baseline), sticker via its alpha bbox (the asset is trimmed, so box ≈ art), tag via the paper's box;
+- Purpose: no horizontal scroll 360–2560, no line starts with "," or "." (checked with text line boxes);
+- "Let’s connect" on one line at every size.
+New shots: Purpose desktop + phone, nav at 2× (1440 and 390). Mock shots updated to v2. Then compare with `reference/screenshots/` (desktop 1, 2, 3, 4, 6; mobile 1, 2, 3, 4), keyboard pass, reduced motion, no-JS, and every visible word against `../content.md`.
+
+## S2-6. Tasks (one commit each)
+1. Assets: bear in `prepare_assets.py`, run it, commit `site/assets/brand/`.
+2. Fonts: drop Instrument Serif (preload, `@font-face`, files).
+3. Nav markup + CSS: logo, Let’s connect tag, optical alignment, phone row; nav.js focus fix.
+4. Hero: `--fh` 80%, phone hero height, tagline markup + CSS + `--fh` caps; hero.js hover zone.
+5. Purpose section markup + CSS; remove the 230px reserve under the hero.
+6. `shoot.mjs`: new checks and shots; run `sprint-2/pass-1`; fix what it finds.
+7. Build notes here, `CONTEXT.md` only if names change, report with the Emilie list.
+
+Commits include only my files. The v2 handoff files (docs, mock, reference screenshots, `CONTEXT.md`, `HERO_SPEC.md`) stay uncommitted as Thomas asked; if `CONTEXT.md` needs an edit I'll make it and leave it uncommitted with the rest.
+
+## S2-7. Copy not in content.md (for Emilie)
+- "Hi, I’m Emilie!" (tagline): new.
+- "Let’s connect" without the ↗: Thomas's styling choice.
+- Carried over: "Gaming?" / "Wildlife?", the phone prompt "Gaming or wildlife? Pick one above.", the page title "Emilie Giraud", "Menu".
+
+## S2-8. Open risks
+- The tagline's height in the `--fh` caps is computed from font size + padding; if the Dela font fails to load, the fallback (Impact) is a little taller. The shoot checks will catch any overlap with real fonts.
+- "Ink" alignment can only be measured approximately in the page (text metrics, not pixels); the 2× nav screenshots are the visual check against the reference.
