@@ -135,7 +135,6 @@ img { display: block; }
 .choice--wildlife { left: min(calc(50cqw + .445 * var(--fw)), calc(100cqw - 12px - var(--lw))); transform: rotate(3deg); filter: drop-shadow(5px 4px 0 var(--forest)); }
 .choice--gaming .choice__paper { background: var(--gaming); color: var(--gaming-ink); clip-path: var(--torn-gaming); }
 .choice--wildlife .choice__paper { background: var(--wildlife); color: var(--forest); clip-path: var(--torn-wildlife); }
-.choice--gaming[aria-pressed="true"] { filter: drop-shadow(6px 5px 0 var(--gaming-ink)); }
 .choice--gaming[aria-pressed="true"] .choice__paper { background: var(--gaming-deep); color: var(--gaming-paper); }
 .choice--wildlife[aria-pressed="true"] { filter: drop-shadow(5px 4px 0 var(--wildlife)); }
 .choice--wildlife[aria-pressed="true"] .choice__paper { background: var(--forest); color: var(--paper); }

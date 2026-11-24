@@ -118,3 +118,4 @@ Review: `node tools/shoot.mjs sprint-N` → `screenshots/sprint-N/` (14 screen s
 - Mid-size screens (≈700–1000px): she keeps her height; the labels slide further onto her hands (up to the wrist, never her body) before she shrinks. iPad portrait: figure 404 → 552px wide.
 - Label width estimate corrected (widest is "Gaming?" tilted: 60px padding + 5.4× font size).
 - Review set: `screenshots/sprint-2/` (16 sizes incl. 720×900 and 860×1000).
+- Gaming? label: the shadow no longer shifts 1px when selected (mock CSS did 5×4 → 6×5px; read as a jump). Same as Wildlife?, which only changes colour.
