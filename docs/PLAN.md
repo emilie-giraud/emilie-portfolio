@@ -119,3 +119,4 @@ Review: `node tools/shoot.mjs sprint-N` → `screenshots/sprint-N/` (14 screen s
 - Label width estimate corrected (widest is "Gaming?" tilted: 60px padding + 5.4× font size).
 - Review set: `screenshots/sprint-2/` (16 sizes incl. 720×900 and 860×1000).
 - Gaming? label: the shadow no longer shifts 1px when selected (mock CSS did 5×4 → 6×5px; read as a jump). Same as Wildlife?, which only changes colour.
+- Labels raised 14px; they always keep ~34px below them so the hover tilt/scale and shadow are never cut by the hero's bottom edge (checked in tools/shoot.mjs). Review set: screenshots/sprint-3/.

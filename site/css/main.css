@@ -117,8 +117,9 @@ img { display: block; }
 /* ---------- choice labels ---------- */
 .choice {
   position: absolute; z-index: 6;
-  /* at 87% of her height (her hands), but never touching the hero's bottom edge */
-  top: min(calc(100cqh - .13 * var(--fh) - 22px), calc(100cqh - var(--lf) - 35px - 16px));
+  /* at her hands (87% of her height), raised 14px from the mock; always leaves ~34px below
+     so the hover tilt + scale and the shadow are never cut by the hero's bottom edge */
+  top: min(calc(100cqh - .13 * var(--fh) - 36px), calc(100cqh - var(--lf) - 35px - 34px));
   padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;
   translate: calc(var(--mx) * 10px * var(--pa)) calc((var(--my) + 1) * 3px * var(--pa));
   transition: transform .2s, filter .2s;

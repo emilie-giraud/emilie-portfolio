@@ -119,6 +119,7 @@ const CHECKS = `(() => {
   for (const [n, b] of [['Gaming?', gam], ['Wildlife?', eco]]) {
     if (b.left < hero.left + 4 || b.right > hero.right - 4) issues.push(n + ' label cut off at the side');
     if (b.top < hero.top || b.bottom > hero.bottom) issues.push(n + ' label cut off top/bottom');
+    else if (b.bottom > hero.bottom - 16) issues.push(n + ' label too close to the bottom: hover tilt would be cut');
   }
   if (hit(gam, eco, 2)) issues.push('labels overlap each other');
   const phone = matchMedia('(max-width: 700px)').matches;
@@ -214,7 +215,7 @@ const md = [
   `Generated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} by \`node tools/shoot.mjs ${SPRINT}\`.`, '',
   `**Automatic checks:** ${bad.length ? `${bad.length} problem state(s), listed below.` : 'no problems found in any state.'}`, '',
   'Files: `<device>-1-neutral.png`, `-2-gaming.png`, `-3-wildlife.png`. Phones are full-page shots (text under the hero). `mock-*` = the approved mock at the same size. `extra-*` = menu, reduced motion, keyboard, no JavaScript.', '',
-  'Checks per state: no horizontal scroll · figure flush on the bottom edge · labels fully visible, not overlapping each other or her head · labels on her hands (desktop/tablet), never on her body · text sheet inside the hero, clear of both labels and her body, opposite the chosen world.', '',
+  'Checks per state: no horizontal scroll · figure flush on the bottom edge · labels fully visible (with room for the hover tilt), not overlapping each other or her head · labels on her hands (desktop/tablet), never on her body · text sheet inside the hero, clear of both labels and her body, opposite the chosen world.', '',
   '| Screen | State | Text | Seam | Parallax | Figure | Sheet | Problems |',
   '|---|---|---|---|---|---|---|---|',
   ...rows.map(r => `| ${r.name} | ${r.state} | ${r.mode}${r.compact ? ' (16px)' : ''} | ${r.x} | ${r.pa === '0' || !r.hover ? 'off' : 'on'} | ${r.fig.w}×${r.fig.h} | ${r.sheet ? `${Math.round(r.sheet.width)}×${Math.round(r.sheet.height)}` : '–'} | ${r.issues.join('; ') || 'none'} |`),
