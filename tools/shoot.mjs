@@ -24,7 +24,9 @@ const VIEWPORTS = [
   ['phone-390x844', 390, 844, true],
   ['phone-430x932', 430, 932, true],
   ['phone-landscape-740x360', 740, 360, true],
+  ['small-window-720x900', 720, 900, false],
   ['tablet-768x1024', 768, 1024, true],
+  ['tablet-860x1000', 860, 1000, true],
   ['tablet-1024x768', 1024, 768, true],
   ['laptop-960x600', 960, 600, false],
   ['laptop-1024x640', 1024, 640, false],
@@ -123,11 +125,13 @@ const CHECKS = `(() => {
   // her head: top 30% of the figure box, middle 50% of its width
   const head = { left: f.left + f.width * .25, right: f.right - f.width * .25, top: f.top, bottom: f.top + f.height * .3 };
   if (hit(gam, head) || hit(eco, head)) issues.push('a label covers her head');
+  const torso = { left: f.left + f.width * .3, right: f.right - f.width * .3, top: f.top, bottom: f.bottom };
+  if (hit(gam, torso) || hit(eco, torso)) issues.push('a label covers her body');
   if (!phone) {
-    // fingertips: the label's inner edge should sit 2-9% of the figure width inside the figure box
+    // fingertips: the label's inner edge sits 2-22% of the figure width inside the figure box (hand to wrist)
     const gIn = (gam.right - f.left) / f.width, eIn = (f.right - eco.left) / f.width;
-    if (gIn < .02 || gIn > .09) issues.push('Gaming? label not at her fingertip (' + (gIn * 100).toFixed(1) + '%)');
-    if (eIn < .02 || eIn > .09) issues.push('Wildlife? label not at her fingertip (' + (eIn * 100).toFixed(1) + '%)');
+    if (gIn < .02 || gIn > .22) issues.push('Gaming? label not at her fingertip (' + (gIn * 100).toFixed(1) + '%)');
+    if (eIn < .02 || eIn > .22) issues.push('Wildlife? label not at her fingertip (' + (eIn * 100).toFixed(1) + '%)');
   }
   let sheet = null;
   if (mode === 'sheet' && story.classList.contains('is-on')) {
@@ -210,7 +214,7 @@ const md = [
   `Generated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} by \`node tools/shoot.mjs ${SPRINT}\`.`, '',
   `**Automatic checks:** ${bad.length ? `${bad.length} problem state(s), listed below.` : 'no problems found in any state.'}`, '',
   'Files: `<device>-1-neutral.png`, `-2-gaming.png`, `-3-wildlife.png`. Phones are full-page shots (text under the hero). `mock-*` = the approved mock at the same size. `extra-*` = menu, reduced motion, keyboard, no JavaScript.', '',
-  'Checks per state: no horizontal scroll · figure flush on the bottom edge · labels fully visible, not overlapping each other or her head · labels at her fingertips (desktop/tablet) · text sheet inside the hero, clear of both labels and her body, opposite the chosen world.', '',
+  'Checks per state: no horizontal scroll · figure flush on the bottom edge · labels fully visible, not overlapping each other or her head · labels on her hands (desktop/tablet), never on her body · text sheet inside the hero, clear of both labels and her body, opposite the chosen world.', '',
   '| Screen | State | Text | Seam | Parallax | Figure | Sheet | Problems |',
   '|---|---|---|---|---|---|---|---|',
   ...rows.map(r => `| ${r.name} | ${r.state} | ${r.mode}${r.compact ? ' (16px)' : ''} | ${r.x} | ${r.pa === '0' || !r.hover ? 'off' : 'on'} | ${r.fig.w}×${r.fig.h} | ${r.sheet ? `${Math.round(r.sheet.width)}×${Math.round(r.sheet.height)}` : '–'} | ${r.issues.join('; ') || 'none'} |`),

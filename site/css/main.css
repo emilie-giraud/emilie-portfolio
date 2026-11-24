@@ -72,11 +72,12 @@ img { display: block; }
   /* spec height, but never taller than the screen under the nav (phones held sideways) */
   --h: min(clamp(460px, 68svh, 700px), max(280px, 100svh - 64px));
   /* figure geometry. 1.1587 = figure width / height (printed by tools/prepare_assets.py).
-     Figure height: 86% of the hero, but never so wide that a label would leave the screen
-     (labels sit 0.445 figure-widths from the centre and are about --lw wide). */
+     Figure height: 86% of the hero. When space gets tight, the labels first slide inwards
+     over her hands (down to 0.3 figure-widths from the centre, i.e. covering hand and wrist);
+     only then does she shrink. --lw = widest label, measured. */
   --lf: clamp(26px, 2.7vw, 38px);
-  --lw: calc(var(--lf) * 7 + 8px);      /* widest label ("Wildlife?"), measured */
-  --fh: min(86cqh, 96cqw / 1.1587, (50cqw - var(--lw) - 14px) / .445 / 1.1587);
+  --lw: calc(var(--lf) * 5.4 + 66px);   /* widest label ("Gaming?", tilted), measured: 60px padding + text */
+  --fh: min(86cqh, 96cqw / 1.1587, (50cqw - var(--lw) - 12px) / .3 / 1.1587);
   --fw: calc(var(--fh) * 1.1587);
   position: relative;
   height: var(--h);
@@ -126,10 +127,12 @@ img { display: block; }
 .choice__paper {
   display: block; min-height: 56px; padding: 16px 30px 19px;
   font: 400 var(--lf)/1 "Dela Gothic One", Impact, sans-serif; white-space: nowrap;
+  transition: background-color .2s, color .2s;
 }
-/* the label's inner edge overlaps her fingertip by 3.5% of the figure width */
-.choice--gaming { right: calc(50cqw + .445 * var(--fw)); transform: rotate(-4deg); filter: drop-shadow(5px 4px 0 var(--gaming-ink)); }
-.choice--wildlife { left: calc(50cqw + .445 * var(--fw)); transform: rotate(3deg); filter: drop-shadow(5px 4px 0 var(--forest)); }
+/* the label's inner edge overlaps her fingertip by 3.5% of the figure width,
+   or more (up to her wrist) when the screen is too narrow for that */
+.choice--gaming { right: min(calc(50cqw + .445 * var(--fw)), calc(100cqw - 12px - var(--lw))); transform: rotate(-4deg); filter: drop-shadow(5px 4px 0 var(--gaming-ink)); }
+.choice--wildlife { left: min(calc(50cqw + .445 * var(--fw)), calc(100cqw - 12px - var(--lw))); transform: rotate(3deg); filter: drop-shadow(5px 4px 0 var(--forest)); }
 .choice--gaming .choice__paper { background: var(--gaming); color: var(--gaming-ink); clip-path: var(--torn-gaming); }
 .choice--wildlife .choice__paper { background: var(--wildlife); color: var(--forest); clip-path: var(--torn-wildlife); }
 .choice--gaming[aria-pressed="true"] { filter: drop-shadow(6px 5px 0 var(--gaming-ink)); }
