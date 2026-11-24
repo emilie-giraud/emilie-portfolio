@@ -184,3 +184,14 @@ Commits include only my files. The v2 handoff files (docs, mock, reference scree
 ## S2-8. Open risks
 - The tagline's height in the `--fh` caps is computed from font size + padding; if the Dela font fails to load, the fallback (Impact) is a little taller. The shoot checks will catch any overlap with real fonts.
 - "Ink" alignment can only be measured approximately in the page (text metrics, not pixels); the 2× nav screenshots are the visual check against the reference.
+
+## Build notes (sprint 2)
+Implemented as planned (S2.1–S2.7). Review: `node tools/shoot.mjs sprint-2/pass-1` → `screenshots/sprint-2/pass-1/` (no problems in any state). Additions and differences from the spec/mock:
+- **Text sheet vs tagline** (Thomas, 25 Nov). The sheet first tries to fit clear of the tagline (1280×720 and up). Where it can only fit by reaching over it (1024×768, 1024×640, 960×600), the tagline fades out (.3s) while that side is chosen and comes back in neutral. The mock just let the sheet cover the tagline.
+- **Nav bar 63px + 1px border = 64px**, as in the mock (sprint 1 had 64px + border = 65px). With that, every nav item's ink matches the mock within 1px on 2× screenshots (1440 and 390).
+- **Nav alignment check:** the spec's "ink centre within ±1.5px of 32px" can't be met as written. The approved mock's own wordmark ink centre is 30px (phone 29.3px), as in the spec's table (20.5–39). So the check compares build vs mock pixel by pixel (±1px; the tag by its centre, since its torn edge is random). Result: equal.
+- **Phone:** no reserved space under the hero (Thomas, 25 Nov); the Purpose banner follows the prompt.
+- **Purpose band:** `overflow-x: clip` so the tilted lime layer doesn't widen the page by 2–3px.
+- **At 360px** the last Purpose line ("environmental restoration.") is a few px wider than the band's text area at the spec's 26px minimum font size. It stays fully visible and inside the band, and the mock does the same. Not changed.
+- **Phone menu:** opening it from the keyboard moves focus to its first link (the links come before the Menu button in the page order); a tap doesn't.
+- Tab order checked automatically: desktop logo → 5 links → Let’s connect → Gaming? → Wildlife?; phone logo → Let’s connect → Menu → Gaming? → Wildlife? (both after "Skip to content").
