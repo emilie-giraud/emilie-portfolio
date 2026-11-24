@@ -1,0 +1,21 @@
+# Emilie Giraud — website
+
+Clean rebuild of Emilie's portfolio. So far: the nav and the homepage hero.
+
+## See it locally
+Double-click `site/index.html`, or for a proper local server:
+
+```
+python -m http.server 8000 -d site
+```
+then open http://localhost:8000
+
+## Put it online (GitHub Pages)
+Push this folder to a GitHub repository, then on GitHub: Settings > Pages > Source: **GitHub Actions**. Every push to `main` republishes `site/`.
+
+## Files
+- `site/` — the website itself (this is what gets published)
+- `tools/prepare_assets.py` — rebuilds the hero images from the originals in `..` (`python tools/prepare_assets.py`)
+- `tools/shoot.mjs` — takes the review screenshots into `screenshots/sprint-N/`
+- `CONTEXT.md`, `docs/` — shared language, spec, plan, decisions (ADRs)
+- `reference/` — the approved mock and its screenshots (reference only, not published)

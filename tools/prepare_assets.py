@@ -1,0 +1,106 @@
+"""
+Rebuild the hero image assets from the original files in C:\\Projects\\Emilie_Revamp.
+
+What it produces (into --out, default ./src/assets/hero):
+  bg-gaming.webp     gaming background (HA3), 2560 px wide, 16:9
+  bg-wildlife.webp   wildlife background (v4-wallabies), flipped + cropped, 2560 px wide (~2.2:1)
+  fig-gaming.webp    Emilie cut-out, colour-matched to the gaming scene, with papercut white border
+  fig-wildlife.webp  Emilie cut-out, colour-matched to the wildlife scene, with papercut white border
+
+These are the same treatments used in the approved prototype (reference/prototype). Emilie's face
+is never redrawn: only a light colour shift towards the scene, a light wrap on her edge, and a
+white cut-paper border. The border's padding is cropped at the bottom so she sits flush on the
+hero's bottom edge (no gap).
+
+Usage (from C:\\Projects\\Emilie_Revamp\\website):
+  pip install pillow numpy opencv-python-headless
+  python tools/prepare_assets.py
+"""
+import argparse
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parents[2]  # C:\Projects\Emilie_Revamp
+
+p = argparse.ArgumentParser()
+p.add_argument("--cutout", default=ROOT / "emilie_transparent.png")
+p.add_argument("--gaming", default=ROOT / "backgrounds" / "v3-paper-gamer-hub-HA3.png")
+p.add_argument("--wildlife", default=ROOT / "backgrounds" / "v4-wallabies.png")
+p.add_argument("--out", default=Path(__file__).resolve().parents[1] / "src" / "assets" / "hero")
+args = p.parse_args()
+out = Path(args.out)
+out.mkdir(parents=True, exist_ok=True)
+
+BG_W = 2560
+FIG_H = 1350          # exported figure height before the papercut border
+FIG_STAGE_H = 0.88    # figure height as a share of the scene height used for colour sampling
+PAPER_PAD = 24        # border padding added around the figure
+WILDLIFE_CROP = (0.04, 0.24, 0.98, 1.00)  # x0, y0, x1, y1 as fractions, applied AFTER the flip
+
+cut = Image.open(args.cutout).convert("RGBA")
+cut = cut.crop(cut.getbbox())
+fig = cut.resize((int(cut.width * FIG_H / cut.height), FIG_H), Image.LANCZOS)
+
+
+def scene_behind_figure(bg: Image.Image) -> np.ndarray:
+    """The part of the background Emilie stands in front of (centred, bottom-anchored)."""
+    W, H = bg.size
+    fw, fh = fig.size
+    sc = (H * FIG_STAGE_H) / fh
+    box = (int(W / 2 - fw * sc / 2), int(H - fh * sc), int(W / 2 + fw * sc / 2), H)
+    return np.asarray(bg.crop(box).resize((fw, fh), Image.LANCZOS)).astype(np.float32) / 255
+
+
+def blend_figure(bg: Image.Image, amount: float = 0.22) -> Image.Image:
+    B = scene_behind_figure(bg)
+    A = np.asarray(fig.getchannel("A")).astype(np.float32) / 255
+    F = np.asarray(fig.convert("RGB")).astype(np.float32) / 255
+    a8 = (A * 255).astype(np.uint8)
+    body = A > 0.5
+    ring = cv2.dilate(a8, np.ones((81, 81), np.uint8)) > 127
+    around = ring & ~body
+    bmean = B[around].mean(0) if around.any() else B.mean((0, 1))
+    fmean = F[body].mean(0)
+    # 1. gentle colour shift towards the scene + soft-light tint
+    F = F + (bmean - fmean) * amount * 0.6
+    t = bmean
+    soft = np.where(t < 0.5, F - (1 - 2 * t) * F * (1 - F), F + (2 * t - 1) * (np.sqrt(np.clip(F, 0, 1)) - F))
+    F = F * (1 - amount) + soft * amount
+    # 2. light wrap: blurred scene screened onto a thin edge band
+    Bb = cv2.GaussianBlur(B, (0, 0), 28)
+    inner = cv2.GaussianBlur(cv2.erode(a8, np.ones((9, 9), np.uint8)), (0, 0), 5).astype(np.float32) / 255
+    edge = np.clip(A - inner, 0, 1)[..., None] * 0.55
+    F = np.clip(1 - (1 - F) * (1 - Bb * edge), 0, 1)
+    # 3. papercut white border
+    Fp = np.pad(F, ((PAPER_PAD, PAPER_PAD), (PAPER_PAD, PAPER_PAD), (0, 0)))
+    Ap = np.pad(A, PAPER_PAD)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))
+    border = cv2.GaussianBlur(cv2.dilate((Ap * 255).astype(np.uint8), k), (0, 0), 1.1).astype(np.float32) / 255
+    paper = np.array([0.98, 0.97, 0.94])
+    C = Fp * Ap[..., None] + paper * (1 - Ap[..., None])
+    img = Image.fromarray((np.dstack([C, np.maximum(border, Ap)]) * 255).astype(np.uint8), "RGBA")
+    # 4. crop the bottom padding so she sits flush on the hero's bottom edge
+    return img.crop((0, 0, img.width, PAPER_PAD + FIG_H))
+
+
+def save_bg(img: Image.Image, name: str):
+    img.resize((BG_W, round(BG_W * img.height / img.width)), Image.LANCZOS).save(out / name, "WEBP", quality=88)
+
+
+# Gaming: as generated
+gaming = Image.open(args.gaming).convert("RGB")
+save_bg(gaming, "bg-gaming.webp")
+blend_figure(gaming).save(out / "fig-gaming.webp", "WEBP", quality=90)
+
+# Wildlife: flip so the wallabies sit on the wildlife (right) side, then crop out canopy
+wild = ImageOps.mirror(Image.open(args.wildlife).convert("RGB"))
+W, H = wild.size
+x0, y0, x1, y1 = WILDLIFE_CROP
+wild = wild.crop((int(W * x0), int(H * y0), int(W * x1), int(H * y1)))
+save_bg(wild, "bg-wildlife.webp")
+blend_figure(wild).save(out / "fig-wildlife.webp", "WEBP", quality=90)
+
+print("Wrote", *sorted(x.name for x in out.glob("*.webp")))
