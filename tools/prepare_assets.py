@@ -1,11 +1,12 @@
 """
 Rebuild the hero image assets from the original files in C:\\Projects\\Emilie_Revamp.
 
-What it produces (into --out, default ./src/assets/hero):
-  bg-gaming.webp     gaming background (HA3), 2560 px wide, 16:9
-  bg-wildlife.webp   wildlife background (v4-wallabies), flipped + cropped, 2560 px wide (~2.2:1)
-  fig-gaming.webp    Emilie cut-out, colour-matched to the gaming scene, with papercut white border
-  fig-wildlife.webp  Emilie cut-out, colour-matched to the wildlife scene, with papercut white border
+What it produces (into --out, default ./site/assets/hero):
+  bg-gaming-{1280,1920,2560}.webp    gaming background (HA3), 16:9
+  bg-wildlife-{1280,1920,2560}.webp  wildlife background (v4-wallabies), flipped + cropped (~2.2:1)
+  fig-gaming-{700,1374}.webp         Emilie cut-out, colour-matched to the gaming scene, papercut border
+  fig-wildlife-{700,1374}.webp       same, colour-matched to the wildlife scene
+(the number is the width for backgrounds, the height for figures)
 
 These are the same treatments used in the approved prototype (reference/prototype). Emilie's face
 is never redrawn: only a light colour shift towards the scene, a light wrap on her edge, and a
@@ -29,7 +30,7 @@ p = argparse.ArgumentParser()
 p.add_argument("--cutout", default=ROOT / "emilie_transparent.png")
 p.add_argument("--gaming", default=ROOT / "backgrounds" / "v3-paper-gamer-hub-HA3.png")
 p.add_argument("--wildlife", default=ROOT / "backgrounds" / "v4-wallabies.png")
-p.add_argument("--out", default=Path(__file__).resolve().parents[1] / "src" / "assets" / "hero")
+p.add_argument("--out", default=Path(__file__).resolve().parents[1] / "site" / "assets" / "hero")
 args = p.parse_args()
 out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
@@ -86,21 +87,35 @@ def blend_figure(bg: Image.Image, amount: float = 0.22) -> Image.Image:
     return img.crop((0, 0, img.width, PAPER_PAD + FIG_H))
 
 
+BG_WIDTHS = (1280, 1920, BG_W)
+FIG_HEIGHTS = (700,)  # plus the full size (PAPER_PAD + FIG_H)
+
+
 def save_bg(img: Image.Image, name: str):
-    img.resize((BG_W, round(BG_W * img.height / img.width)), Image.LANCZOS).save(out / name, "WEBP", quality=88)
+    for w in BG_WIDTHS:
+        img.resize((w, round(w * img.height / img.width)), Image.LANCZOS).save(out / f"{name}-{w}.webp", "WEBP", quality=88 if w == BG_W else 84)
+
+
+def save_fig(img: Image.Image, name: str):
+    img.save(out / f"{name}-{img.height}.webp", "WEBP", quality=90)
+    for h in FIG_HEIGHTS:
+        img.resize((round(h * img.width / img.height), h), Image.LANCZOS).save(out / f"{name}-{h}.webp", "WEBP", quality=88)
 
 
 # Gaming: as generated
 gaming = Image.open(args.gaming).convert("RGB")
-save_bg(gaming, "bg-gaming.webp")
-blend_figure(gaming).save(out / "fig-gaming.webp", "WEBP", quality=90)
+save_bg(gaming, "bg-gaming")
+fg = blend_figure(gaming)
+save_fig(fg, "fig-gaming")
 
 # Wildlife: flip so the wallabies sit on the wildlife (right) side, then crop out canopy
 wild = ImageOps.mirror(Image.open(args.wildlife).convert("RGB"))
 W, H = wild.size
 x0, y0, x1, y1 = WILDLIFE_CROP
 wild = wild.crop((int(W * x0), int(H * y0), int(W * x1), int(H * y1)))
-save_bg(wild, "bg-wildlife.webp")
-blend_figure(wild).save(out / "fig-wildlife.webp", "WEBP", quality=90)
+save_bg(wild, "bg-wildlife")
+save_fig(blend_figure(wild), "fig-wildlife")
 
 print("Wrote", *sorted(x.name for x in out.glob("*.webp")))
+print(f"Figure: {fg.width}x{fg.height} -> CSS --fig-ratio: {fg.width / fg.height:.4f}  (width / height)")
+print(f"Gaming bg ratio {gaming.width / gaming.height:.4f}, wildlife bg ratio {wild.width / wild.height:.4f}")
