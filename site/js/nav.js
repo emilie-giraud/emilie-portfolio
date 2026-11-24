@@ -8,7 +8,12 @@
     list.classList.toggle('is-open', open);
     button.setAttribute('aria-expanded', String(open));
   };
-  button.addEventListener('click', () => set(!isOpen()));
+  button.addEventListener('click', e => {
+    set(!isOpen());
+    // opened from the keyboard: the panel's links come before the button in the page order,
+    // so take focus to them (not on tap/click, where a focus ring would just be noise)
+    if (isOpen() && e.detail === 0) list.querySelector('a').focus();
+  });
   list.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
   document.addEventListener('click', e => { if (isOpen() && !e.target.closest('.nav')) set(false); });
   document.addEventListener('keydown', e => {
