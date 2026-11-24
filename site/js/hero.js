@@ -33,8 +33,8 @@
 
   /* ---------- text sheet geometry ---------- */
   // Where the sheet for side s would go, or null if it can't fit without touching
-  // her, the label on that side, or the hero edges.
-  function sheetBox(s) {
+  // her, the label on that side, the tagline (unless overTag) or the hero edges.
+  function sheetBox(s, overTag = false) {
     const W = hero.clientWidth, H = hero.clientHeight;
     const regW = W * (100 - GROW) / 100;
     const regL = s === 'gam' ? W - regW : 0;
@@ -46,11 +46,14 @@
     if (width < 280) return null;
     const left = s === 'gam' ? W - EDGE - width : EDGE;
 
-    // vertical band: from the top to just above the label that sits under the sheet
+    // vertical band: from the top to just above the label that sits under the sheet ...
     const label = btn[s === 'gam' ? 'eco' : 'gam'];
     const hr = hero.getBoundingClientRect(), lr = label.getBoundingClientRect();
     const overlapsX = lr.right - hr.left > left - GAP && lr.left - hr.left < left + width + GAP;
-    const bandTop = 16;
+    // ... and below the tagline when the sheet would reach under it
+    const tr = hello.querySelector('.hero__hello-paper').getBoundingClientRect();
+    const underTag = !overTag && tr.right - hr.left > left - GAP && tr.left - hr.left < left + width + GAP;
+    const bandTop = underTag ? Math.max(16, tr.bottom - hr.top + GAP) : 16;
     const bandBottom = overlapsX ? lr.top - hr.top - GAP : H * .89 - 8;
 
     story.style.width = width + 'px';
@@ -68,13 +71,24 @@
   }
 
   // Decide once per size whether sheets fit at all; if not, text goes under the hero.
+  // A sheet that only fits by reaching over the tagline is allowed: the tagline then fades
+  // out while that side is chosen (smaller laptops, tablets held sideways; Thomas, 25 Nov).
+  const fadeTag = { gam: false, eco: false };
   function chooseMode() {
     const keepText = story.dataset.text;
     let mode = 'below';
+    fadeTag.gam = fadeTag.eco = false;
     if (!mqPhone.matches) {
       wrap.dataset.mode = 'sheet';
-      mode = sheetBox('gam') && sheetBox('eco') ? 'sheet' : 'below';
+      mode = 'sheet';
+      for (const s of ['gam', 'eco']) {
+        if (sheetBox(s)) continue;
+        if (sheetBox(s, true)) fadeTag[s] = true;
+        else mode = 'below';
+      }
+      if (mode === 'below') fadeTag.gam = fadeTag.eco = false;
     }
+    setTagFade();
     story.dataset.text = keepText;
     wrap.dataset.mode = mode;
     if (mode === 'below') {
@@ -89,7 +103,7 @@
 
   function placeSheet() {
     if (side === 'none' || wrap.dataset.mode !== 'sheet') return;
-    const b = sheetBox(side);
+    const b = sheetBox(side, fadeTag[side]);
     if (!b) return;
     story.style.left = b.left + 'px';
     story.style.top = b.top + 'px';
@@ -117,6 +131,11 @@
     swapTimer = setTimeout(() => { story.dataset.text = s; paper.classList.remove('is-out'); }, 200);
   }
 
+  function setTagFade() {
+    if (side !== 'none' && wrap.dataset.mode === 'sheet' && fadeTag[side]) wrap.dataset.tagOff = '';
+    else delete wrap.dataset.tagOff;
+  }
+
   /* ---------- state ---------- */
   function setSide(s) {
     if (s === side) return;
@@ -125,6 +144,7 @@
     btn.gam.setAttribute('aria-pressed', String(s === 'gam'));
     btn.eco.setAttribute('aria-pressed', String(s === 'eco'));
     setSeam();
+    setTagFade();
     if (wrap.dataset.mode === 'below') swapBelowText(s);
     else showSheet();   // in neutral the sheet fades out with its last text
   }
@@ -138,7 +158,7 @@
     const x = e.clientX - r.left, y = e.clientY - r.top, p = x / r.width * 100;
     // over Emilie herself (her body, not her outstretched arms) or her tagline: back to neutral
     const fx = fig.offsetLeft, fw = fig.offsetWidth, t = hello.getBoundingClientRect();
-    const overHello = e.clientX >= t.left && e.clientX <= t.right && e.clientY >= t.top && e.clientY <= t.bottom;
+    const overHello = !('tagOff' in wrap.dataset) && e.clientX >= t.left && e.clientX <= t.right && e.clientY >= t.top && e.clientY <= t.bottom;
     if (overHello || (x > fx + fw * .3 && x < fx + fw * .7 && y > Math.min(fig.offsetTop, t.bottom - r.top))) { setSide('none'); return; }
     if (side === 'none') setSide(p < 50 ? 'gam' : 'eco');
     else if (side === 'gam' && p > seam + 2) setSide('eco');
