@@ -56,7 +56,7 @@ img { display: block; }
 @media (max-width: 860px) {
   .js .nav__menu { display: inline-flex; }
   /* menu panel: the same links, stacked under the bar */
-  .js .nav__links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 6px 0 12px; background: rgba(246, 242, 234, .98); border-bottom: 1px solid rgba(0, 0, 0, .08); font-size: 17px; }
+  .js .nav__links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 6px 0 12px; background: var(--page); box-shadow: 0 12px 24px rgba(0, 0, 0, .06); border-bottom: 1px solid rgba(0, 0, 0, .08); font-size: 17px; }
   .js .nav__links.is-open { display: flex; }
   .js .nav__links a { display: block; padding: 12px max(4vw, 16px); }
   /* without JS: links wrap under the logo */
@@ -69,12 +69,13 @@ img { display: block; }
 
 .hero {
   --x: 50%;
-  --h: clamp(460px, 68svh, 700px);
+  /* spec height, but never taller than the screen under the nav (phones held sideways) */
+  --h: min(clamp(460px, 68svh, 700px), max(280px, 100svh - 64px));
   /* figure geometry. 1.1587 = figure width / height (printed by tools/prepare_assets.py).
      Figure height: 86% of the hero, but never so wide that a label would leave the screen
      (labels sit 0.445 figure-widths from the centre and are about --lw wide). */
   --lf: clamp(26px, 2.7vw, 38px);
-  --lw: calc(var(--lf) * 5.2 + 12px);
+  --lw: calc(var(--lf) * 7 + 8px);      /* widest label ("Wildlife?"), measured */
   --fh: min(86cqh, 96cqw / 1.1587, (50cqw - var(--lw) - 14px) / .445 / 1.1587);
   --fw: calc(var(--fh) * 1.1587);
   position: relative;
@@ -115,7 +116,8 @@ img { display: block; }
 /* ---------- choice labels ---------- */
 .choice {
   position: absolute; z-index: 6;
-  top: calc(100cqh - .13 * var(--fh) - 22px);
+  /* at 87% of her height (her hands), but never touching the hero's bottom edge */
+  top: min(calc(100cqh - .13 * var(--fh) - 22px), calc(100cqh - var(--lf) - 35px - 16px));
   padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;
   translate: calc(var(--mx) * 10px * var(--pa)) calc((var(--my) + 1) * 3px * var(--pa));
   transition: transform .2s, filter .2s;
@@ -168,13 +170,13 @@ img { display: block; }
 .hero-wrap[data-mode="below"] .story__paper { transition: opacity .3s ease; }
 .hero-wrap[data-mode="below"] .story__paper.is-out { opacity: 0; }
 .no-js .story__text--gam, .no-js .story__text--eco { display: block; }
-.no-js .story__text--eco { margin-top: 1em; }
+.no-js .story__text--eco { margin-top: 1em; --accent: var(--wildlife); }
 .no-js .story__text--none { display: none; }
 
 /* ---------- phone layout ---------- */
 @media (max-width: 700px) {
   .hero {
-    --h: clamp(420px, 66svh, 600px);
+    --h: min(clamp(420px, 66svh, 600px), max(280px, 100svh - 64px));
     --lf: clamp(20px, 6.6vw, 26px);
     /* keep her head clear of the labels at the top */
     --fh: min(86cqh, 96cqw / 1.1587, 100cqh - 84px);

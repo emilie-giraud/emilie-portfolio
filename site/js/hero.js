@@ -37,10 +37,10 @@
     const W = hero.clientWidth, H = hero.clientHeight;
     const regW = W * (100 - GROW) / 100;
     const regL = s === 'gam' ? W - regW : 0;
-    // keep clear of her body and upper arm (inner 76% of the figure, measured from her far side)
+    // keep clear of her body and upper arm (inner 80% of the figure, measured from her far side)
     const fx = fig.offsetLeft, fw = fig.offsetWidth;
-    const clearL = s === 'gam' ? Math.max(regL, fx + fw * .76) : EDGE;
-    const clearR = s === 'gam' ? W - EDGE : Math.min(regW - EDGE, fx + fw * .24);
+    const clearL = s === 'gam' ? Math.max(regL, fx + fw * .8) : EDGE;
+    const clearR = s === 'gam' ? W - EDGE : Math.min(regW - EDGE, fx + fw * .2);
     const width = Math.min(SHEET_MAX, (s === 'gam' ? W - EDGE - Math.max(clearL, regL + EDGE) : clearR - EDGE));
     if (width < 280) return null;
     const left = s === 'gam' ? W - EDGE - width : EDGE;
@@ -58,7 +58,7 @@
       story.classList.toggle('is-compact', compact);
       const h = story.offsetHeight;
       if (h <= bandBottom - bandTop) {
-        const ideal = (H - h) / 2;   // vertically centred, as in the mock
+        const ideal = H / 2 - 150;   // as in the mock (top: 50%, margin-top: -150px)
         const top = Math.min(Math.max(ideal, bandTop), bandBottom - h);
         return { left, top, width, compact };
       }
