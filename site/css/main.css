@@ -1,0 +1,192 @@
+/* Emilie Giraud — main stylesheet
+   Hero spec: docs/HERO_SPEC.md · plan: docs/PLAN.md */
+
+/* ---------- fonts (self-hosted, Latin subset, OFL) ---------- */
+@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter-variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/atkinson-hyperlegible-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/atkinson-hyperlegible-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Dela Gothic One"; src: url("../fonts/dela-gothic-one-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* ---------- tokens ---------- */
+@property --x { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+
+:root {
+  color-scheme: light;
+  --page: #F6F2EA;
+  --ink: #1B1A17;
+  --mute: #5D5A52;
+  --focus: #0F7F80;
+  /* papercut palette */
+  --forest: #1E3A2F;      /* wildlife ink */
+  --paper: #F7F1E3;       /* text sheet */
+  --gaming: #E58A5C;
+  --gaming-deep: #C9552A;
+  --gaming-ink: #4A1E0D;
+  --gaming-paper: #FFF6EA;
+  --wildlife: #9BC062;
+  /* torn edges: same seeded shapes as the approved mock (seed 7) */
+  --torn-sheet: polygon(0.00% 0.0px,3.57% 6.4px,7.14% 2.0px,10.71% 1.5px,14.29% 5.1px,17.86% 3.7px,21.43% 2.3px,25.00% 5.3px,28.57% 5.3px,32.14% 3.8px,35.71% 4.8px,39.29% 4.5px,42.86% 5.7px,46.43% 1.7px,50.00% 2.6px,53.57% 5.0px,57.14% 4.9px,60.71% 0.4px,64.29% 4.8px,67.86% 3.3px,71.43% 6.5px,75.00% 5.7px,78.57% 0.9px,82.14% 3.6px,85.71% 6.5px,89.29% 4.8px,92.86% 4.5px,96.43% 4.0px,100.00% 6.4px,calc(100% - 6.4px) 11.11%,calc(100% - 2.6px) 22.22%,calc(100% - 2.3px) 33.33%,calc(100% - 5.9px) 44.44%,calc(100% - 2.3px) 55.56%,calc(100% - 1.1px) 66.67%,calc(100% - 2.1px) 77.78%,calc(100% - 3.0px) 88.89%,100.00% calc(100% - 2.1px),96.43% calc(100% - 6.6px),92.86% calc(100% - 3.9px),89.29% calc(100% - 5.1px),85.71% calc(100% - 6.1px),82.14% calc(100% - 0.4px),78.57% calc(100% - 1.9px),75.00% calc(100% - 3.9px),71.43% calc(100% - 3.6px),67.86% calc(100% - 3.0px),64.29% calc(100% - 1.4px),60.71% calc(100% - 6.4px),57.14% calc(100% - 0.4px),53.57% calc(100% - 2.6px),50.00% calc(100% - 2.4px),46.43% calc(100% - 4.7px),42.86% calc(100% - 6.5px),39.29% calc(100% - 3.6px),35.71% calc(100% - 1.2px),32.14% calc(100% - 2.8px),28.57% calc(100% - 2.0px),25.00% calc(100% - 2.6px),21.43% calc(100% - 3.0px),17.86% calc(100% - 2.3px),14.29% calc(100% - 3.7px),10.71% calc(100% - 4.3px),7.14% calc(100% - 1.6px),3.57% calc(100% - 6.3px),0.00% calc(100% - 3.2px),6.0px 88.89%,4.4px 77.78%,4.4px 66.67%,3.6px 55.56%,3.5px 44.44%,4.8px 33.33%,6.6px 22.22%,2.8px 11.11%);
+  --torn-gaming: polygon(0.00% 3.5px,3.57% 1.3px,7.14% 2.9px,10.71% 1.8px,14.29% 1.7px,17.86% 2.0px,21.43% 4.0px,25.00% 4.4px,28.57% 0.6px,32.14% 4.1px,35.71% 0.4px,39.29% 2.0px,42.86% 0.8px,46.43% 0.4px,50.00% 5.0px,53.57% 1.1px,57.14% 3.2px,60.71% 0.7px,64.29% 2.3px,67.86% 3.0px,71.43% 0.7px,75.00% 4.6px,78.57% 4.4px,82.14% 4.5px,85.71% 4.4px,89.29% 4.5px,92.86% 3.8px,96.43% 1.4px,100.00% 0.1px,calc(100% - 1.2px) 11.11%,calc(100% - 0.4px) 22.22%,calc(100% - 0.0px) 33.33%,calc(100% - 3.1px) 44.44%,calc(100% - 1.2px) 55.56%,calc(100% - 3.7px) 66.67%,calc(100% - 2.4px) 77.78%,calc(100% - 3.4px) 88.89%,100.00% calc(100% - 1.2px),96.43% calc(100% - 4.4px),92.86% calc(100% - 1.2px),89.29% calc(100% - 1.9px),85.71% calc(100% - 4.5px),82.14% calc(100% - 0.6px),78.57% calc(100% - 2.4px),75.00% calc(100% - 0.0px),71.43% calc(100% - 4.6px),67.86% calc(100% - 3.2px),64.29% calc(100% - 4.6px),60.71% calc(100% - 0.1px),57.14% calc(100% - 4.5px),53.57% calc(100% - 0.9px),50.00% calc(100% - 4.8px),46.43% calc(100% - 2.8px),42.86% calc(100% - 3.4px),39.29% calc(100% - 1.3px),35.71% calc(100% - 1.1px),32.14% calc(100% - 1.0px),28.57% calc(100% - 2.8px),25.00% calc(100% - 0.3px),21.43% calc(100% - 3.8px),17.86% calc(100% - 3.5px),14.29% calc(100% - 3.6px),10.71% calc(100% - 2.5px),7.14% calc(100% - 0.2px),3.57% calc(100% - 0.6px),0.00% calc(100% - 4.6px),0.7px 88.89%,3.4px 77.78%,4.5px 66.67%,0.2px 55.56%,4.4px 44.44%,4.3px 33.33%,5.0px 22.22%,4.8px 11.11%);
+  --torn-wildlife: polygon(0.00% 3.8px,3.57% 2.1px,7.14% 1.2px,10.71% 3.6px,14.29% 4.4px,17.86% 2.0px,21.43% 1.2px,25.00% 2.0px,28.57% 4.4px,32.14% 2.8px,35.71% 1.8px,39.29% 3.1px,42.86% 3.7px,46.43% 1.7px,50.00% 3.6px,53.57% 2.1px,57.14% 1.0px,60.71% 1.6px,64.29% 4.9px,67.86% 5.0px,71.43% 3.2px,75.00% 4.4px,78.57% 4.6px,82.14% 1.0px,85.71% 3.2px,89.29% 0.7px,92.86% 2.5px,96.43% 2.8px,100.00% 3.9px,calc(100% - 4.7px) 11.11%,calc(100% - 2.4px) 22.22%,calc(100% - 0.9px) 33.33%,calc(100% - 2.2px) 44.44%,calc(100% - 0.8px) 55.56%,calc(100% - 3.3px) 66.67%,calc(100% - 2.6px) 77.78%,calc(100% - 2.8px) 88.89%,100.00% calc(100% - 2.5px),96.43% calc(100% - 3.8px),92.86% calc(100% - 1.8px),89.29% calc(100% - 3.8px),85.71% calc(100% - 0.1px),82.14% calc(100% - 1.5px),78.57% calc(100% - 2.7px),75.00% calc(100% - 1.0px),71.43% calc(100% - 3.6px),67.86% calc(100% - 1.5px),64.29% calc(100% - 1.2px),60.71% calc(100% - 3.3px),57.14% calc(100% - 2.1px),53.57% calc(100% - 0.4px),50.00% calc(100% - 3.9px),46.43% calc(100% - 4.1px),42.86% calc(100% - 4.6px),39.29% calc(100% - 4.6px),35.71% calc(100% - 3.4px),32.14% calc(100% - 4.8px),28.57% calc(100% - 0.1px),25.00% calc(100% - 3.8px),21.43% calc(100% - 3.0px),17.86% calc(100% - 3.6px),14.29% calc(100% - 4.5px),10.71% calc(100% - 0.2px),7.14% calc(100% - 0.7px),3.57% calc(100% - 0.4px),0.00% calc(100% - 0.5px),0.4px 88.89%,0.0px 77.78%,3.0px 66.67%,4.7px 55.56%,1.0px 44.44%,0.7px 33.33%,1.0px 22.22%,3.4px 11.11%);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; overflow-x: clip; }
+a { color: inherit; }
+img { display: block; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--ink); color: var(--page); border-radius: 8px; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* ---------- nav ---------- */
+.nav { position: sticky; top: 0; z-index: 20; background: rgba(246, 242, 234, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0, 0, 0, .06); }
+.nav__bar { display: flex; align-items: center; gap: 24px; height: 64px; padding: 0 max(4vw, 16px); }
+.nav__logo { margin-right: auto; font: 400 28px/1 "Instrument Serif", Georgia, serif; text-decoration: none; }
+.nav__links { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.nav__links a { color: var(--mute); text-decoration: none; }
+.nav__links a:hover { color: var(--ink); }
+.nav__links .nav__cta { color: var(--ink); font-weight: 600; }
+.nav__menu { display: none; align-items: center; min-height: 40px; padding: 0 16px; font: 500 15px Inter, sans-serif; color: var(--ink); background: none; border: 1px solid rgba(0, 0, 0, .15); border-radius: 999px; cursor: pointer; }
+
+@media (max-width: 860px) {
+  .js .nav__menu { display: inline-flex; }
+  /* menu panel: the same links, stacked under the bar */
+  .js .nav__links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 6px 0 12px; background: rgba(246, 242, 234, .98); border-bottom: 1px solid rgba(0, 0, 0, .08); font-size: 17px; }
+  .js .nav__links.is-open { display: flex; }
+  .js .nav__links a { display: block; padding: 12px max(4vw, 16px); }
+  /* without JS: links wrap under the logo */
+  .no-js .nav__bar { height: auto; min-height: 64px; flex-wrap: wrap; padding-block: 12px; row-gap: 8px; }
+  .no-js .nav__links { flex-wrap: wrap; gap: 6px 16px; }
+}
+
+/* ---------- hero ---------- */
+.hero-wrap { position: relative; --mx: 0; --my: 0; --pa: 1; }
+
+.hero {
+  --x: 50%;
+  --h: clamp(460px, 68svh, 700px);
+  /* figure geometry. 1.1587 = figure width / height (printed by tools/prepare_assets.py).
+     Figure height: 86% of the hero, but never so wide that a label would leave the screen
+     (labels sit 0.445 figure-widths from the centre and are about --lw wide). */
+  --lf: clamp(26px, 2.7vw, 38px);
+  --lw: calc(var(--lf) * 5.2 + 12px);
+  --fh: min(86cqh, 96cqw / 1.1587, (50cqw - var(--lw) - 14px) / .445 / 1.1587);
+  --fw: calc(var(--fh) * 1.1587);
+  position: relative;
+  height: var(--h);
+  overflow: hidden;
+  container-type: size;
+  background: var(--page);
+  touch-action: manipulation;
+  transition: --x .75s var(--ease);
+}
+
+.world { position: absolute; inset: 0; }
+.world--wildlife {
+  -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--x) - 7%), #000 calc(var(--x) + 7%));
+  mask-image: linear-gradient(90deg, transparent calc(var(--x) - 7%), #000 calc(var(--x) + 7%));
+}
+.world__bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: translate(calc(var(--mx) * -18px * var(--pa)), calc(var(--my) * -10px * var(--pa))) scale(calc(1 + .03 * var(--pa)));
+}
+.world--wildlife .world__bg { object-position: 50% 100%; }
+
+/* wash: the non-chosen world steps back (never fade the images themselves: ghosting) */
+.world__wash { position: absolute; inset: 0; background: var(--page); opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+[data-side="gam"] .world--wildlife .world__wash,
+[data-side="eco"] .world--gaming .world__wash { opacity: .4; }
+
+.world__fig {
+  position: absolute; bottom: 0; left: calc(50% - var(--fw) / 2);
+  width: var(--fw); height: var(--fh);
+  pointer-events: none;
+  filter: drop-shadow(8px 8px 0 rgba(0, 0, 0, .16)) drop-shadow(0 14px 22px rgba(0, 0, 0, .16));
+  translate: calc(var(--mx) * 10px * var(--pa)) calc((var(--my) + 1) * 3px * var(--pa));
+}
+
+.hero__edge { position: absolute; left: 0; right: 0; bottom: 0; height: 11%; z-index: 3; pointer-events: none; background: linear-gradient(to bottom, rgba(246, 242, 234, 0), rgba(246, 242, 234, .7) 55%, var(--page)); }
+
+/* ---------- choice labels ---------- */
+.choice {
+  position: absolute; z-index: 6;
+  top: calc(100cqh - .13 * var(--fh) - 22px);
+  padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;
+  translate: calc(var(--mx) * 10px * var(--pa)) calc((var(--my) + 1) * 3px * var(--pa));
+  transition: transform .2s, filter .2s;
+}
+.choice:focus-visible { outline-offset: 6px; }
+.choice__paper {
+  display: block; min-height: 56px; padding: 16px 30px 19px;
+  font: 400 var(--lf)/1 "Dela Gothic One", Impact, sans-serif; white-space: nowrap;
+}
+/* the label's inner edge overlaps her fingertip by 3.5% of the figure width */
+.choice--gaming { right: calc(50cqw + .445 * var(--fw)); transform: rotate(-4deg); filter: drop-shadow(5px 4px 0 var(--gaming-ink)); }
+.choice--wildlife { left: calc(50cqw + .445 * var(--fw)); transform: rotate(3deg); filter: drop-shadow(5px 4px 0 var(--forest)); }
+.choice--gaming .choice__paper { background: var(--gaming); color: var(--gaming-ink); clip-path: var(--torn-gaming); }
+.choice--wildlife .choice__paper { background: var(--wildlife); color: var(--forest); clip-path: var(--torn-wildlife); }
+.choice--gaming[aria-pressed="true"] { filter: drop-shadow(6px 5px 0 var(--gaming-ink)); }
+.choice--gaming[aria-pressed="true"] .choice__paper { background: var(--gaming-deep); color: var(--gaming-paper); }
+.choice--wildlife[aria-pressed="true"] { filter: drop-shadow(5px 4px 0 var(--wildlife)); }
+.choice--wildlife[aria-pressed="true"] .choice__paper { background: var(--forest); color: var(--paper); }
+@media (hover: hover) {
+  .choice--gaming:hover { transform: rotate(-6deg) scale(1.06); }
+  .choice--wildlife:hover { transform: rotate(5deg) scale(1.06); }
+}
+
+/* ---------- text sheet (beside her, on the side the chosen world left uncovered) ---------- */
+.story__text { margin: 0; font: 400 18px/1.55 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); display: none; }
+.story strong { font-weight: 700; background: linear-gradient(transparent 58%, var(--accent) 58%); }
+.story { --accent: var(--gaming); }
+.story[data-text="eco"] { --accent: var(--wildlife); }
+.story[data-text="none"] .story__text--none,
+.story[data-text="gam"] .story__text--gam,
+.story[data-text="eco"] .story__text--eco { display: block; }
+
+.js .hero-wrap[data-mode="sheet"] .story {
+  position: absolute; z-index: 5; top: 0; left: 0;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  filter: drop-shadow(7px 6px 0 var(--accent));
+  translate: calc(var(--mx) * -6px * var(--pa)) calc(var(--my) * -4px * var(--pa));
+  transition: opacity .35s ease, transform .45s var(--ease), visibility 0s linear .35s;
+}
+.js .hero-wrap[data-mode="sheet"] .story.is-on { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition-delay: 0s; }
+.hero-wrap[data-mode="sheet"] .story__paper { padding: 24px 28px 28px; background: var(--paper); clip-path: var(--torn-sheet); transform: rotate(-1.2deg); }
+.hero-wrap[data-mode="sheet"] .story[data-text="eco"] .story__paper { transform: rotate(1.2deg); }
+.hero-wrap[data-mode="sheet"] .story.is-compact .story__text { font-size: 16px; }
+
+/* ---------- text under the hero (phone layout, no JS, or when the sheet can't fit) ---------- */
+.no-js .story,
+.hero-wrap[data-mode="below"] .story { padding: 20px max(4vw, 16px) 4px; min-height: 230px; }
+.no-js .story__paper,
+.hero-wrap[data-mode="below"] .story__paper { max-width: 640px; }
+.hero-wrap[data-mode="below"] .story__paper { transition: opacity .3s ease; }
+.hero-wrap[data-mode="below"] .story__paper.is-out { opacity: 0; }
+.no-js .story__text--gam, .no-js .story__text--eco { display: block; }
+.no-js .story__text--eco { margin-top: 1em; }
+.no-js .story__text--none { display: none; }
+
+/* ---------- phone layout ---------- */
+@media (max-width: 700px) {
+  .hero {
+    --h: clamp(420px, 66svh, 600px);
+    --lf: clamp(20px, 6.6vw, 26px);
+    /* keep her head clear of the labels at the top */
+    --fh: min(86cqh, 96cqw / 1.1587, 100cqh - 84px);
+  }
+  .choice { top: 14px; }
+  .choice--gaming { right: calc(50% + 5px); }
+  .choice--wildlife { left: calc(50% + 5px); }
+  .choice__paper { min-height: 0; padding: 13px clamp(16px, 5vw, 26px) 15px; }
+}
+
+/* ---------- reduced motion: no parallax, no animated transitions ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-wrap { --pa: 0 !important; }
+  .hero, .world__wash, .choice, .js .hero-wrap[data-mode="sheet"] .story, .hero-wrap[data-mode="below"] .story__paper { transition: none !important; }
+}
