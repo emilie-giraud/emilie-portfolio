@@ -16,6 +16,6 @@ Push this folder to a GitHub repository, then on GitHub: Settings > Pages > Sour
 ## Files
 - `site/` — the website itself (this is what gets published)
 - `tools/prepare_assets.py` — rebuilds the hero images from the originals in `..` (`python tools/prepare_assets.py`)
-- `tools/shoot.mjs` — takes the review screenshots into `screenshots/sprint-N/`
+- `tools/shoot.mjs` — takes the review screenshots into `screenshots/sprint-N/pass-N/` (`node tools/shoot.mjs sprint-1/pass-4`)
 - `CONTEXT.md`, `docs/` — shared language, spec, plan, decisions (ADRs)
 - `reference/` — the approved mock and its screenshots (reference only, not published)

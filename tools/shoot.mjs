@@ -1,6 +1,6 @@
 // Review screenshots + automatic layout checks, no dependencies (Node 22+, Google Chrome).
-// Usage (from website/):  node tools/shoot.mjs sprint-1
-// Writes screenshots/<sprint>/*.png and screenshots/<sprint>/REPORT.md
+// Usage (from website/):  node tools/shoot.mjs sprint-1/pass-4
+// Writes screenshots/<sprint>/<pass>/*.png and REPORT.md (one folder per review pass)
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { readFile, mkdir, writeFile, rm } from 'node:fs/promises';
@@ -9,7 +9,7 @@ import { join, extname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 
 const ROOT = resolve(import.meta.dirname, '..');
-const SPRINT = process.argv[2] || 'sprint-1';
+const SPRINT = process.argv[2] || 'sprint-1/pass-1';
 const OUT = join(ROOT, 'screenshots', SPRINT);
 const CHROME = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -211,7 +211,7 @@ for (const [name, w, h, touch] of [['mock-desktop-1440x900', 1440, 900, false], 
 /* ---------- report ---------- */
 const bad = rows.filter(r => r.issues.length);
 const md = [
-  `# Screenshot review — ${SPRINT}`, '',
+  `# Screenshot review — ${SPRINT.replace(/sprint-(\d+)\/pass-(\d+)/, 'Sprint $1, pass $2')}`, '',
   `Generated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} by \`node tools/shoot.mjs ${SPRINT}\`.`, '',
   `**Automatic checks:** ${bad.length ? `${bad.length} problem state(s), listed below.` : 'no problems found in any state.'}`, '',
   'Files: `<device>-1-neutral.png`, `-2-gaming.png`, `-3-wildlife.png`. Phones are full-page shots (text under the hero). `mock-*` = the approved mock at the same size. `extra-*` = menu, reduced motion, keyboard, no JavaScript.', '',

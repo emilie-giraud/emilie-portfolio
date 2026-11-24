@@ -109,14 +109,16 @@ Implemented as planned. Differences from the mock, all fixes for sizes the mock 
 - **Hero never taller than the screen** under the nav (phones held sideways).
 - **Touch tablets wider than 700px** use the desktop 60/40 split with the sheet (a full-width world would leave no room for the sheet). Phones keep full width.
 - Sheet vertical position: as in the mock (`50% − 150px`), clamped inside the free area.
-- The reference screenshots in `reference/screenshots/` were captured without the web fonts (system fallbacks). The mock with its fonts loaded matches this build; see `screenshots/sprint-1/mock-*`.
+- The reference screenshots in `reference/screenshots/` were captured without the web fonts (system fallbacks). The mock with its fonts loaded matches this build; see `screenshots/sprint-1/pass-1/mock-*`.
 
-Review: `node tools/shoot.mjs sprint-N` → `screenshots/sprint-N/` (14 screen sizes × 3 states + extras, with automatic overlap checks in `REPORT.md`).
+Review: `node tools/shoot.mjs sprint-N/pass-N` → `screenshots/sprint-N/pass-N/` (14 screen sizes × 3 states + extras, with automatic overlap checks in `REPORT.md`).
 
-## Sprint 2 (Thomas's review)
+## Sprint 1, pass 2 (Thomas's review)
 - Label hover "pop" fixed: label colours now fade over .2s, with the tilt/scale (they used to switch instantly).
 - Mid-size screens (≈700–1000px): she keeps her height; the labels slide further onto her hands (up to the wrist, never her body) before she shrinks. iPad portrait: figure 404 → 552px wide.
 - Label width estimate corrected (widest is "Gaming?" tilted: 60px padding + 5.4× font size).
-- Review set: `screenshots/sprint-2/` (16 sizes incl. 720×900 and 860×1000).
+- Review set: `screenshots/sprint-1/pass-2/` (16 sizes incl. 720×900 and 860×1000).
+
+## Sprint 1, pass 3 (Thomas's review)
 - Gaming? label: the shadow no longer shifts 1px when selected (mock CSS did 5×4 → 6×5px; read as a jump). Same as Wildlife?, which only changes colour.
-- Labels raised 14px; they always keep ~34px below them so the hover tilt/scale and shadow are never cut by the hero's bottom edge (checked in tools/shoot.mjs). Review set: screenshots/sprint-3/.
+- Labels raised 14px; they always keep ~34px below them so the hover tilt/scale and shadow are never cut by the hero's bottom edge (checked in tools/shoot.mjs). Review set: `screenshots/sprint-1/pass-3/`.
