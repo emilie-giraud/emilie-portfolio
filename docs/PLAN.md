@@ -100,3 +100,15 @@ Run from `website/`: `python tools/prepare_assets.py`. Outputs are committed so 
 ## Open risks
 - Fingertip positions in CSS depend on the figure's ratio and where her fingertips fall in the image; if the asset changes, two numbers in the CSS change with it (documented next to them).
 - `@property` (the animated seam) needs a recent browser; older ones jump between states instead of sliding, which is acceptable.
+
+## Build notes (sprint 1)
+Implemented as planned. Differences from the mock, all fixes for sizes the mock did not handle:
+- **Labels never leave the screen.** The figure shrinks just enough that both labels fit beside her (the mock pushed them off-screen between 700 and ~1000px wide, e.g. iPad portrait).
+- **Labels never touch the bottom edge** on short laptop screens (e.g. 1280×720).
+- **The text sheet never covers a label or her body.** It is measured before it appears; on medium screens it drops to 16px text; if it still can't fit (e.g. tablet portrait), the text appears under the hero, as on phones.
+- **Hero never taller than the screen** under the nav (phones held sideways).
+- **Touch tablets wider than 700px** use the desktop 60/40 split with the sheet (a full-width world would leave no room for the sheet). Phones keep full width.
+- Sheet vertical position: as in the mock (`50% − 150px`), clamped inside the free area.
+- The reference screenshots in `reference/screenshots/` were captured without the web fonts (system fallbacks). The mock with its fonts loaded matches this build; see `screenshots/sprint-1/mock-*`.
+
+Review: `node tools/shoot.mjs sprint-N` → `screenshots/sprint-N/` (14 screen sizes × 3 states + extras, with automatic overlap checks in `REPORT.md`).
