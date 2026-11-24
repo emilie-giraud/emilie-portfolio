@@ -1,0 +1,186 @@
+/* Hero: two worlds, one seam (--x), a text sheet opposite the chosen world, subtle parallax.
+   Spec: docs/HERO_SPEC.md. Labels and figure are positioned by CSS; this file only handles state. */
+(() => {
+  const wrap = document.querySelector('.hero-wrap');
+  if (!wrap) return;
+  const hero = wrap.querySelector('.hero');
+  const story = wrap.querySelector('.story');
+  const paper = story.querySelector('.story__paper');
+  const fig = hero.querySelector('.world--wildlife .world__fig');
+  const btn = { gam: hero.querySelector('.choice--gaming'), eco: hero.querySelector('.choice--wildlife') };
+
+  const mqPhone = matchMedia('(max-width: 700px)');
+  const mqMouse = matchMedia('(hover: hover) and (pointer: fine)');
+  const mqCalm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const GROW = 60;          // chosen world grows to 60% (desktop and tablets)
+  const SHEET_MAX = 460;    // sheet width cap, px
+  const EDGE = 20;          // sheet distance from the hero edge, px
+  const GAP = 14;           // minimum clearance around labels, px
+
+  let side = 'none';
+  let seam = 50;
+  let lastPointer = 'mouse';
+
+  /* ---------- seam ---------- */
+  function setSeam() {
+    if (side === 'none') seam = 50;
+    else if (mqPhone.matches) seam = side === 'gam' ? 108 : -8;   // phone: full width, no sliver
+    else seam = side === 'gam' ? GROW : 100 - GROW;
+    hero.style.setProperty('--x', seam + '%');
+  }
+
+  /* ---------- text sheet geometry ---------- */
+  // Where the sheet for side s would go, or null if it can't fit without touching
+  // her, the label on that side, or the hero edges.
+  function sheetBox(s) {
+    const W = hero.clientWidth, H = hero.clientHeight;
+    const regW = W * (100 - GROW) / 100;
+    const regL = s === 'gam' ? W - regW : 0;
+    // keep clear of her body and upper arm (inner 76% of the figure, measured from her far side)
+    const fx = fig.offsetLeft, fw = fig.offsetWidth;
+    const clearL = s === 'gam' ? Math.max(regL, fx + fw * .76) : EDGE;
+    const clearR = s === 'gam' ? W - EDGE : Math.min(regW - EDGE, fx + fw * .24);
+    const width = Math.min(SHEET_MAX, (s === 'gam' ? W - EDGE - Math.max(clearL, regL + EDGE) : clearR - EDGE));
+    if (width < 280) return null;
+    const left = s === 'gam' ? W - EDGE - width : EDGE;
+
+    // vertical band: from the top to just above the label that sits under the sheet
+    const label = btn[s === 'gam' ? 'eco' : 'gam'];
+    const hr = hero.getBoundingClientRect(), lr = label.getBoundingClientRect();
+    const overlapsX = lr.right - hr.left > left - GAP && lr.left - hr.left < left + width + GAP;
+    const bandTop = 16;
+    const bandBottom = overlapsX ? lr.top - hr.top - GAP : H * .89 - 8;
+
+    story.style.width = width + 'px';
+    story.dataset.text = s;
+    for (const compact of [false, true]) {
+      story.classList.toggle('is-compact', compact);
+      const h = story.offsetHeight;
+      if (h <= bandBottom - bandTop) {
+        const ideal = (H - h) / 2;   // vertically centred, as in the mock
+        const top = Math.min(Math.max(ideal, bandTop), bandBottom - h);
+        return { left, top, width, compact };
+      }
+    }
+    return null;
+  }
+
+  // Decide once per size whether sheets fit at all; if not, text goes under the hero.
+  function chooseMode() {
+    const keepText = story.dataset.text;
+    let mode = 'below';
+    if (!mqPhone.matches) {
+      wrap.dataset.mode = 'sheet';
+      mode = sheetBox('gam') && sheetBox('eco') ? 'sheet' : 'below';
+    }
+    story.dataset.text = keepText;
+    wrap.dataset.mode = mode;
+    if (mode === 'below') {
+      story.style.width = story.style.left = story.style.top = '';
+      story.classList.remove('is-compact', 'is-on');
+      story.dataset.text = side;
+    } else {
+      placeSheet();
+      story.classList.toggle('is-on', side !== 'none');
+    }
+  }
+
+  function placeSheet() {
+    if (side === 'none' || wrap.dataset.mode !== 'sheet') return;
+    const b = sheetBox(side);
+    if (!b) return;
+    story.style.left = b.left + 'px';
+    story.style.top = b.top + 'px';
+  }
+
+  function showSheet() {
+    story.classList.remove('is-on');
+    if (side === 'none') return;
+    placeSheet();
+    if (!mqCalm.matches) {
+      story.style.transition = 'none';
+      story.style.transform = `translateX(${side === 'gam' ? 60 : -60}px)`;
+      void story.offsetWidth;
+      story.style.transition = '';
+      story.style.transform = '';
+    }
+    story.classList.add('is-on');
+  }
+
+  let swapTimer = 0;
+  function swapBelowText(s) {
+    clearTimeout(swapTimer);
+    if (mqCalm.matches) { story.dataset.text = s; return; }
+    paper.classList.add('is-out');
+    swapTimer = setTimeout(() => { story.dataset.text = s; paper.classList.remove('is-out'); }, 200);
+  }
+
+  /* ---------- state ---------- */
+  function setSide(s) {
+    if (s === side) return;
+    side = s;
+    wrap.dataset.side = s;
+    btn.gam.setAttribute('aria-pressed', String(s === 'gam'));
+    btn.eco.setAttribute('aria-pressed', String(s === 'eco'));
+    setSeam();
+    if (wrap.dataset.mode === 'below') swapBelowText(s);
+    else showSheet();   // in neutral the sheet fades out with its last text
+  }
+
+  /* ---------- desktop pointer ---------- */
+  wrap.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = hero.getBoundingClientRect();
+    aim((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1);
+    if (e.target.closest('.story, .choice') || e.clientY > r.bottom) return;
+    const x = e.clientX - r.left, y = e.clientY - r.top, p = x / r.width * 100;
+    // over Emilie herself (her body, not her outstretched arms): back to neutral
+    const fx = fig.offsetLeft, fw = fig.offsetWidth;
+    if (x > fx + fw * .3 && x < fx + fw * .7 && y > fig.offsetTop) { setSide('none'); return; }
+    if (side === 'none') setSide(p < 50 ? 'gam' : 'eco');
+    else if (side === 'gam' && p > seam + 2) setSide('eco');
+    else if (side === 'eco' && p < seam - 2) setSide('gam');
+  });
+  wrap.addEventListener('pointerleave', e => {
+    if (e.pointerType !== 'mouse') return;
+    aim(0, 0);
+    setSide('none');
+  });
+
+  /* ---------- labels: hover (mouse), tap and keyboard (toggle) ---------- */
+  wrap.addEventListener('pointerdown', e => { lastPointer = e.pointerType; }, true);
+  for (const s of ['gam', 'eco']) {
+    btn[s].addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setSide(s); });
+    btn[s].addEventListener('click', e => {
+      const toggle = e.detail === 0 || lastPointer !== 'mouse';   // keyboard or touch
+      setSide(toggle && side === s ? 'none' : s);
+      lastPointer = 'mouse';
+    });
+  }
+  wrap.addEventListener('keydown', e => { if (e.key === 'Escape') setSide('none'); });
+
+  /* ---------- parallax (mouse only; off with reduced motion) ---------- */
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  const clamp = v => Math.max(-1, Math.min(1, v));
+  function tick() {
+    cx += (tx - cx) * .08;
+    cy += (ty - cy) * .08;
+    wrap.style.setProperty('--mx', cx.toFixed(4));
+    wrap.style.setProperty('--my', cy.toFixed(4));
+    raf = Math.abs(tx - cx) > .001 || Math.abs(ty - cy) > .001 ? requestAnimationFrame(tick) : 0;
+  }
+  function aim(x, y) {
+    if (mqCalm.matches || !mqMouse.matches) { x = 0; y = 0; }
+    tx = clamp(x); ty = clamp(y);
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+
+  /* ---------- size changes ---------- */
+  const relayout = () => { setSeam(); chooseMode(); };
+  new ResizeObserver(relayout).observe(hero);
+  mqPhone.addEventListener('change', relayout);
+  if (document.fonts) document.fonts.ready.then(relayout);
+  wrap.dataset.side = 'none';
+  relayout();
+})();
