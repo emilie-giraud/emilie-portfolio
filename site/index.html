@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- NEEDS EMILIE APPROVAL: page title (her name) -->
+<title>Emilie Giraud</title>
+<meta name="description" content="My goal is to bring my experience in communications, community and partnerships to organisations working in conservation and environmental restoration.">
+<meta name="theme-color" content="#F6F2EA">
+<script>document.documentElement.className = 'js';</script>
+<link rel="preload" href="fonts/dela-gothic-one-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/hero/fig-wildlife-1374.webp" imagesrcset="assets/hero/fig-wildlife-700.webp 811w, assets/hero/fig-wildlife-1374.webp 1592w" imagesizes="(max-width: 700px) 85vw, 45vw">
+<link rel="stylesheet" href="css/main.css">
+<script src="js/nav.js" defer></script>
+<script src="js/hero.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="nav__bar" aria-label="Main">
+    <a class="nav__logo" href="./">emilie.</a>
+    <ul class="nav__links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#what-i-do">What I do</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#purpose">Purpose</a></li>
+      <li><a href="#selected-work">Selected work</a></li>
+      <li><a class="nav__cta" href="#contact">Let’s connect ↗</a></li>
+    </ul>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero-wrap" data-side="none">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 class="visually-hidden" id="hero-title">I bring people together and shake things up!</h1>
+
+      <div class="world world--gaming">
+        <img class="world__bg" alt=""
+             src="assets/hero/bg-gaming-1920.webp"
+             srcset="assets/hero/bg-gaming-1280.webp 1280w, assets/hero/bg-gaming-1920.webp 1920w, assets/hero/bg-gaming-2560.webp 2560w"
+             sizes="(max-width: 700px) 260vw, 100vw" width="2560" height="1435" fetchpriority="high">
+        <div class="world__wash"></div>
+        <img class="world__fig" alt=""
+             src="assets/hero/fig-gaming-1374.webp"
+             srcset="assets/hero/fig-gaming-700.webp 811w, assets/hero/fig-gaming-1374.webp 1592w"
+             sizes="(max-width: 700px) 85vw, 45vw" width="1592" height="1374">
+      </div>
+
+      <div class="world world--wildlife">
+        <img class="world__bg" alt=""
+             src="assets/hero/bg-wildlife-1920.webp"
+             srcset="assets/hero/bg-wildlife-1280.webp 1280w, assets/hero/bg-wildlife-1920.webp 1920w, assets/hero/bg-wildlife-2560.webp 2560w"
+             sizes="(max-width: 700px) 320vw, 100vw" width="2560" height="1161" fetchpriority="high">
+        <div class="world__wash"></div>
+        <img class="world__fig" alt="Emilie pointing to both sides"
+             src="assets/hero/fig-wildlife-1374.webp"
+             srcset="assets/hero/fig-wildlife-700.webp 811w, assets/hero/fig-wildlife-1374.webp 1592w"
+             sizes="(max-width: 700px) 85vw, 45vw" width="1592" height="1374">
+      </div>
+
+      <div class="hero__edge"></div>
+
+      <!-- "Gaming?" / "Wildlife?": requested by Thomas. NEEDS EMILIE APPROVAL -->
+      <button class="choice choice--gaming" type="button" aria-pressed="false" aria-controls="story"><span class="choice__paper">Gaming?</span></button>
+      <button class="choice choice--wildlife" type="button" aria-pressed="false" aria-controls="story"><span class="choice__paper">Wildlife?</span></button>
+    </section>
+
+    <div class="story" id="story" aria-live="polite">
+      <div class="story__paper">
+        <!-- NEEDS EMILIE APPROVAL: neutral prompt (phone only), not in content.md -->
+        <p class="story__text story__text--none">Gaming or wildlife? Pick one above.</p>
+        <p class="story__text story__text--gam">I’ve spent my career in <strong>video games</strong>. I started out working directly with <strong>player communities</strong>, listening to what mattered to people, figuring out what we could do about it and occasionally navigating a bit of online chaos. From there, I went on to lead <strong>communications for launches</strong>, build <strong>partnerships</strong> and help teams figure out what to say when things went sideways.</p>
+        <p class="story__text story__text--eco">I bring over a decade of communications and community-building experience to <strong>conservation</strong>. I can help organisations tell <strong>stories that make people care</strong>, build partnerships and create campaigns that give people practical ways to get involved in <strong>protecting wildlife</strong> and <strong>restoring biodiversity</strong>.</p>
+      </div>
+    </div>
+  </div>
+  <script>/* set the text mode before first paint (hero.js refines it) */
+    (function (w) { w.dataset.mode = matchMedia('(max-width: 700px)').matches ? 'below' : 'sheet'; w.querySelector('.story').dataset.text = 'none'; })(document.querySelector('.hero-wrap'));</script>
+</main>
+</body>
+</html>
