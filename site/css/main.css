@@ -233,7 +233,7 @@ img { display: block; }
 
 /* ---------- text under the hero (phone layout, no JS, or when the sheet can't fit) ---------- */
 .no-js .story,
-.hero-wrap[data-mode="below"] .story { padding: 20px max(4vw, 16px) 4px; min-height: 230px; }
+.hero-wrap[data-mode="below"] .story { padding: 20px max(4vw, 16px) 4px; }   /* no reserve: the space grows on tap (Thomas, 25 Nov) */
 .no-js .story__paper,
 .hero-wrap[data-mode="below"] .story__paper { max-width: 640px; }
 .hero-wrap[data-mode="below"] .story__paper { transition: opacity .3s ease; }
@@ -241,6 +241,33 @@ img { display: block; }
 .no-js .story__text--gam, .no-js .story__text--eco { display: block; }
 .no-js .story__text--eco { margin-top: 1em; --accent: var(--wildlife); }
 .no-js .story__text--none { display: none; }
+
+/* ---------- Purpose: torn dark-green band, key terms as straight torn tags ---------- */
+.purpose { position: relative; margin: clamp(22px, 3vw, 40px) 0 clamp(40px, 6vw, 80px); overflow-x: clip; }   /* the tilted layer must not widen the page */
+.purpose__under {   /* lime layer peeking out above and below the band */
+  position: absolute; inset: -14px 0 -12px;
+  background: var(--wildlife); transform: rotate(-.6deg); clip-path: var(--torn-under);
+}
+.purpose__band {
+  position: relative; padding: clamp(56px, 7vw, 100px) max(5vw, 16px);
+  background: var(--forest); color: var(--paper); clip-path: var(--torn-band);
+}
+.purpose__wrap { max-width: 1320px; margin: 0 auto; text-align: center; }
+.purpose__text {
+  max-width: 44ch; margin: 0 auto;
+  font: 700 clamp(26px, 3.2vw, 46px)/1.6 "Atkinson Hyperlegible", Verdana, sans-serif;
+  text-wrap: balance;
+}
+.purpose__nw { white-space: nowrap; }   /* a tag keeps its comma / full stop: no line starts with punctuation */
+.term {
+  display: inline-block; vertical-align: baseline; margin: 0 .06em;
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .38));
+  transition: transform .2s ease;
+}
+.term__paper { display: inline-block; padding: .06em .32em .12em; line-height: 1.15; clip-path: var(--torn); }
+.term--skill .term__paper { background: var(--gaming); color: var(--gaming-ink); }
+.term--cause .term__paper { background: var(--wildlife); color: var(--forest); }
+@media (hover: hover) { .term:hover { transform: translateY(-3px); } }
 
 /* ---------- phone layout ---------- */
 @media (max-width: 700px) {
@@ -264,5 +291,5 @@ img { display: block; }
 /* ---------- reduced motion: no parallax, no animated transitions ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hero-wrap { --pa: 0 !important; }
-  .nav__sticker, .nav__cta, .nav__cta-paper, .hero, .world__wash, .choice, .js .hero-wrap[data-mode="sheet"] .story, .hero-wrap[data-mode="below"] .story__paper { transition: none !important; }
+  .nav__sticker, .nav__cta, .nav__cta-paper, .term, .hero, .world__wash, .choice, .js .hero-wrap[data-mode="sheet"] .story, .hero-wrap[data-mode="below"] .story__paper { transition: none !important; }
 }

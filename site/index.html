@@ -84,6 +84,16 @@
   </div>
   <script>/* set the text mode before first paint (hero.js refines it) */
     (function (w) { w.dataset.mode = matchMedia('(max-width: 700px)').matches ? 'below' : 'sheet'; w.querySelector('.story').dataset.text = 'none'; })(document.querySelector('.hero-wrap'));</script>
+
+  <!-- Purpose statement, verbatim from content.md; the key terms are tags (layout only, ADR 0003) -->
+  <section class="purpose" id="purpose" aria-label="Purpose">
+    <div class="purpose__under"></div>
+    <div class="purpose__band">
+      <div class="purpose__wrap">
+        <p class="purpose__text">My goal is to bring my experience in <span class="purpose__nw"><span class="term term--skill"><span class="term__paper" style="--torn: var(--torn-term-1)">communications</span></span>,</span> <span class="term term--skill"><span class="term__paper" style="--torn: var(--torn-term-2)">community</span></span> and <span class="term term--skill"><span class="term__paper" style="--torn: var(--torn-term-3)">partnerships</span></span> to organisations working in <span class="term term--cause"><span class="term__paper" style="--torn: var(--torn-term-4)">conservation</span></span> and <span class="purpose__nw"><span class="term term--cause"><span class="term__paper" style="--torn: var(--torn-term-5)">environmental restoration</span></span>.</span></p>
+      </div>
+    </div>
+  </section>
 </main>
 </body>
 </html>
