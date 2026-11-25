@@ -301,3 +301,109 @@ Implemented as planned (S3.1–S3.7). Review: `node tools/shoot.mjs sprint-3/pas
 - **Dashed path line centred on the cards.** The mock's 3px dash *starts* at 74px (desktop) and 80px (vertical), so its centre is 1.5px off the card centre. The build shifts it by −1.5px (`translate`), which puts it exactly on the centre, as check 3 asks.
 - **Checks** (all screens 360–2560): equal strips, 26–36px overhang, phone alignment, card widths, path line through every card centre, rail dots at x = 7 with segments from dot centre to dot centre (desktop 10 / 40.3 / 70.5, 390px 10 / 40.3 / 90.8, both as in the mock; at 360px two roles wrap and the rail still joins the dots), title on one line from 1024, rules ≥24px, tag inside the picture. No horizontal scroll at any size.
 - **Keyboard:** no focusable items in the section; after the nav's "Experience" link the tag is 117px below the nav on desktop (181 vs 64) and 48px on phone. No-JS: identical (the section has no script). Reduced motion: nothing in the section animates.
+
+# Sprint 4 — Experience section, part 2 (the Trail)
+
+Spec (scope and exact values): `docs/SPRINT_4_SPEC.md` (S4.1–S4.9). Why, and what was rejected: `docs/CHANGES-v7.md`. Mock: `reference/prototype-v7/`, `<section class="gm v7 thru" id="gaming">`, the "through" variant only (the `.leg.r` mirroring and `OFF=64` "beside" code is ignored). Stack unchanged (ADR 0004). The picture, the Gaming tag and the number strips are not touched.
+
+**Thomas's OK, 25 Nov: plan approved; buttons link to the planned addresses (A).**
+
+**Question for Thomas (needed before task 5): where should the four "See Case Studies" buttons go until the case-study pages exist?**
+- **A (recommended): the planned addresses now** (`/work/communications-in-games/#communities`, `#international`, `#leadership`, `#ai-operations`). Nothing to change when the pages arrive, but until then a click shows "page not found".
+- B: a dead link (`href="#"`, as in the mock). A click does nothing, and keyboard and screen-reader users get a button that goes nowhere.
+- C: hide the buttons until the pages exist. The card footers then show only the stamps.
+
+Smaller one: the spec asks me to change "See a case study" to "See Case Studies" in `../content.md`. I'll do that and flag it for Emilie unless you say no.
+
+## S4-1. What changes, file by file
+| File | Change |
+|---|---|
+| `tools/prepare_assets.py` | New work-card step: crop `../card_chatgpt_rework.png` (2×2 grid) with the spec's boxes → WebP q88 at native size (≈593px), never upscaled → `site/assets/experience/work-{community,comms,leadership,ai}.webp`; prints the sizes. The boxes are stored relative to a 1254px grid, so a higher-resolution file with the same grid works with no code change. New stamps step: copy `../stamps/stamp-*.webp` losslessly, no resizing. Earlier outputs regenerate byte-identical (checked with `git status`). |
+| `site/index.html` | In `.experience__wrap`: remove `h3.experience__places` and `ol.experience__path`; add the title block, the four legs (Sprint 3 stop markup reused, plus the paw and an inner shadow wrapper), the four work cards and the end dot. Hero: new phone neutral prompt. `<script src="js/trail.js" defer>`. |
+| `site/css/main.css` | Tokens `--grain`, `--sage`, `--inkm`. Remove the `.experience__places` and `.experience__path::before` rules. New Trail block: sheet padding and grain, title block, legs grid, stop blocks, paw, work cards, tabs, highlights (shared with the hero's `.story strong`), button, stamps, layers for line/rings/bear, end dot, landing space; ≤860px and ≤700px rules; reduced-motion additions (paw, rings, button). New torn properties (S4-3). |
+| `site/js/trail.js` | New, `defer`. Creates the SVG (dashed path, walked path, rings) and the bear, builds the geometry, maps scroll to distance, marks stops visited. |
+| `tools/shoot.mjs` | Drop Sprint 3's title and path-line checks; add the eight new checks and the shots (S4-5). |
+| `docs/PLAN.md`, `CONTEXT.md`, `../content.md` | Build notes; CONTEXT "Neutral prompt"; content.md button text (if OK'd). |
+
+## S4-2. Markup
+```
+div.experience__sheet > div.experience__wrap  (position: relative: the trail container)
+  div.experience__head
+    <!-- NEEDS EMILIE APPROVAL: label new -->
+    p.experience__label > span (--torn: var(--torn-label)) "Where I’ve left my mark"
+    h3.experience__title
+      span.experience__title-lead "A few things I’ve built"
+      span.experience__title-way "along the way" + span.experience__dot > span.visually-hidden "."
+  ol.experience__trail
+    li.experience__leg.experience__leg--left|--right ×4
+      div.experience__stop
+        span.experience__year
+        div.experience__card
+          span.experience__paw (aria-hidden, inline paw SVG)
+          div.experience__card-shadow > div.experience__card-paper > img (logo, as Sprint 3)
+        ol.experience__roles
+      article.experience__work.experience__work--orange|--forest
+        div.experience__work-pic > img (work-*.webp, width/height, lazy, async, alt="")
+        div.experience__work-body
+          p.experience__work-tab > span (category)
+          h4.experience__work-title
+          p.experience__work-text (with <strong> highlights)
+          div.experience__work-foot
+            a.experience__cta (aria-label "See Case Studies: <title>") > span (--torn-cta-N) "See Case Studies" + chevron
+            ul.experience__stamps (style="--n:N") > li > img (alt = company)
+  div.experience__end (aria-hidden) > span.experience__dot.experience__dot--end
+  [added by trail.js: svg.experience__line and div.experience__bear > img alt="", both aria-hidden]
+```
+- Stop then card in the DOM on both sides; the grid places them, so the reading order stays chronological and stop-first.
+- `.experience__trail` gets no `z-index` (no stacking context), so stop blocks (4) sit over the bear (3), which sits over the cards (2) and the line (0).
+- The line and bear are created by the script, so with no JS there's nothing to hide. Paws are in the HTML at opacity 0 and only appear with `.is-visited`.
+
+## S4-3. Torn shapes
+As in Sprint 3: load `reference/prototype-v7/` in headless Chrome, read the clip-paths its seeded generator produced, and paste them as custom properties: `--torn-label` (2.5px, 16×4), `--torn-cta-1…4` (2.5px, 16×4), `--torn-work-1…4` (7px, 24×8). The logo cards keep `--torn-logo-1…4`.
+
+## S4-4. Decisions and small deviations
+- **Bear position** uses `transform: translate()` (as the mock does) rather than setting `left`/`top`. Same numbers as the spec, but it moves without re-laying out the page.
+- **Stamps' `--cta`**: I'll measure the real button width at both sizes and set `--cta` to it if it isn't 185/177px.
+- **Stamp sources**: the spec's `../stamps/` files, not the mock's `stamp/` copies. I'll compare them and say so in the report if they differ visibly.
+- **Landing space** `margin-bottom: max(62vh, 360px)` on the section is **temporary**, until the wildlife section sits below it.
+- **Highlights** reuse the hero's highlighter style through a shared rule rather than a copy.
+- **No-JS**: legs, stop blocks and cards lay out exactly the same; only the line, rings, bear and paws are missing.
+
+## S4-5. Verification (`node tools/shoot.mjs sprint-4/pass-1`)
+Existing checks keep running, minus Sprint 3's title and path-line checks. New:
+1. No horizontal scroll at 360–2560.
+2. "along the way" + dot on one line at every width (box height < 1.3 × font-size).
+3. Desktop: every vertical segment through a stop at its centre x ±1px; every ring on its stop block ±2px.
+4. Bear pacing at 1440 and 1024 in 40px scroll steps: ≤160px per step, always ≥12px inside the viewport.
+5. Visited: past a stop → paw opacity 1, ring solid; back above → paw 0, ring dashed.
+6. Stamps at 1440/1280/1100/960/861/700/390: same row as the button (±8px), 34–64px each, overlap ≤30%.
+7. End: bear centred on the end dot ±1px, its bottom within the dot.
+8. Layers: at a crossing the bear is over the picture; at a stop centre it's hidden behind the block.
+
+**Shots:** the section at 1440×900 (title, leg 1, a crossing, end), 1920×1080, 1024×768, 390×844; the four stops visited at 2×; community card at 1440 2×; two card footers at 390 2×; phone hero neutral. Compared with `reference/screenshots/trail-*.png` and `hero-390-neutral-prompt.png`.
+
+**Then:** keyboard (four buttons in order, focus ring visible, nav "Experience" still lands on the picture), reduced motion, no-JS, and every visible word against `../content.md` plus the Emilie list.
+
+## S4-6. Tasks (one commit each)
+0. Commit the Sprint 4 handoff files (spec, prompt, CHANGES-v7, CONTEXT, v7 mock, reference shots) on their own, as with Sprint 3's.
+1. Assets: work-card crops and stamps in `prepare_assets.py`; run it; commit the outputs.
+2. Torn shapes from the v7 mock → custom properties.
+3. Kraft sheet, grain, title block; remove the old title and path line.
+4. Legs and stop blocks (desktop and ≤860px), paw stamp.
+5. Work cards: picture, tab, title, text, highlights, button (with your link choice), stamps.
+6. `trail.js`: line, rings, bear, pacing, visited; end dot and landing space; reduced motion.
+7. Hero phone neutral prompt; CONTEXT.md; content.md button text.
+8. `shoot.mjs` checks and shots; run `sprint-4/pass-1`; fix what it finds; build notes and report.
+
+## S4-7. Copy not in content.md, or changed (for Emilie)
+- "Where I’ve left my mark" (new; replaces the kicker "Where I’ve made a difference").
+- "A few things I’ve built along the way." is now used (content.md's H2); "A few places I’ve helped along the way." is removed.
+- "See Case Studies" (content.md says "See a case study").
+- The AI card placed at Bluetile, with a Bluetile stamp; every other card placed at the earliest company content.md lists for it.
+- Phone prompt "Tap Gaming or Wildlife above to see that side of my story."
+- Still open from Sprint 3: roles and years from LinkedIn, Bluetile appearing at all, the café alt text, "6 Multinationals…" removed.
+
+## S4-8. Open risks
+- The card pictures are ≈593px, so the phone's wide band is soft on 2× screens until a higher-resolution grid arrives (the script picks it up).
+- The bear's pacing depends on layout. Fonts loading late shift everything, so the path rebuilds on `document.fonts.ready`, `load` and resize.
+- The landing space leaves a tall empty area under the section until the wildlife section exists.
