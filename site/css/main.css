@@ -203,9 +203,14 @@ img { display: block; }
   top: min(calc(100cqh - .13 * var(--fh) - 36px), calc(100cqh - var(--lf) - 35px - 34px));
   padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;
   translate: calc(var(--mx) * 10px * var(--pa)) calc((var(--my) + 1) * 3px * var(--pa));
-  transition: transform .2s, filter .2s;
+  transition: transform .2s, filter .2s, opacity .3s;
 }
 .choice:focus-visible { outline-offset: 6px; }
+/* Thomas, 25 Nov: the other side's label fades back while one side is chosen;
+   it comes back to full on hover or keyboard focus so it still reads as clickable */
+[data-side="gam"] .choice--wildlife,
+[data-side="eco"] .choice--gaming { opacity: .45; }
+[data-side] .choice:hover, [data-side] .choice:focus-visible { opacity: 1; }
 .choice__paper {
   display: block; min-height: 56px; padding: 16px 30px 19px;
   font: 400 var(--lf)/1 "Dela Gothic One", Impact, sans-serif; white-space: nowrap;
