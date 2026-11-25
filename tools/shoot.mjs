@@ -244,6 +244,69 @@ const CHECKS = `(() => {
            tagGap: Math.round(tagGap), lines, tagShown };
 })()`;
 
+/* sprint 3: Experience section (strips, career path, role rail, title, tag), once per viewport */
+const EXP_CHECKS = `(() => {
+  const issues = [], R = el => el.getBoundingClientRect(), W = innerWidth;
+  const px = v => parseFloat(v) || 0, P = (el, p) => getComputedStyle(el, p);
+  const tr = cs => { const t = (cs.translate || '').split(' ').map(px); return [t[0] || 0, t[1] || 0]; };
+  const img = R(document.querySelector('.experience__img'));
+  // strips
+  const strips = [...document.querySelectorAll('.experience__strip')].map(R);
+  if (W > 700) {
+    const ws = strips.map(s => s.width);
+    if (Math.max(...ws) - Math.min(...ws) > 1) issues.push('strips not equal width (' + ws.map(Math.round).join('/') + ')');
+    const ov = strips.map(s => s.bottom - img.bottom);
+    if (ov.some(o => o < 25.5 || o > 36.5)) issues.push('strips overlap the picture edge by ' + ov.map(o => o.toFixed(1)).join('/') + 'px (26–36)');
+  } else {
+    const nr = [...document.querySelectorAll('.experience__strip strong')].map(e => R(e).right);
+    const ll = [...document.querySelectorAll('.experience__strip span')].map(e => R(e).left);
+    if (Math.max(...nr) - Math.min(...nr) > 1) issues.push('phone: numbers not right-aligned (' + nr.map(v => v.toFixed(1)).join('/') + ')');
+    if (Math.max(...ll) - Math.min(...ll) > 1) issues.push('phone: labels not left-aligned (' + ll.map(v => v.toFixed(1)).join('/') + ')');
+  }
+  for (const li of document.querySelectorAll('.experience__strip')) {
+    const a = R(li.querySelector('strong')), b = R(li.querySelector('span'));
+    if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) issues.push('strip "' + li.textContent.trim() + '": number overlaps label');
+    const p = R(li); if (a.left < p.left || b.right > p.right + .5) issues.push('strip "' + li.textContent.trim() + '": text sticks out');
+  }
+  // career path
+  const path = document.querySelector('.experience__path'), pr = R(path), pb = P(path, '::before'), [tx, ty] = tr(pb);
+  const cards = [...document.querySelectorAll('.experience__card')].map(R);
+  let line;
+  if (W > 860) {
+    const cw = cards.map(c => c.width);
+    if (Math.max(...cw) - Math.min(...cw) > .5) issues.push('logo cards not the same width (' + cw.map(Math.round).join('/') + ')');
+    const y = pr.top + px(pb.top) + ty + px(pb.borderTopWidth) / 2, x0 = pr.left + px(pb.left), x1 = pr.right - px(pb.right);
+    line = { y: +y.toFixed(1), x0: Math.round(x0), x1: Math.round(x1) };
+    for (const c of cards) if (Math.abs(c.top + c.height / 2 - y) > 1) issues.push('path line ' + (y - c.top - c.height / 2).toFixed(1) + 'px off a card centre');
+    if (Math.abs(x0 - cards[0].left) > 1) issues.push('path line does not start at the first card');
+    if (x1 < cards[3].left - 1 || x1 > cards[3].right) issues.push('path line does not end under the last card');
+  } else {
+    const x = pr.left + px(pb.left) + tx + px(pb.borderLeftWidth) / 2;
+    line = { x: +x.toFixed(1) };
+    for (const c of cards) if (Math.abs(c.left + c.width / 2 - x) > 1) issues.push('path line ' + (x - c.left - c.width / 2).toFixed(1) + 'px off a card centre');
+  }
+  // role rail: dots on x = 7px of the list, segments from dot centre to dot centre
+  const rail = [...document.querySelectorAll('.experience__roles')].find(o => o.children.length > 1), rl = R(rail);
+  const lis = [...rail.children], dots = lis.map(li => { const r = R(li), d = P(li, '::before'); return [r.left + px(d.left) + px(d.width) / 2 - rl.left, r.top + px(d.top) + px(d.height) / 2 - rl.top]; });
+  for (const [x] of dots) if (Math.abs(x - 7) > .5) issues.push('rail dot at x ' + x.toFixed(2) + ' (7)');
+  lis.slice(0, -1).forEach((li, i) => { const r = R(li), s = P(li, '::after'), y0 = r.top + px(s.top) - rl.top, y1 = y0 + px(s.height), sx = r.left + px(s.left) + px(s.width) / 2 - rl.left;
+    if (Math.abs(y0 - dots[i][1]) > .5 || Math.abs(y1 - dots[i + 1][1]) > .5) issues.push('rail segment ' + y0.toFixed(1) + '→' + y1.toFixed(1) + ' vs dots ' + dots[i][1].toFixed(1) + '→' + dots[i + 1][1].toFixed(1));
+    if (Math.abs(sx - 7) > .5) issues.push('rail segment at x ' + sx.toFixed(2)); });
+  if (lis.some(li => li.children.length) ) issues.push('unexpected markup in roles');
+  // title: one line at >= 1024, dashed rules >= 24px both sides
+  const h = document.querySelector('.experience__places'), rg = document.createRange(); rg.selectNodeContents(h.querySelector('span'));
+  const tl = new Set([...rg.getClientRects()].map(r => Math.round(r.top))).size;
+  if (W >= 1024 && tl > 1) issues.push('title on ' + tl + ' lines');
+  const rb = px(P(h, '::before').width), ra = px(P(h, '::after').width);
+  if (rb < 23.5 || ra < 23.5) issues.push('title rules too short (' + rb.toFixed(0) + '/' + ra.toFixed(0) + 'px)');
+  // Gaming tag inside the picture
+  const tag = R(document.querySelector('.experience__tag-paper'));
+  if (tag.left < img.left || tag.right > img.right || tag.top < img.top || tag.bottom > img.bottom) issues.push('Gaming tag outside the picture');
+  return { issues, line, dots: dots.map(d => d.map(v => +v.toFixed(1))), titleLines: tl, rules: [Math.round(rb), Math.round(ra)],
+           strips: strips.map(s => Math.round(s.width)), cardW: Math.round(cards[0].width) };
+})()`;
+const expRows = [];
+
 /* ---------- run ---------- */
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
@@ -253,6 +316,7 @@ const record = async (name, state) => { const r = await evaluate(CHECKS); rows.p
 for (const [name, w, h, touch] of VIEWPORTS) {
   await open(`${ORIGIN}/`, { w, h, touch });
   await shot(`${name}-1-neutral.png`); await record(name, 'neutral');
+  expRows.push({ name, ...(await evaluate(EXP_CHECKS)) });
   for (const [i, s, label] of [[2, 'gaming', '.choice--gaming'], [3, 'wildlife', '.choice--wildlife']]) {
     if (touch) {
       await evaluate(`document.querySelector('.hero-wrap').dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true })); document.querySelector('${label}').click(); true`);
@@ -341,9 +405,41 @@ for (const [name, w, h, touch] of [['mock-desktop-1440x900', 1440, 900, false], 
   await shot(`${name}-4-purpose.png`, false, { x: 0, y: p.y, width: w, height: p.h });
 }
 
+// sprint 3: the Experience section, build next to the mock (compare with reference/screenshots/experience-*.png)
+const sectionBox = sel => evaluate(`(async () => { const s = document.querySelector('${sel}'); s.scrollIntoView(); await new Promise(r => setTimeout(r, 300));
+  const i = s.querySelector('img'); if (i && !i.complete) await new Promise(r => { i.onload = i.onerror = r; });
+  const r = s.getBoundingClientRect(); return { y: r.top + scrollY - 40, h: r.height + 90 }; })()`);
+const railBox = sel => evaluate(`(() => { const o = [...document.querySelectorAll('${sel}')].find(o => o.children.length > 1), s = o.parentElement.getBoundingClientRect(), r = o.getBoundingClientRect();
+  return { x: s.left - 12, y: s.top + scrollY - 12, width: Math.max(s.width, r.right - s.left) + 24, height: r.bottom - s.top + 24 }; })()`);
+for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['desktop-1920', 1920, 1080, false], ['tablet-1024', 1024, 768, true], ['phone-390', 390, 844, true]]) {
+  for (const [who, url, sel, rails] of [['build', `${ORIGIN}/`, '#experience', '.experience__roles'], ['mock', `${ORIGIN}/mock/`, '#gaming', '.gm .steps']]) {
+    await open(url, { w, h, touch });
+    const b = await sectionBox(sel);
+    await shot(`${who === 'mock' ? 'mock' : 'extra'}-${name}-experience.png`, false, { x: 0, y: b.y, width: w, height: b.h });
+    if (name === 'desktop-1440' || name === 'phone-390') {
+      await open(url, { w, h, touch, dpr: 2 });
+      await sectionBox(sel);
+      await shot(`${who === 'mock' ? 'mock' : 'extra'}-${name}-scopely-rail-2x.png`, false, await railBox(rails));
+    }
+  }
+}
+// keyboard: the nav's Experience link lands on the section with the tag clear of the sticky nav
+const anchor = {};
+for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['phone-390', 390, 844, true]]) {
+  await open(`${ORIGIN}/`, { w, h, touch });
+  anchor[name] = await evaluate(`(async () => { location.hash = '#experience'; await new Promise(r => setTimeout(r, 600));
+    const nav = document.querySelector('header').getBoundingClientRect().bottom, t = document.querySelector('.experience__tag-paper').getBoundingClientRect().top,
+      foc = [...document.querySelectorAll('#experience a, #experience button, #experience [tabindex]')].length;
+    return { navBottom: Math.round(nav), tagTop: Math.round(t), focusables: foc }; })()`);
+  if (anchor[name].tagTop < anchor[name].navBottom + 8) navIssues.push(`${name}: Experience tag under the sticky nav after the anchor jump`);
+  if (anchor[name].focusables) navIssues.push(`${name}: focusable items in the Experience section`);
+}
+
 /* ---------- report ---------- */
 const bad = rows.filter(r => r.issues.length);
 if (navIssues.length) bad.push(...navIssues);
+const expBad = expRows.filter(r => r.issues.length);
+bad.push(...expBad);
 const md = [
   `# Screenshot review — ${SPRINT.replace(/sprint-(\d+)\/pass-(\d+)/, 'Sprint $1, pass $2')}`, '',
   `Generated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} by \`node tools/shoot.mjs ${SPRINT}\`.`, '',
@@ -365,6 +461,14 @@ const md = [
   '',
   '## Tab order', '',
   ...Object.entries(tabOrder).map(([n, v]) => `- ${n}: ${v}`),
+  '',
+  '## Experience section (sprint 3)', '',
+  'Checks per screen: strips equal width ±1px and hanging 26–36px below the picture (phone: numbers right-aligned and labels left-aligned ±1px), number never over its label · logo cards equal width, dashed line through every card centre ±1px, first card to last (≤860px: vertical, through every card centre) · role rail dots on x = 7px ±0.5 and segments dot centre to dot centre ±0.5 · title on one line at ≥1024, rules ≥24px · Gaming tag inside the picture. Extra files: `extra-*-experience.png` / `mock-*-experience.png`, `*-scopely-rail-2x.png`.', '',
+  '| Screen | Strips (px) | Card | Path line | Rail dots (x, y) | Title lines | Rules | Problems |',
+  '|---|---|---|---|---|---|---|---|',
+  ...expRows.map(r => `| ${r.name} | ${r.strips.join(' / ')} | ${r.cardW} | ${JSON.stringify(r.line).replace(/"/g, '')} | ${r.dots.map(d => d.join(', ')).join(' · ')} | ${r.titleLines} | ${r.rules.join(' / ')} | ${r.issues.join('; ') || 'none'} |`),
+  '',
+  ...Object.entries(anchor).map(([n, a]) => `- ${n}, after the "Experience" link: nav bottom ${a.navBottom}px, tag top ${a.tagTop}px, focusable items in the section: ${a.focusables}`),
   '',
 ].join('\n');
 await writeFile(join(OUT, 'REPORT.md'), md);
