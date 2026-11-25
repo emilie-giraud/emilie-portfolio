@@ -13,6 +13,10 @@ And into --exp-out (default ./site/assets/experience):
   cafe-{1280,1672,2560}.webp         gaming café picture, only the widths the source is wide enough for
   logo-{playstation,gameloft,scopely,bluetile}.webp
                                      trimmed to the alpha bbox, fit into 480x160; prints sqrt(aspect) for the CSS
+  work-{community,comms,leadership,ai}.webp
+                                     the four work-card pictures, cropped from the 2x2 grid at native size
+  stamp-{playstation,gameloft,scopely,bluetile}.webp
+                                     card stamp marks from ../stamps, copied losslessly
 
 These are the same treatments used in the approved prototype (reference/prototype). Emilie's face
 is never redrawn: only a light colour shift towards the scene, a light wrap on her edge, and a
@@ -24,6 +28,7 @@ Usage (from C:\\Projects\\Emilie_Revamp\\website):
   python tools/prepare_assets.py
 """
 import argparse
+import shutil
 from pathlib import Path
 
 import cv2
@@ -41,7 +46,17 @@ p.add_argument("--out", default=Path(__file__).resolve().parents[1] / "site" / "
 p.add_argument("--brand-out", default=Path(__file__).resolve().parents[1] / "site" / "assets" / "brand")
 p.add_argument("--cafe", default=ROOT / "backgrounds" / "v5 - Cozy Paper-Craft Gaming Café.png")
 p.add_argument("--exp-out", default=Path(__file__).resolve().parents[1] / "site" / "assets" / "experience")
+p.add_argument("--cards", default=ROOT / "card_chatgpt_rework.png")
+p.add_argument("--stamps", default=ROOT / "stamps")
 args = p.parse_args()
+
+CARDS_GRID = 1254                  # width of the grid the crop boxes were measured on
+WORK_CARDS = {                     # (x0, y0, x1, y1) on that grid
+    "community": (21, 20, 614, 614),
+    "comms": (639, 20, 1232, 614),
+    "leadership": (21, 639, 614, 1231),
+    "ai": (639, 639, 1232, 1231),
+}
 
 CAFE_WIDTHS = (1280, 1672, 2560)   # only the ones the source is wide enough for (never upscaled)
 LOGOS = {                          # sources in C:\Projects\Emilie_Revamp
@@ -161,6 +176,21 @@ for name, src in LOGOS.items():
     logo.save(exp / f"logo-{name}.webp", "WEBP", quality=92)
     a = logo.width / logo.height
     print(f"Logo {name}: {logo.width}x{logo.height}, aspect {a:.3f} -> --ars (sqrt) {a ** .5:.3f}")
+
+# Experience work cards: crop the 2x2 picture grid at its native size (never upscaled).
+# The boxes are measured on the 1254px grid and scaled to the source, so a sharper file with the
+# same grid drops in with no code change.
+cards = Image.open(args.cards).convert("RGB")
+k = cards.width / CARDS_GRID
+for name, box in WORK_CARDS.items():
+    img = cards.crop(tuple(round(v * k) for v in box))
+    img.save(exp / f"work-{name}.webp", "WEBP", quality=88)
+    print(f"Work card {name}: {img.width}x{img.height}")
+
+# Card stamps: already tinted by the design track, copied losslessly with no resizing
+for src in sorted(Path(args.stamps).glob("stamp-*.webp")):
+    shutil.copyfile(src, exp / src.name)
+    print(f"Stamp {src.name}: {'x'.join(map(str, Image.open(src).size))}")
 
 print("Wrote", *sorted(x.name for x in out.glob("*.webp")))
 print(f"Figure: {fg.width}x{fg.height} -> CSS --fig-ratio: {fg.width / fg.height:.4f}  (width / height)")
