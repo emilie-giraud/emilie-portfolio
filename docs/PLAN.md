@@ -196,3 +196,108 @@ Implemented as planned (S2.1–S2.7). Review: `node tools/shoot.mjs sprint-2/pas
 - **Phone menu:** opening it from the keyboard moves focus to its first link (the links come before the Menu button in the page order); a tap doesn't.
 - Tab order checked automatically: desktop logo → 5 links → Let’s connect → Gaming? → Wildlife?; phone logo → Let’s connect → Menu → Gaming? → Wildlife? (both after "Skip to content").
 - **Phone labels at the bottom** (Thomas, 25 Nov, after the first deploy). "Gaming?" / "Wildlife?" no longer sit at the top on phones. They sit at her hand height near the bottom, pinned 8px from each screen edge, over her hands and wrists, never above her waist. They're too wide to sit at her fingertips as on desktop, so they're a bit smaller on phones (text `clamp(18px, 5.2vw, 22px)`, was 20–26px). With the top free, the tagline only needs 14px from the hero's top. Review: `screenshots/sprint-2/pass-2/` (no problems).
+
+# Sprint 3 — Experience section, part 1 (picture, numbers, career path)
+
+Spec (scope and exact values): `docs/SPRINT_3_SPEC.md` (S3.1–S3.7). Why: `docs/CHANGES-v3.md` from "1b". Mock: `reference/prototype/` (v4), `<section class="gm" id="gaming">`. Stack and architecture unchanged (ADR 0004). **This section adds no JavaScript.** The four experience cards and "See a case study" are not in this sprint.
+
+## S3-1. What changes, file by file
+| File | Change |
+|---|---|
+| `tools/prepare_assets.py` | New experience step, output `site/assets/experience/`. **Café:** `--cafe` (default `../backgrounds/v5 - Cozy Paper-Craft Gaming Café.png`) → WebP q86 at 1280, 1672 and 2560 wide, each only if the source is at least that wide (never upscaled). The script prints the widths it wrote. An upscaled source later = re-run the script and add the 2560 entry to `srcset` (one line of HTML). **Logos:** PlayStation (colour mark), Gameloft, Scopely, Bluetile → trim to alpha bbox → fit 480×160 → WebP q92 → `logo-<name>.webp`; prints each aspect and its `sqrt`. Hero and bear outputs regenerate byte-identical (checked with `git status`). |
+| `site/index.html` | New `<section class="experience" id="experience" aria-labelledby="experience-title">` right after the Purpose section (markup in S3-2). The nav's "Experience" link already points at `#experience`; the mock's `#gaming` is not used. |
+| `site/css/main.css` | New "Experience" block: picture + fades, Gaming tag, number strips, kraft sheet + tears, title with dashed rules, career path, role rail; ≤860px (vertical path) and ≤700px (stacked strips, phone picture) rules; new torn custom properties (S3-3). Nothing animates, so the reduced-motion list is unchanged. |
+| `tools/shoot.mjs` | New checks and shots (S3-5). |
+| `docs/PLAN.md`, `CONTEXT.md` | Build notes; CONTEXT only if a name changes (it already has the Sprint 3 terms). |
+
+## S3-2. Markup (BEM, like the rest of the build)
+```
+section.experience#experience
+  div.experience__scene
+    img (cafe-1280/1672 srcset, sizes="100vw", width/height, loading=lazy, decoding=async, alt = spec text)
+    h2.experience__tag#experience-title > span.experience__tag-paper "Gaming"
+    ul.experience__numbers > li.experience__strip ×3 > div.experience__strip-paper (--torn: var(--torn-strip-N))
+        > strong "10+" + span "Years of experience"
+  div.experience__sheet
+    div.experience__wrap
+      <!-- NEEDS EMILIE APPROVAL: title new; roles and years from her LinkedIn -->
+      h3.experience__places > span "A few places I’ve helped along the way."
+      ol.experience__path > li.experience__stop ×4
+        span.experience__year · div.experience__card > div.experience__card-paper > img (alt = company, --ars)
+        · ol.experience__roles (Scopely: reversed)
+```
+- The picture's fades are `::before`/`::after` of `.experience__scene` (no extra elements).
+- Strips are a real list, each number a `<strong>`.
+- Path is an `<ol>` (chronological); roles are `<ol>`, and Scopely's has `reversed` so the numbering matches "latest first".
+
+## S3-3. Torn shapes
+I'll take them **straight from the mock** instead of regenerating them: load `reference/prototype/` in headless Chrome, read the clip-paths its seeded generator produced, and paste them as custom properties. That reproduces the reference screenshots' edges exactly, with no call-order replay to get wrong.
+- `--torn-gaming-h2` (the mock's `.gm .tag` shape, 5px);
+- `--torn-strip-1…3`, `--torn-logo-1…4` (4px, 18×4 points, one each);
+- `--rip-top` (the mock's `.tl` rip) and `--rip-bottom` (the mock's `.cards` rip): 61 points, 6–20px, one straight side.
+
+## S3-4. Decisions, and one proposed deviation
+- **Bottom tear: I follow the mock, not the spec's wording.**
+  - The spec says "a page-coloured strip covering the sheet's last ~20px plus its shadow copy". Built that way, the page would look as if it lay on top of the sheet, with the shadow on the kraft side.
+  - The mock (and `experience-desktop-1440.png`) does the opposite: a **kraft-coloured** jagged strip hangs 6–20px below the sheet onto the page, and its shadow copy sits 4px lower, on the page.
+  - So I'll build the mock's version. The sheet's `::before`/`::after` already draw the top tear, so the bottom one goes on `.experience::before/::after`, pinned to the section's bottom (which is the sheet's bottom). The cards sprint moves it onto the cards block, as in the mock.
+- `--ars` (sqrt of each logo's aspect) goes inline on each `<img>`, using the values the asset script prints. Expected ≈ 1.148 / 1.199 / 1.323 / 2.202, as in the mock.
+- **Role rail and phone strips.**
+  - The role rail uses `ol:has(li+li)` as in the spec, and the phone strips use `subgrid`. Every current browser supports both.
+  - Without `:has` (old browsers), Scopely's roles show as a plain list with no dots, which still reads fine.
+- **Colours** reuse the existing tokens: `--gaming` #E58A5C, `--gaming-deep` #C9552A, `--gaming-ink` #4A1E0D, `--forest` and `--page`. One new token: `--kraft: #E8DCC3`.
+
+## S3-5. Verification (`node tools/shoot.mjs sprint-3/pass-1`)
+The existing hero/nav/Purpose checks keep running. New automatic checks:
+1. No horizontal scroll at any width from 360 to 2560 (every viewport in the list).
+2. **Strips.**
+   - >700px: all three equal width ±1px; in each strip, the number's box doesn't overlap the label's box; the strips overlap the picture's bottom edge by 26–36px.
+   - ≤700px: the numbers' right edges and the labels' left edges align ±1px.
+3. **Path.**
+   - >860px: all logo cards the same width; the dashed line's y within ±1px of every card's vertical centre; the line starts at the first card's left edge and ends at or under the last card.
+   - ≤860px: the line's x within ±1px of every card's horizontal centre.
+4. **Rail** at 1440 and 390: every dot centre at x = list-left + 7 ±0.5px; every segment's top and bottom at a dot centre ±0.5px ("Player Experience Director" wraps at 390).
+5. **Title:** one line at ≥1024; both dashed rules ≥24px wide at every width.
+6. **Gaming tag** fully inside the picture. Whether it clears the people band is a visual check against the reference.
+
+**New shots:** the section at 1440×900, 1920×1080, 1024×768 and 390×844, plus the Scopely rail at 2× (1440, 390), next to the same shots of the mock. I'll compare them with `reference/screenshots/experience-*.png`.
+
+**Then the usual passes:**
+- keyboard: no focusable items in the section; the nav "Experience" link lands with the tag clear of the sticky nav;
+- reduced motion;
+- no-JS (identical);
+- every visible word against `../content.md` and the Emilie list.
+
+## S3-6. Tasks (one commit each)
+1. Assets: experience step in `prepare_assets.py`, run it, commit `site/assets/experience/` (note the printed aspects).
+2. Torn shapes from the mock → custom properties in `main.css`.
+3. Section markup + picture, fades, Gaming tag, number strips (desktop, tablet, phone).
+4. Kraft sheet with both tears, title with dashed rules, career path (row and vertical), Scopely role rail.
+5. `shoot.mjs`: new checks + shots; run `sprint-3/pass-1`; fix what it finds.
+6. Build notes here, `CONTEXT.md` if names change, report with the Emilie list.
+
+Commits include only my files. The Sprint 3 handoff files (`docs/SPRINT_3_*`, `docs/CHANGES-v3.md`, `CONTEXT.md`, `reference/`) stay uncommitted unless Thomas says otherwise.
+
+## S3-7. Copy not in content.md (for Emilie)
+- "Gaming" as the section heading (the hero's "Gaming?" without the question mark). content.md's kicker "Where I've made a difference" and H2 "A few things I've built along the way." are not used (Thomas's decision).
+- "A few places I’ve helped along the way.": new.
+- **All roles and years in the career path** (from her LinkedIn), including:
+  - whether Bluetile (her current job) should appear;
+  - PlayStation shown for "Sony Computer Entertainment Europe".
+- The café picture's alt text.
+- Removed on purpose: "6 Multinationals and startups supported".
+
+## S3-8. Open risks
+- The café picture is 1672px wide, so it's soft on screens above ~1700px until Thomas's upscaled file arrives (the script already handles it).
+- The phone strips' number column is sized from Dela Gothic One. If the font fails to load, the fallback (Impact) is narrower, so nothing overflows.
+- The `#experience` anchor lands on the picture, so the tag sits ~64–120px below the nav, as in the mock. I'll check it in the keyboard pass.
+
+## Build notes (sprint 3)
+Implemented as planned (S3.1–S3.7). Review: `node tools/shoot.mjs sprint-3/pass-1` → `screenshots/sprint-3/pass-1/`. Additions and differences from the spec/mock:
+- **Assets.** Café at 1280 and 1672 (the source is 1672 wide, so no 2560 yet). Logo sqrt(aspect) printed by the script: PlayStation 1.148, Gameloft 1.199, Scopely 1.323, Bluetile 2.202, identical to the mock. Hero and bear outputs regenerated byte-identical.
+- **Torn shapes** were read from the mock's rendered DOM (headless Chrome `--dump-dom`), so every edge in the section is the mock's own.
+- **Bottom tear** as proposed in S3-4: a kraft strip hanging over the page with its shadow below, drawn by `.experience::before/::after`. The section has `margin-bottom: clamp(40px, 6vw, 80px)` so the tear doesn't touch the end of the page; the cards sprint replaces it.
+- **Purpose margin-bottom** is now `clamp(14px, 1.6vw, 20px)`. The spec says "already", but the build still had Sprint 2's 40–80px; the v4 mock has 14–20px.
+- **Dashed path line centred on the cards.** The mock's 3px dash *starts* at 74px (desktop) and 80px (vertical), so its centre is 1.5px off the card centre. The build shifts it by −1.5px (`translate`), which puts it exactly on the centre, as check 3 asks.
+- **Checks** (all screens 360–2560): equal strips, 26–36px overhang, phone alignment, card widths, path line through every card centre, rail dots at x = 7 with segments from dot centre to dot centre (desktop 10 / 40.3 / 70.5, 390px 10 / 40.3 / 90.8, both as in the mock; at 360px two roles wrap and the rail still joins the dots), title on one line from 1024, rules ≥24px, tag inside the picture. No horizontal scroll at any size.
+- **Keyboard:** no focusable items in the section; after the nav's "Experience" link the tag is 117px below the nav on desktop (181 vs 64) and 48px on phone. No-JS: identical (the section has no script). Reduced motion: nothing in the section animates.
