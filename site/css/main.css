@@ -258,7 +258,7 @@ img { display: block; }
 .no-js .story__text--none { display: none; }
 
 /* ---------- Purpose: torn dark-green band, key terms as straight torn tags ---------- */
-.purpose { position: relative; margin: clamp(22px, 3vw, 40px) 0 clamp(40px, 6vw, 80px); overflow-x: clip; }   /* the tilted layer must not widen the page */
+.purpose { position: relative; margin: clamp(22px, 3vw, 40px) 0 clamp(14px, 1.6vw, 20px); overflow-x: clip; }   /* the tilted layer must not widen the page */
 .purpose__under {   /* lime layer peeking out above and below the band */
   position: absolute; inset: -14px 0 -12px;
   background: var(--wildlife); transform: rotate(-.6deg); clip-path: var(--torn-under);
@@ -283,6 +283,53 @@ img { display: block; }
 .term--skill .term__paper { background: var(--gaming); color: var(--gaming-ink); }
 .term--cause .term__paper { background: var(--wildlife); color: var(--forest); }
 @media (hover: hover) { .term:hover { transform: translateY(-3px); } }
+
+/* ---------- Experience: café picture with the "Gaming" tag, number strips on its bottom edge ---------- */
+.experience { position: relative; }
+.experience__scene { position: relative; }
+.experience__img {   /* framed on the people: less ceiling */
+  display: block; width: 100%; height: clamp(380px, 44vw, 640px);
+  object-fit: cover; object-position: 50% 78%;
+}
+.experience__scene::before, .experience__scene::after {   /* fades into the page, as the hero's bottom edge */
+  content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none;
+}
+.experience__scene::before { top: 0; height: 11%; background: linear-gradient(to top, rgba(246, 242, 234, 0), rgba(246, 242, 234, .7) 55%, var(--page)); }
+.experience__scene::after { bottom: 0; height: 16%; background: linear-gradient(to bottom, rgba(246, 242, 234, 0), rgba(246, 242, 234, .7) 55%, var(--page)); }
+.experience__tag {
+  position: absolute; z-index: 2; top: clamp(64px, 8vw, 120px); left: max(4vw, 16px); margin: 0;
+  transform: rotate(-3deg); filter: drop-shadow(5px 4px 0 var(--gaming-ink));
+}
+.experience__tag-paper {
+  display: block; padding: 16px 30px 19px; background: var(--gaming); color: var(--gaming-ink);
+  font: 400 clamp(26px, 2.7vw, 38px)/1 "Dela Gothic One", Impact, sans-serif; clip-path: var(--torn-gaming-h2);
+}
+.experience__numbers {   /* three equal strips hanging below the picture's edge */
+  position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(-1 * clamp(26px, 2.4vw, 36px));
+  display: flex; justify-content: center; gap: clamp(18px, 2.4vw, 32px);
+  max-width: 1152px; margin: 0 auto; padding: 0 16px; list-style: none;
+}
+.experience__strip { flex: 1 1 0; min-width: 0; filter: drop-shadow(5px 5px 0 var(--gaming-ink)); }
+.experience__strip-paper {
+  display: flex; align-items: center; justify-content: center; gap: 16px; height: 100%;
+  padding: 20px 24px 22px; background: var(--gaming); color: var(--gaming-ink); clip-path: var(--torn);
+}
+.experience__strip strong { flex: none; font: 400 clamp(34px, 3.7vw, 54px)/1 "Dela Gothic One", Impact, sans-serif; }   /* never shrinks under the label */
+.experience__strip span { flex: 0 1 auto; min-width: 0; max-width: 17ch; font: 700 clamp(15px, 1.3vw, 18px)/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; text-wrap: balance; }
+
+@media (max-width: 700px) {
+  .experience__img { height: 360px; object-position: 56% 60%; }
+  .experience__tag { top: 44px; left: 16px; }
+  /* strips stack under the picture; the number and label columns are shared by all three (subgrid) */
+  .experience__numbers {
+    position: relative; bottom: auto; margin: -44px 16px 0; padding: 0;
+    display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 12px;
+  }
+  .experience__strip, .experience__strip-paper { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+  .experience__strip-paper { column-gap: 14px; padding: 14px 18px 16px; }
+  .experience__strip strong { font-size: 34px; text-align: right; }
+  .experience__strip span { max-width: none; }
+}
 
 /* ---------- phone layout ---------- */
 @media (max-width: 700px) {
