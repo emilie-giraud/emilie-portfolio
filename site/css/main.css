@@ -20,7 +20,7 @@
   --forest: #1E3A2F;      /* wildlife ink */
   --paper: #F7F1E3;       /* text sheet */
   --gaming: #E58A5C;
-  --kraft: #E8DCC3;       /* Experience: kraft sheet under the career path */
+  --kraft: #E8DCC3;       /* Experience: kraft sheet and stop blocks */
   --gaming-deep: #C9552A;
   --gaming-ink: #4A1E0D;
   --gaming-paper: #FFF6EA;
@@ -247,7 +247,7 @@ img { display: block; }
 
 /* ---------- text sheet (beside her, on the side the chosen world left uncovered) ---------- */
 .story__text { margin: 0; font: 400 18px/1.55 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); display: none; }
-.story strong { font-weight: 700; background: linear-gradient(transparent 58%, var(--accent) 58%); }
+.story strong, .experience__work-text strong { font-weight: 700; background: linear-gradient(transparent 58%, var(--accent) 58%); }
 .story { --accent: var(--gaming); }
 .story[data-text="eco"] { --accent: var(--wildlife); }
 .story[data-text="none"] .story__text--none,
@@ -337,12 +337,18 @@ img { display: block; }
 .experience__strip strong { flex: none; font: 400 clamp(34px, 3.7vw, 54px)/1 "Dela Gothic One", Impact, sans-serif; }   /* never shrinks under the label */
 .experience__strip span { flex: 0 1 auto; min-width: 0; max-width: 17ch; font: 700 clamp(15px, 1.3vw, 18px)/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; text-wrap: balance; }
 
-/* ---------- Experience: kraft sheet (torn top and bottom) with the title and the career path ---------- */
-.experience { margin-bottom: clamp(40px, 6vw, 80px); }   /* room under the bottom tear until the cards sprint */
+/* ---------- Experience: the Trail (Sprint 4) ----------
+   Kraft sheet (torn top and bottom) holding the title, four legs (a stop + the card she built there, zigzag)
+   and the end dot. trail.js draws a line from the title's full stop through every stop to the end dot,
+   and a bear that walks it as you scroll. Without JS the line, rings, bear and paws are simply absent.
+   Layers (desktop): line 0 < title, cards, end 2 < bear 3 < stop blocks 4. .experience__trail must not
+   create a stacking context, or the stop blocks could no longer sit above the bear. */
+/* TEMPORARY: landing space so the end dot can reach the reading line; goes when the wildlife section sits below */
+.experience { margin-bottom: max(62vh, 360px); }
 .experience__sheet {
-  position: relative; background: var(--kraft);
+  position: relative; background-color: var(--kraft); background-image: var(--grain);
   margin-top: clamp(78px, 7.6vw, 108px);   /* clears the hanging strips */
-  padding: clamp(52px, 5.6vw, 76px) 0 clamp(44px, 4.6vw, 64px);
+  padding: clamp(52px, 5.6vw, 76px) 0 clamp(56px, 6vw, 84px);
 }
 /* top tear: a page-coloured jagged strip over the sheet's top, its shadow copy 4px lower */
 .experience__sheet::before, .experience__sheet::after,
@@ -352,27 +358,48 @@ img { display: block; }
 /* bottom tear: a kraft-coloured jagged strip hanging onto the page, its shadow copy 4px lower (as in the mock) */
 .experience::before { top: calc(100% - 1px); z-index: 1; background: var(--kraft); clip-path: var(--rip-bottom); }
 .experience::after { top: calc(100% + 3px); background: rgba(74, 30, 13, .22); clip-path: var(--rip-bottom); }
-.experience__wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px); }
-.experience__places {   /* centred, the path's dashed line filling both sides */
-  display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); margin: 0 0 clamp(30px, 3.4vw, 44px);
-  text-align: center; font: 400 clamp(24px, 2.6vw, 38px)/1.12 "Dela Gothic One", Impact, sans-serif; color: var(--forest);
-}
-.experience__places span { flex: 0 1 auto; text-wrap: balance; }
-.experience__places::before, .experience__places::after { content: ""; flex: 1 1 0; min-width: 24px; border-top: 3px dashed rgba(30, 58, 47, .35); }
+.experience__wrap { position: relative; max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px); }   /* the trail container */
 
-.experience__path { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
-/* dashed line through the middle of the logo cards: year (18px) + gap (12px) + half the 88px card;
-   from the first card to the last (the last column starts 25% - 18px from the right) */
-.experience__path::before { content: ""; position: absolute; top: 74px; left: 0; right: calc(25% - 18px); border-top: 3px dashed rgba(30, 58, 47, .35); translate: 0 -1.5px; }   /* -1.5px: the 3px dash centred on 74px, not starting there */
+/* title block: label, then content.md's H2 in two sizes; its full stop is the trail's first marker */
+.experience__head, .experience__end { position: relative; z-index: 2; }
+.experience__head { container-type: inline-size; }
+.experience__label { display: inline-block; margin: 0; transform: rotate(-2deg); filter: drop-shadow(3px 3px 0 var(--gaming-ink)); }
+.experience__label span {
+  display: block; padding: 7px 14px 8px; background: var(--gaming); color: var(--gaming-ink);
+  font: 700 16px/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; clip-path: var(--torn);
+}
+.experience__title { margin: 22px 0 0; font-weight: 400; }
+.experience__title-lead { display: block; font: 400 clamp(24px, 2.6vw, 36px)/1.1 "Dela Gothic One", Impact, sans-serif; color: var(--gaming-ink); }
+/* always one line: the phrase plus the dot is 8.06em wide in Dela, so 12.2% of the title block fits with a little air */
+.experience__title-way {
+  display: block; margin-top: 6px; color: var(--forest); letter-spacing: -.01em; white-space: nowrap;
+  font: 400 clamp(40px, 9vw, 140px)/.95 "Dela Gothic One", Impact, sans-serif; font-size: min(140px, 12.2cqi);
+}
+.experience__dot {
+  position: relative; display: inline-block; width: .2em; height: .2em; margin-left: .06em;
+  border-radius: 50%; background: var(--gaming-deep); box-shadow: 3px 3px 0 var(--gaming-ink);
+}
+
+/* legs: 12 columns, stop on one side, card on the other; stop first in the DOM on both sides */
+.experience__trail { margin: clamp(96px, 10vw, 140px) 0 0; padding: 0; list-style: none; }
+.experience__leg { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
+.experience__leg + .experience__leg { margin-top: clamp(72px, 7.4vw, 104px); }
+.experience__leg--left .experience__stop { grid-column: 1 / 5; grid-row: 1; }
+.experience__leg--left .experience__work { grid-column: 5 / 13; grid-row: 1; }
+.experience__leg--right .experience__stop { grid-column: 9 / 13; grid-row: 1; }
+.experience__leg--right .experience__work { grid-column: 1 / 9; grid-row: 1; }
+
+/* stop: year, logo card, roles (Sprint 3 markup) */
 .experience__stop { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .experience__year { font: 400 18px/1 "Dela Gothic One", Impact, sans-serif; color: var(--forest); }
-.experience__card { width: min(100%, 200px); filter: drop-shadow(4px 4px 0 var(--forest)); }
+.experience__card { position: relative; width: 100%; }
+.experience__card-shadow { filter: drop-shadow(4px 4px 0 var(--forest)); }   /* on an inner wrapper, so the paw gets no shadow */
 .experience__card-paper {
-  display: flex; align-items: center; justify-content: center; width: 100%; height: 88px; padding: 0 20px;
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 96px; padding: 0 20px;
   background: var(--page); clip-path: var(--torn);
 }
-/* logos balanced by visual weight (area), not height: height = 62px / sqrt(aspect) */
-.experience__card img { display: block; height: calc(62px / var(--ars)); width: auto; max-width: 100%; object-fit: contain; }
+/* logos balanced by visual weight (area), not height: height = 66px / sqrt(aspect) */
+.experience__card img { display: block; height: calc(66px / var(--ars)); width: auto; max-width: 100%; object-fit: contain; }
 .experience__roles { margin: 4px 0 0; padding: 0; list-style: none; font: 700 15px/1.35 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
 /* several roles at one company: a rail with a dot per role, latest first (filled orange, bold) */
 .experience__roles:has(li + li) { padding-left: 22px; }
@@ -388,15 +415,118 @@ img { display: block; }
 /* rail: each role draws the segment from its dot's centre to the next dot's centre, so it stays exact when a role wraps */
 .experience__roles:has(li + li) li:not(:last-child)::after { content: ""; position: absolute; left: -16px; top: 10px; width: 2px; height: calc(100% + 10px); background: var(--forest); }
 
+/* paw stamp ("visited"): pressed onto the logo card once the bear has walked past; lifts off when you scroll back */
+.experience__paw {
+  position: absolute; z-index: 1; top: 7px; right: 7px; width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 2.5px solid var(--gaming-deep); background: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4.5px var(--gaming-deep);
+  opacity: 0; transform: rotate(-8deg) scale(1.35);
+  transition: opacity .12s, transform .28s cubic-bezier(.2, 1.5, .4, 1);
+}
+.experience__paw svg { width: 21px; height: 21px; fill: var(--gaming-deep); }
+.experience__stop.is-visited .experience__paw { opacity: 1; transform: rotate(-8deg) scale(1); }
+
+@media (min-width: 861px) {
+  /* the stop is a kraft block the line runs through: its opaque paper hides the line and the bear */
+  .experience__stop {
+    z-index: 4; width: 258px; justify-self: center; padding: 20px 24px 22px; border-radius: 22px;
+    background-color: var(--kraft); background-image: var(--grain);
+    align-items: center; text-align: center;
+  }
+  .experience__card { width: 210px; }
+  .experience__roles:has(li + li) { align-self: center; text-align: left; }   /* a centred box, left-aligned so the rail works */
+}
+
+/* work card: portrait picture, then tab, title, text, and a footer with the button and the company stamps */
+.experience__work { --shadow: var(--gaming); position: relative; z-index: 2; display: flex; filter: drop-shadow(6px 6px 0 var(--shadow)); }
+.experience__work--forest { --shadow: var(--forest); }
+.experience__work-paper { display: flex; flex: 1; background-color: var(--paper); background-image: var(--grain); clip-path: var(--torn); }
+.experience__work-pic { position: relative; flex: 0 0 33%; overflow: hidden; }
+.experience__work-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--fx, 50%) 50%; }
+/* horizontal framing per picture, tuned by Thomas (the AI picture on the robot) */
+.experience__work--community { --fx: 45%; }
+.experience__work--comms { --fx: 48%; }
+.experience__work--leadership { --fx: 45%; }
+.experience__work--ai { --fx: 4%; --fy: 38%; }
+.experience__work-body { display: flex; flex-direction: column; flex: 1; padding: 26px 32px 30px; }
+/* category: a small square sage tab with a hard forest shadow */
+.experience__work-tab { margin: 0 0 14px; }
+.experience__work-tab span {
+  display: inline-flex; align-items: center; min-height: 30px; padding: 0 13px 1px;
+  background-color: var(--sage); background-image: var(--grain); box-shadow: 2px 2px 0 var(--forest);
+  font: 700 14px/1 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest);
+}
+.experience__work-title { margin: 0; font: 400 clamp(23px, 2.1vw, 29px)/1.14 "Dela Gothic One", Impact, sans-serif; color: var(--forest); text-wrap: balance; overflow-wrap: break-word; }
+.experience__work-text { --accent: var(--gaming); margin: 12px 0 24px; font: 400 17px/1.65 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
+.experience__work-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; container-type: inline-size; }
+.experience__cta { display: inline-flex; text-decoration: none; filter: drop-shadow(3px 3px 0 var(--gaming-ink)); transition: transform .2s; }
+.experience__cta span {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 18px 1px;
+  background: var(--gaming); color: var(--gaming-ink); clip-path: var(--torn);
+  font: 700 16px/1 "Atkinson Hyperlegible", Verdana, sans-serif; white-space: nowrap;
+}
+.experience__cta svg { width: 9px; height: 14px; flex: none; transition: translate .2s; }
+.experience__cta:hover { transform: translateY(-2px); }
+.experience__cta:hover span { background: var(--gaming-deep); color: var(--gaming-paper); }
+.experience__cta:hover svg { translate: 2px 0; }
+.experience__cta:active { transform: translateY(1px); }
+/* company stamps: double ring, pressed orange ink, fixed small tilts. They stay on the button's row:
+   --a = footer width − button − 12px gap; they shrink from 64px to 34px, then overlap (up to 30%) rather than wrap */
+.experience__stamps { display: flex; margin: 0 0 0 auto; padding: 0; list-style: none; --a: calc(100cqi - var(--cta, 185px) - 12px); }
+.experience__stamps li {
+  --s: clamp(34px, calc((var(--a) - (var(--n, 1) - 1) * 10px) / var(--n, 1)), 64px);
+  width: var(--s); height: var(--s); flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 2.5px solid var(--gaming-deep); background: var(--paper);
+  box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5.5px var(--gaming-deep);
+  transform: rotate(-6deg);
+  -webkit-mask: var(--inkm) 0 0 / 180px 180px; mask: var(--inkm) 0 0 / 180px 180px;
+}
+.experience__stamps li + li { margin-left: clamp(calc(var(--s) * -.3), calc((var(--a) - var(--n, 2) * var(--s)) / (var(--n, 2) - 1)), 10px); }
+.experience__stamps li:nth-child(2) { transform: rotate(3deg); }
+.experience__stamps li:nth-child(3) { transform: rotate(-2deg); }
+.experience__stamps img { display: block; height: var(--h, 39%); width: auto; }
+
+/* end of the trail: a second orange dot, mirroring the title's full stop; the bear comes to rest on it */
+.experience__end { display: flex; justify-content: center; margin-top: clamp(140px, 13vw, 180px); }
+.experience__dot--end { width: 30px; height: 30px; margin: 0; }
+
+/* drawn by trail.js (aria-hidden): the line with a ring per stop, and the bear */
+.experience__line { position: absolute; left: 0; top: 0; z-index: 0; overflow: visible; pointer-events: none; }
+.experience__line path, .experience__line rect { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.experience__line-base, .experience__ring { stroke: rgba(30, 58, 47, .35); stroke-width: 3; stroke-dasharray: 10 10; }
+.experience__line-done { stroke: var(--gaming-deep); stroke-width: 5; stroke-dasharray: 0 99999; }
+.experience__ring { transition: stroke .3s; }
+.experience__ring.is-on { stroke: var(--gaming-deep); stroke-width: 4; stroke-dasharray: none; }
+.experience__bear { position: absolute; z-index: 3; left: 0; top: 0; width: 74px; height: 74px; pointer-events: none; visibility: hidden; }
+.experience__bear.is-ready { visibility: visible; }
+.experience__bear img { width: 100%; height: 100%; object-fit: contain; rotate: -6deg; filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, .3)); }
+
 @media (max-width: 860px) {
-  /* the path turns vertical: logo card left, year + roles right, the dashed line down through the cards */
-  .experience__path { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .experience__path::before { top: 0; bottom: 0; left: min(80px, 22vw); right: auto; border-top: 0; border-left: 3px dashed rgba(30, 58, 47, .35); translate: -1.5px 0; }
-  .experience__stop { display: grid; grid-template-columns: min(160px, 44vw) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 20px; row-gap: 8px; align-items: start; }
-  .experience__card { grid-row: 1 / 3; grid-column: 1; width: 100%; }
+  /* phone and small tablet: one column, the line runs down a rail on the left, beside the stops and cards */
+  .experience__trail { margin: 88px 0 0 46px; }
+  .experience__leg { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .experience__leg + .experience__leg { margin-top: 64px; }
+  .experience__leg .experience__stop, .experience__leg .experience__work { grid-column: 1; grid-row: auto; }
+  /* the stop goes back to Sprint 3's grid: logo card left, year and roles right */
+  .experience__stop { display: grid; grid-template-columns: min(160px, 40vw) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 20px; row-gap: 8px; align-items: start; }
+  .experience__card { grid-row: 1 / 3; grid-column: 1; }
   .experience__card-paper { height: 76px; }
+  .experience__card img { height: calc(52px / var(--ars)); }
   .experience__year { grid-column: 2; padding-top: 6px; }
   .experience__roles { grid-column: 2; margin: 0; }
+  .experience__paw {
+    top: -20px; left: -20px; right: auto; width: 46px; height: 46px;
+    background: var(--kraft); box-shadow: inset 0 0 0 3px var(--kraft), inset 0 0 0 4.5px var(--gaming-deep);
+  }
+  .experience__paw svg { width: 22px; height: 22px; }
+  .experience__work-paper { flex-direction: column; }
+  .experience__work-pic { flex: none; aspect-ratio: 5 / 2; }
+  .experience__work-pic img { object-position: 50% var(--fy, 45%); }
+  .experience__bear { width: 40px; height: 40px; }
+  .experience__end { justify-content: flex-start; margin: 96px 0 0 6px; }
+  .experience__dot--end { width: 20px; height: 20px; box-shadow: 2px 2px 0 var(--gaming-ink); }
 }
 
 @media (max-width: 700px) {
@@ -412,6 +542,9 @@ img { display: block; }
   .experience__strip-paper { column-gap: 14px; padding: 14px 18px 16px; }
   .experience__strip strong { font-size: 34px; text-align: right; }
   .experience__strip span { max-width: none; }
+  .experience__work-body { padding: 18px 20px 24px; }
+  .experience__cta span { padding: 0 14px 1px; }
+  .experience__stamps { --cta: 177px; }   /* the button is 8px narrower here */
 }
 
 /* ---------- phone layout ---------- */
@@ -436,5 +569,6 @@ img { display: block; }
 /* ---------- reduced motion: no parallax, no animated transitions ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hero-wrap { --pa: 0 !important; }
-  .nav__sticker, .nav__cta, .nav__cta-paper, .term, .hero__hello, .hero, .world__wash, .choice, .js .hero-wrap[data-mode="sheet"] .story, .hero-wrap[data-mode="below"] .story__paper { transition: none !important; }
+  .nav__sticker, .nav__cta, .nav__cta-paper, .term, .hero__hello, .hero, .world__wash, .choice, .js .hero-wrap[data-mode="sheet"] .story, .hero-wrap[data-mode="below"] .story__paper,
+  .experience__paw, .experience__ring, .experience__cta, .experience__cta svg { transition: none !important; }
 }

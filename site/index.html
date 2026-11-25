@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="css/main.css">
 <script src="js/nav.js" defer></script>
 <script src="js/hero.js" defer></script>
+<script src="js/trail.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -78,7 +79,7 @@
     <div class="story" id="story" aria-live="polite">
       <div class="story__paper">
         <!-- NEEDS EMILIE APPROVAL: neutral prompt (phone only), not in content.md -->
-        <p class="story__text story__text--none">Gaming or wildlife? Pick one above.</p>
+        <p class="story__text story__text--none">Tap Gaming or Wildlife above to see that side of my story.</p>
         <p class="story__text story__text--gam">I’ve spent my career in <strong>video games</strong>. I started out working directly with <strong>player communities</strong>, listening to what mattered to people, figuring out what we could do about it and occasionally navigating a bit of online chaos. From there, I went on to lead <strong>communications for launches</strong>, build <strong>partnerships</strong> and help teams figure out what to say when things went sideways.</p>
         <p class="story__text story__text--eco">I bring over a decade of communications and community-building experience to <strong>conservation</strong>. I can help organisations tell <strong>stories that make people care</strong>, build partnerships and create campaigns that give people practical ways to get involved in <strong>protecting wildlife</strong> and <strong>restoring biodiversity</strong>.</p>
       </div>
@@ -111,30 +112,99 @@
     </div>
     <div class="experience__sheet">
       <div class="experience__wrap">
-        <!-- NEEDS EMILIE APPROVAL: the title is new (not in content.md); roles and years are from her LinkedIn -->
-        <h3 class="experience__places"><span>A few places I’ve helped along the way.</span></h3>
-        <ol class="experience__path">
-          <li class="experience__stop">
-            <span class="experience__year">2013–2015</span>
-            <div class="experience__card"><div class="experience__card-paper" style="--torn: var(--torn-logo-1)"><img src="assets/experience/logo-playstation.webp" width="211" height="160" alt="PlayStation" style="--ars: 1.148"></div></div>
-            <ol class="experience__roles"><li>Lead Community Manager</li></ol>
+        <!-- NEEDS EMILIE APPROVAL: the label is new (replaces "Where I’ve made a difference"); roles and years are from her LinkedIn;
+             each card sits at the earliest company content.md lists for it, the AI card at Bluetile (Thomas); "See Case Studies" is from her updated site -->
+        <div class="experience__head">
+          <p class="experience__label"><span style="--torn: var(--torn-label)">Where I’ve left my mark</span></p>
+          <h3 class="experience__title"><span class="experience__title-lead">A few things I’ve built</span> <span class="experience__title-way">along the way<span class="experience__dot" id="trail-start"><span class="visually-hidden">.</span></span></span></h3>
+        </div>
+        <ol class="experience__trail">
+          <li class="experience__leg experience__leg--left">
+            <div class="experience__stop">
+              <span class="experience__year">2013–2015</span>
+              <div class="experience__card"><span class="experience__paw" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="5.2" cy="10" rx="2.3" ry="2.9" transform="rotate(-18 5.2 10)"/><ellipse cx="9.4" cy="5.6" rx="2.3" ry="3" transform="rotate(-6 9.4 5.6)"/><ellipse cx="14.6" cy="5.6" rx="2.3" ry="3" transform="rotate(6 14.6 5.6)"/><ellipse cx="18.8" cy="10" rx="2.3" ry="2.9" transform="rotate(18 18.8 10)"/><path d="M12 11.2c-3.2 0-6.6 4.3-6.6 7.1 0 1.9 1.5 2.7 3.2 2.7 1.4 0 2.2-.7 3.4-.7s2 .7 3.4.7c1.7 0 3.2-.8 3.2-2.7 0-2.8-3.4-7.1-6.6-7.1z"/></svg></span><div class="experience__card-shadow"><div class="experience__card-paper" style="--torn: var(--torn-logo-1)"><img src="assets/experience/logo-playstation.webp" width="211" height="160" alt="PlayStation" style="--ars: 1.148"></div></div></div>
+              <ol class="experience__roles"><li>Lead Community Manager</li></ol>
+            </div>
+            <article class="experience__work experience__work--orange experience__work--community">
+              <div class="experience__work-paper" style="--torn: var(--torn-work-1)">
+                <div class="experience__work-pic"><img src="assets/experience/work-community.webp" width="593" height="594" loading="lazy" decoding="async" alt=""></div>
+                <div class="experience__work-body">
+                  <p class="experience__work-tab"><span>Community &amp; engagement</span></p>
+                  <h4 class="experience__work-title">Turning audiences into communities</h4>
+                  <p class="experience__work-text">I’ve spent years bringing people together around shared interests, building communities, developing <strong>ambassador and creator programmes</strong>, and finding ways to encourage meaningful participation. At Scopely, I helped grow communities reaching <strong>over a million members</strong> and worked with a network of <strong>400+ creators</strong>, turning engagement into an ongoing conversation rather than a one-way message.</p>
+                  <div class="experience__work-foot">
+                    <a class="experience__cta" href="work/communications-in-games/#communities" aria-label="See Case Studies: Turning audiences into communities"><span style="--torn: var(--torn-cta-1)">See Case Studies<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <ul class="experience__stamps" aria-label="Companies" style="--n: 3"><li><img src="assets/experience/stamp-playstation.webp" width="211" height="160" alt="PlayStation" style="--h: 39%"></li><li><img src="assets/experience/stamp-gameloft.webp" width="230" height="160" alt="Gameloft" style="--h: 39%"></li><li><img src="assets/experience/stamp-scopely.webp" width="110" height="160" alt="Scopely" style="--h: 50%"></li></ul>
+                  </div>
+                </div>
+              </div>
+            </article>
           </li>
-          <li class="experience__stop">
-            <span class="experience__year">2016–2018</span>
-            <div class="experience__card"><div class="experience__card-paper" style="--torn: var(--torn-logo-2)"><img src="assets/experience/logo-gameloft.webp" width="230" height="160" alt="Gameloft" style="--ars: 1.199"></div></div>
-            <ol class="experience__roles"><li>Digital Marketing Specialist</li></ol>
+          <li class="experience__leg experience__leg--right">
+            <div class="experience__stop">
+              <span class="experience__year">2016–2018</span>
+              <div class="experience__card"><span class="experience__paw" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="5.2" cy="10" rx="2.3" ry="2.9" transform="rotate(-18 5.2 10)"/><ellipse cx="9.4" cy="5.6" rx="2.3" ry="3" transform="rotate(-6 9.4 5.6)"/><ellipse cx="14.6" cy="5.6" rx="2.3" ry="3" transform="rotate(6 14.6 5.6)"/><ellipse cx="18.8" cy="10" rx="2.3" ry="2.9" transform="rotate(18 18.8 10)"/><path d="M12 11.2c-3.2 0-6.6 4.3-6.6 7.1 0 1.9 1.5 2.7 3.2 2.7 1.4 0 2.2-.7 3.4-.7s2 .7 3.4.7c1.7 0 3.2-.8 3.2-2.7 0-2.8-3.4-7.1-6.6-7.1z"/></svg></span><div class="experience__card-shadow"><div class="experience__card-paper" style="--torn: var(--torn-logo-2)"><img src="assets/experience/logo-gameloft.webp" width="230" height="160" alt="Gameloft" style="--ars: 1.199"></div></div></div>
+              <ol class="experience__roles"><li>Digital Marketing Specialist</li></ol>
+            </div>
+            <article class="experience__work experience__work--forest experience__work--comms">
+              <div class="experience__work-paper" style="--torn: var(--torn-work-2)">
+                <div class="experience__work-pic"><img src="assets/experience/work-comms.webp" width="593" height="594" loading="lazy" decoding="async" alt=""></div>
+                <div class="experience__work-body">
+                  <p class="experience__work-tab"><span>International communications</span></p>
+                  <h4 class="experience__work-title">Getting the message out there</h4>
+                  <p class="experience__work-text">From coordinating communications across <strong>12 studios</strong> at Gameloft to leading monthly campaigns for <strong>Stumble Guys</strong> at Scopely, I’ve worked on <strong>international communications</strong> across different markets and audiences. Product launches, awareness and engagement campaigns, social media, content, CRM and brand partnerships: bringing the right message to the right people, through the right channels.</p>
+                  <div class="experience__work-foot">
+                    <a class="experience__cta" href="work/communications-in-games/#international" aria-label="See Case Studies: Getting the message out there"><span style="--torn: var(--torn-cta-2)">See Case Studies<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <ul class="experience__stamps" aria-label="Companies" style="--n: 2"><li><img src="assets/experience/stamp-gameloft.webp" width="230" height="160" alt="Gameloft" style="--h: 39%"></li><li><img src="assets/experience/stamp-scopely.webp" width="110" height="160" alt="Scopely" style="--h: 50%"></li></ul>
+                  </div>
+                </div>
+              </div>
+            </article>
           </li>
-          <li class="experience__stop">
-            <span class="experience__year">2018–2025</span>
-            <div class="experience__card"><div class="experience__card-paper" style="--torn: var(--torn-logo-3)"><img src="assets/experience/logo-scopely.webp" width="280" height="160" alt="Scopely" style="--ars: 1.323"></div></div>
-            <ol class="experience__roles" reversed><li>Marketing Director</li><li>Player Experience Director</li><li>Lead Community Manager</li></ol>
+          <li class="experience__leg experience__leg--left">
+            <div class="experience__stop">
+              <span class="experience__year">2018–2025</span>
+              <div class="experience__card"><span class="experience__paw" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="5.2" cy="10" rx="2.3" ry="2.9" transform="rotate(-18 5.2 10)"/><ellipse cx="9.4" cy="5.6" rx="2.3" ry="3" transform="rotate(-6 9.4 5.6)"/><ellipse cx="14.6" cy="5.6" rx="2.3" ry="3" transform="rotate(6 14.6 5.6)"/><ellipse cx="18.8" cy="10" rx="2.3" ry="2.9" transform="rotate(18 18.8 10)"/><path d="M12 11.2c-3.2 0-6.6 4.3-6.6 7.1 0 1.9 1.5 2.7 3.2 2.7 1.4 0 2.2-.7 3.4-.7s2 .7 3.4.7c1.7 0 3.2-.8 3.2-2.7 0-2.8-3.4-7.1-6.6-7.1z"/></svg></span><div class="experience__card-shadow"><div class="experience__card-paper" style="--torn: var(--torn-logo-3)"><img src="assets/experience/logo-scopely.webp" width="280" height="160" alt="Scopely" style="--ars: 1.323"></div></div></div>
+              <ol class="experience__roles" reversed><li>Marketing Director</li><li>Player Experience Director</li><li>Lead Community Manager</li></ol>
+            </div>
+            <article class="experience__work experience__work--orange experience__work--leadership">
+              <div class="experience__work-paper" style="--torn: var(--torn-work-3)">
+                <div class="experience__work-pic"><img src="assets/experience/work-leadership.webp" width="593" height="592" loading="lazy" decoding="async" alt=""></div>
+                <div class="experience__work-body">
+                  <p class="experience__work-tab"><span>Leadership &amp; project management</span></p>
+                  <h4 class="experience__work-title">From zero to a whole team</h4>
+                  <p class="experience__work-text">At Scopely, I built the <strong>first Player Experience team from scratch</strong> and later led a <strong>multidisciplinary team of 10</strong>. Beyond managing people, I’ve driven complex projects involving multiple teams and stakeholders, aligning priorities, coordinating delivery and making sure good ideas actually make it across the finish line.</p>
+                  <div class="experience__work-foot">
+                    <a class="experience__cta" href="work/communications-in-games/#leadership" aria-label="See Case Studies: From zero to a whole team"><span style="--torn: var(--torn-cta-3)">See Case Studies<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <ul class="experience__stamps" aria-label="Companies" style="--n: 1"><li><img src="assets/experience/stamp-scopely.webp" width="110" height="160" alt="Scopely" style="--h: 50%"></li></ul>
+                  </div>
+                </div>
+              </div>
+            </article>
           </li>
-          <li class="experience__stop">
-            <span class="experience__year">2026–present</span>
-            <div class="experience__card"><div class="experience__card-paper" style="--torn: var(--torn-logo-4)"><img src="assets/experience/logo-bluetile.webp" width="480" height="99" alt="Bluetile" style="--ars: 2.202"></div></div>
-            <ol class="experience__roles"><li>Head of Community</li></ol>
+          <li class="experience__leg experience__leg--right">
+            <div class="experience__stop">
+              <span class="experience__year">2026–present</span>
+              <div class="experience__card"><span class="experience__paw" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="5.2" cy="10" rx="2.3" ry="2.9" transform="rotate(-18 5.2 10)"/><ellipse cx="9.4" cy="5.6" rx="2.3" ry="3" transform="rotate(-6 9.4 5.6)"/><ellipse cx="14.6" cy="5.6" rx="2.3" ry="3" transform="rotate(6 14.6 5.6)"/><ellipse cx="18.8" cy="10" rx="2.3" ry="2.9" transform="rotate(18 18.8 10)"/><path d="M12 11.2c-3.2 0-6.6 4.3-6.6 7.1 0 1.9 1.5 2.7 3.2 2.7 1.4 0 2.2-.7 3.4-.7s2 .7 3.4.7c1.7 0 3.2-.8 3.2-2.7 0-2.8-3.4-7.1-6.6-7.1z"/></svg></span><div class="experience__card-shadow"><div class="experience__card-paper" style="--torn: var(--torn-logo-4)"><img src="assets/experience/logo-bluetile.webp" width="480" height="99" alt="Bluetile" style="--ars: 2.202"></div></div></div>
+              <ol class="experience__roles"><li>Head of Community</li></ol>
+            </div>
+            <article class="experience__work experience__work--forest experience__work--ai">
+              <div class="experience__work-paper" style="--torn: var(--torn-work-4)">
+                <div class="experience__work-pic"><img src="assets/experience/work-ai.webp" width="593" height="592" loading="lazy" decoding="async" alt=""></div>
+                <div class="experience__work-body">
+                  <p class="experience__work-tab"><span>AI &amp; operations</span></p>
+                  <h4 class="experience__work-title">Making AI actually useful</h4>
+                  <p class="experience__work-text">I’ve used AI to help customer service teams <strong>handle more work</strong>. My focus was on reducing repetitive tasks in <strong>reporting, translation and support workflows</strong> so teams had more time to help customers.</p>
+                  <div class="experience__work-foot">
+                    <a class="experience__cta" href="work/communications-in-games/#ai-operations" aria-label="See Case Studies: Making AI actually useful"><span style="--torn: var(--torn-cta-4)">See Case Studies<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                    <ul class="experience__stamps" aria-label="Companies" style="--n: 1"><li><img src="assets/experience/stamp-bluetile.webp" width="104" height="99" alt="Bluetile" style="--h: 45%"></li></ul>
+                  </div>
+                </div>
+              </div>
+            </article>
           </li>
         </ol>
+        <div class="experience__end" aria-hidden="true"><span class="experience__dot experience__dot--end"></span></div>
       </div>
     </div>
   </section>
