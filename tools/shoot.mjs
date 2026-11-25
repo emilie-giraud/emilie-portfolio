@@ -43,8 +43,10 @@ const VIEWPORTS = [
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 const server = createServer(async (req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  const base = p.startsWith('/mock/') ? join(ROOT, 'reference', 'prototype') : join(ROOT, 'site');
+  // /mock/ = the hero/nav mock (v4), /mock7/ = the approved Trail mock (v7, line through the stops)
+  const base = p.startsWith('/mock/') ? join(ROOT, 'reference', 'prototype') : p.startsWith('/mock7/') ? join(ROOT, 'reference', 'prototype-v7') : join(ROOT, 'site');
   if (p.startsWith('/mock/')) p = p.slice(5);
+  else if (p.startsWith('/mock7/')) p = p.slice(6);
   if (p.endsWith('/')) p += 'index.html';
   try {
     const body = await readFile(join(base, p));
@@ -268,22 +270,34 @@ const EXP_CHECKS = `(() => {
     if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) issues.push('strip "' + li.textContent.trim() + '": number overlaps label');
     const p = R(li); if (a.left < p.left || b.right > p.right + .5) issues.push('strip "' + li.textContent.trim() + '": text sticks out');
   }
-  // career path
-  const path = document.querySelector('.experience__path'), pr = R(path), pb = P(path, '::before'), [tx, ty] = tr(pb);
+  // logo cards: all the same width
   const cards = [...document.querySelectorAll('.experience__card')].map(R);
-  let line;
-  if (W > 860) {
-    const cw = cards.map(c => c.width);
-    if (Math.max(...cw) - Math.min(...cw) > .5) issues.push('logo cards not the same width (' + cw.map(Math.round).join('/') + ')');
-    const y = pr.top + px(pb.top) + ty + px(pb.borderTopWidth) / 2, x0 = pr.left + px(pb.left), x1 = pr.right - px(pb.right);
-    line = { y: +y.toFixed(1), x0: Math.round(x0), x1: Math.round(x1) };
-    for (const c of cards) if (Math.abs(c.top + c.height / 2 - y) > 1) issues.push('path line ' + (y - c.top - c.height / 2).toFixed(1) + 'px off a card centre');
-    if (Math.abs(x0 - cards[0].left) > 1) issues.push('path line does not start at the first card');
-    if (x1 < cards[3].left - 1 || x1 > cards[3].right) issues.push('path line does not end under the last card');
-  } else {
-    const x = pr.left + px(pb.left) + tx + px(pb.borderLeftWidth) / 2;
-    line = { x: +x.toFixed(1) };
-    for (const c of cards) if (Math.abs(c.left + c.width / 2 - x) > 1) issues.push('path line ' + (x - c.left - c.width / 2).toFixed(1) + 'px off a card centre');
+  const cw = cards.map(c => c.width);
+  if (Math.max(...cw) - Math.min(...cw) > .5) issues.push('logo cards not the same width (' + cw.map(Math.round).join('/') + ')');
+  // sprint 4, check 2: "along the way" + its dot on one line (box height < 1.3 × font size)
+  const way = document.querySelector('.experience__title-way'), wfs = px(P(way).fontSize), wh = R(way).height;
+  if (wh >= 1.3 * wfs) issues.push('"along the way." wraps (' + wh.toFixed(0) + 'px tall at ' + wfs.toFixed(0) + 'px)');
+  // sprint 4, check 3 (desktop): the line runs down through each stop's centre x ±1px; each ring sits on its stop block ±2px
+  const base = document.querySelector('.experience__line-base');
+  let line = { title: Math.round(wfs) + 'px' };
+  if (!base) issues.push('trail line not drawn');
+  else if (W > 860) {
+    const T = R(document.querySelector('.experience__wrap')), total = base.getTotalLength();
+    const at = y => { let lo = 0, hi = total; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; base.getPointAtLength(m).y < y ? lo = m : hi = m; } return base.getPointAtLength(hi); };
+    const stops = [...document.querySelectorAll('.experience__stop')], rings = [...document.querySelectorAll('.experience__ring')];
+    if (rings.length !== stops.length) issues.push(rings.length + ' rings for ' + stops.length + ' stops');
+    const offs = stops.map((st, i) => {
+      const b = R(st), cx = b.left + b.width / 2;
+      const off = Math.max(...[b.top + 4, b.top + b.height / 2, b.bottom - 4].map(y => Math.abs(at(y - T.top).x + T.left - cx)));
+      if (off > 1) issues.push('line ' + off.toFixed(1) + 'px off stop ' + (i + 1) + '’s centre');
+      const r = rings[i];
+      // edge by edge (the ring is drawn 1.5px outside the block, per the spec)
+      if (r) { const x = +r.getAttribute('x') + T.left, y = +r.getAttribute('y') + T.top;
+        const d = Math.max(Math.abs(x - b.left), Math.abs(y - b.top), Math.abs(x + +r.getAttribute('width') - b.right), Math.abs(y + +r.getAttribute('height') - b.bottom));
+        if (d > 2) issues.push('ring ' + (i + 1) + ' ' + d.toFixed(1) + 'px off its stop block'); }
+      return +off.toFixed(2);
+    });
+    line.stopOff = offs.join('/');
   }
   // role rail: dots on x = 7px of the list, segments from dot centre to dot centre
   const rail = [...document.querySelectorAll('.experience__roles')].find(o => o.children.length > 1), rl = R(rail);
@@ -293,19 +307,89 @@ const EXP_CHECKS = `(() => {
     if (Math.abs(y0 - dots[i][1]) > .5 || Math.abs(y1 - dots[i + 1][1]) > .5) issues.push('rail segment ' + y0.toFixed(1) + '→' + y1.toFixed(1) + ' vs dots ' + dots[i][1].toFixed(1) + '→' + dots[i + 1][1].toFixed(1));
     if (Math.abs(sx - 7) > .5) issues.push('rail segment at x ' + sx.toFixed(2)); });
   if (lis.some(li => li.children.length) ) issues.push('unexpected markup in roles');
-  // title: one line at >= 1024, dashed rules >= 24px both sides
-  const h = document.querySelector('.experience__places'), rg = document.createRange(); rg.selectNodeContents(h.querySelector('span'));
-  const tl = new Set([...rg.getClientRects()].map(r => Math.round(r.top))).size;
-  if (W >= 1024 && tl > 1) issues.push('title on ' + tl + ' lines');
-  const rb = px(P(h, '::before').width), ra = px(P(h, '::after').width);
-  if (rb < 23.5 || ra < 23.5) issues.push('title rules too short (' + rb.toFixed(0) + '/' + ra.toFixed(0) + 'px)');
   // Gaming tag inside the picture
   const tag = R(document.querySelector('.experience__tag-paper'));
   if (tag.left < img.left || tag.right > img.right || tag.top < img.top || tag.bottom > img.bottom) issues.push('Gaming tag outside the picture');
-  return { issues, line, dots: dots.map(d => d.map(v => +v.toFixed(1))), titleLines: tl, rules: [Math.round(rb), Math.round(ra)],
+  // stop and card never overlap (same with or without JS)
+  for (const leg of document.querySelectorAll('.experience__leg')) {
+    const a = R(leg.querySelector('.experience__stop')), b = R(leg.querySelector('.experience__work'));
+    if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) issues.push('a stop overlaps its card');
+  }
+  return { issues, line, dots: dots.map(d => d.map(v => +v.toFixed(1))),
            strips: strips.map(s => Math.round(s.width)), cardW: Math.round(cards[0].width) };
 })()`;
 const expRows = [];
+
+/* sprint 4: walk the trail from above the title to the end in 40px scroll steps (reduced motion: the bear follows the
+   scroll directly, so each step is measured exactly). Checks 4 (pacing), 5 (visited both ways), 7 (end), 8 (layers). */
+const TRAIL_WALK = `(async () => {
+  const issues = [], R = el => el.getBoundingClientRect(), W = innerWidth, wide = W > 860;
+  const frames = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const bear = document.querySelector('.experience__bear');
+  if (!bear) return { issues: ['no bear'] };
+  const stops = [...document.querySelectorAll('.experience__stop')], rings = [...document.querySelectorAll('.experience__ring')];
+  const paws = stops.map(s => s.querySelector('.experience__paw')), pics = [...document.querySelectorAll('.experience__work-pic')];
+  const endDot = document.querySelector('.experience__dot--end'), head = document.querySelector('.experience__head');
+  const y0 = Math.max(0, R(head).top + scrollY - innerHeight), y1 = document.scrollingElement.scrollHeight - innerHeight;
+  bear.style.pointerEvents = 'auto'; bear.querySelector('img').style.pointerEvents = 'auto';   // so elementFromPoint can see it
+  let prev = null, maxStep = 0, maxAt = 0, minEdge = Infinity, crossing = null, steps = 0;
+  const hidden = stops.map(() => null), early = stops.map(() => false);
+  for (let y = y0; ; y += 40) {
+    const sy = Math.min(y, y1); scrollTo(0, sy); await frames(); steps++;
+    const b = R(bear), c = { x: b.left + b.width / 2, y: b.top + b.height / 2 }, foot = b.top + b.height * .84;
+    if (prev) { const d = Math.hypot(c.x - prev.x, c.y - prev.y); if (d > maxStep) { maxStep = d; maxAt = sy; } }
+    prev = c;
+    if (wide && b.bottom > 0 && b.top < innerHeight) minEdge = Math.min(minEdge, b.left, innerWidth - b.right);
+    // layers: over a card picture at a crossing...
+    if (!crossing) for (const p of pics) { const r = R(p), ix = Math.max(b.left, r.left), ax = Math.min(b.right, r.right), iy = Math.max(b.top, r.top, 0), ay = Math.min(b.bottom, r.bottom, innerHeight);
+      if (ax - ix > 10 && ay - iy > 10) { const el = document.elementFromPoint((ix + ax) / 2, (iy + ay) / 2); crossing = { over: bear.contains(el), at: sy }; break; } }
+    // ...and hidden behind each stop block while its point on the line is inside the block (desktop)
+    stops.forEach((st, i) => { const r = R(st);
+      if (wide && c.x > r.left + 10 && c.x < r.right - 10 && foot > r.top + 10 && foot < r.bottom - 10 && foot > 0 && foot < innerHeight)
+        hidden[i] = (hidden[i] ?? true) && st.contains(document.elementFromPoint(c.x, foot));
+      // never stamped before the bear has reached the logo card
+      const card = R(st.querySelector('.experience__card-paper'));
+      if (st.classList.contains('is-visited') && foot < card.top + card.height / 2 - 3) early[i] = true; });
+    if (sy >= y1) break;
+  }
+  bear.style.pointerEvents = ''; bear.querySelector('img').style.pointerEvents = '';
+  if (wide && maxStep > 160) issues.push('bear jumps ' + maxStep.toFixed(0) + 'px in one 40px step (at scroll ' + Math.round(maxAt) + ')');
+  if (wide && minEdge < 12) issues.push('bear only ' + minEdge.toFixed(1) + 'px from the window edge');
+  if (wide && !crossing) issues.push('no crossing over a card picture found');
+  if (crossing && !crossing.over) issues.push('bear drawn under a card picture');
+  hidden.forEach((h, i) => { if (wide && h === null) issues.push('bear never passed stop ' + (i + 1) + '’s centre'); else if (wide && !h) issues.push('bear visible over stop ' + (i + 1)); });
+  early.forEach((e, i) => { if (e) issues.push('stop ' + (i + 1) + ' stamped before the bear reached it'); });
+  // at the bottom: every stop visited, the bear resting on the end dot
+  const op = el => +getComputedStyle(el).opacity;
+  paws.forEach((p, i) => { if (op(p) < .99) issues.push('paw ' + (i + 1) + ' not shown at the end'); if (rings[i] && !rings[i].classList.contains('is-on')) issues.push('ring ' + (i + 1) + ' not solid at the end'); });
+  const b = R(bear), e = R(endDot), end = { dx: +(b.left + b.width / 2 - (e.left + e.width / 2)).toFixed(2), bottom: +(b.bottom - e.top).toFixed(1), dot: Math.round(e.height) };
+  if (Math.abs(end.dx) > 1) issues.push('bear ' + end.dx + 'px off the end dot');
+  if (b.bottom < e.top || b.bottom > e.bottom) issues.push('bear bottom not within the end dot (' + end.bottom + 'px below its top)');
+  // back above the title: every stamp lifted, every ring dashed again
+  scrollTo(0, y0); await frames();
+  paws.forEach((p, i) => { if (op(p) > .01) issues.push('paw ' + (i + 1) + ' still shown after scrolling back'); if (rings[i] && rings[i].classList.contains('is-on')) issues.push('ring ' + (i + 1) + ' still solid after scrolling back'); });
+  return { issues, steps, maxStep: Math.round(maxStep), minEdge: wide ? Math.round(minEdge) : null, crossing: crossing && crossing.over, end };
+})()`;
+const walkRows = [];
+
+/* sprint 4, check 6: stamps stay on the button's row, 34–64px, overlapping at most 30% */
+const STAMP_CHECK = `(() => {
+  const issues = [], out = [];
+  document.querySelectorAll('.experience__work-foot').forEach((f, k) => {
+    const cta = f.querySelector('.experience__cta').getBoundingClientRect(), cy = cta.top + cta.height / 2;
+    const li = [...f.querySelectorAll('.experience__stamps li')];
+    const sizes = li.map(l => l.offsetWidth);
+    li.forEach((l, i) => { const r = l.getBoundingClientRect(), s = sizes[i];
+      if (Math.abs(r.top + r.height / 2 - cy) > 8) issues.push('card ' + (k + 1) + ': stamp ' + (i + 1) + ' not on the button’s row');
+      if (s < 33.5 || s > 64.5) issues.push('card ' + (k + 1) + ': stamp ' + s + 'px'); });
+    const ov = li.slice(1).map((l, i) => li[i].offsetLeft + sizes[i] - l.offsetLeft);
+    ov.forEach(o => { if (o > sizes[0] * .3 + .5) issues.push('card ' + (k + 1) + ': stamps overlap ' + o.toFixed(1) + 'px'); });
+    out.push(sizes[0] + (ov.length ? ' (' + ov.map(o => o > 0 ? '-' + o.toFixed(0) : '+' + (-o).toFixed(0)).join(',') + ')' : ''));
+  });
+  const ctaW = document.querySelector('.experience__cta').getBoundingClientRect().width;
+  return { issues, stamps: out, cta: +ctaW.toFixed(1) };
+})()`;
+const stampRows = [];
 
 /* ---------- run ---------- */
 await rm(OUT, { recursive: true, force: true });
@@ -405,34 +489,123 @@ for (const [name, w, h, touch] of [['mock-desktop-1440x900', 1440, 900, false], 
   await shot(`${name}-4-purpose.png`, false, { x: 0, y: p.y, width: w, height: p.h });
 }
 
-// sprint 3: the Experience section, build next to the mock (compare with reference/screenshots/experience-*.png)
-const sectionBox = sel => evaluate(`(async () => { const s = document.querySelector('${sel}'); s.scrollIntoView(); await new Promise(r => setTimeout(r, 300));
-  const i = s.querySelector('img'); if (i && !i.complete) await new Promise(r => { i.onload = i.onerror = r; });
-  const r = s.getBoundingClientRect(); return { y: r.top + scrollY - 40, h: r.height + 90 }; })()`);
-const railBox = sel => evaluate(`(() => { const o = [...document.querySelectorAll('${sel}')].find(o => o.children.length > 1), s = o.parentElement.getBoundingClientRect(), r = o.getBoundingClientRect();
-  return { x: s.left - 12, y: s.top + scrollY - 12, width: Math.max(s.width, r.right - s.left) + 24, height: r.bottom - s.top + 24 }; })()`);
-for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['desktop-1920', 1920, 1080, false], ['tablet-1024', 1024, 768, true], ['phone-390', 390, 844, true]]) {
-  for (const [who, url, sel, rails] of [['build', `${ORIGIN}/`, '#experience', '.experience__roles'], ['mock', `${ORIGIN}/mock/`, '#gaming', '.gm .steps']]) {
-    await open(url, { w, h, touch });
-    const b = await sectionBox(sel);
-    await shot(`${who === 'mock' ? 'mock' : 'extra'}-${name}-experience.png`, false, { x: 0, y: b.y, width: w, height: b.h });
-    if (name === 'desktop-1440' || name === 'phone-390') {
-      await open(url, { w, h, touch, dpr: 2 });
-      await sectionBox(sel);
-      await shot(`${who === 'mock' ? 'mock' : 'extra'}-${name}-scopely-rail-2x.png`, false, await railBox(rails));
+// sprint 4: the Trail, build next to the v7 mock (compare with reference/screenshots/trail-*.png).
+// Reduced motion so the bear sits exactly where the scroll puts it (no smoothing lag in a still shot).
+const SEL = {
+  build: { url: `${ORIGIN}/`, head: '.experience__head', leg: '.experience__leg', end: '.experience__end', stop: '.experience__stop', card: '.experience__work', foot: '.experience__work-foot', sheet: '.experience__sheet', rails: '.experience__roles' },
+  mock: { url: `${ORIGIN}/mock7/`, head: '.v7 .head', leg: '.v7 .leg', end: '.v7 .end', stop: '.v7 .stop', card: '.v7 .gcard', foot: '.v7 .foot', sheet: '.v7 .tl', rails: '.v7 .steps' },
+};
+const loadAll = `(async () => { for (const i of document.querySelectorAll('img')) { i.loading = 'eager'; if (!i.complete) await new Promise(r => { i.onload = i.onerror = r; }); } return true; })()`;
+const scrollAt = expr => evaluate(`(async () => { scrollTo(0, ${expr}); await new Promise(r => setTimeout(r, 350)); return scrollY; })()`);
+const top = (sel, i = 0) => `document.querySelectorAll('${sel}')[${i}].getBoundingClientRect().top + scrollY`;
+const box = (sel, i, pad) => evaluate(`(() => { const r = document.querySelectorAll('${sel}')[${i}].getBoundingClientRect(); return { x: Math.max(0, r.left - ${pad}), y: r.top + scrollY - ${pad}, width: r.width + 2 * ${pad}, height: r.height + 2 * ${pad} }; })()`);
+for (const [name, w, h, touch] of [['1440', 1440, 900, false], ['1920', 1920, 1080, false], ['1024', 1024, 768, true], ['390', 390, 844, true]]) {
+  for (const who of ['build', 'mock']) {
+    const s = SEL[who], pre = who === 'mock' ? 'mock' : 'extra';
+    await open(s.url, { w, h, touch, calm: true });
+    await evaluate(loadAll);
+    await scrollAt(`${top(s.head)} - 120`); await shot(`${pre}-trail-${name}-title.png`);
+    await scrollAt(`${top(s.leg)} + document.querySelector('${s.leg}').offsetHeight / 2 - innerHeight / 2`); await shot(`${pre}-trail-${name}-leg1.png`);
+    if (name === '1440') {   // the reading line on the gap between legs 1 and 2: the bear mid-crossing
+      await scrollAt(`(document.querySelectorAll('${s.leg}')[0].getBoundingClientRect().bottom + document.querySelectorAll('${s.leg}')[1].getBoundingClientRect().top) / 2 + scrollY - innerHeight * .56 + 60`);
+      await shot(`${pre}-trail-${name}-crossing.png`);
+    }
+    await scrollAt('document.scrollingElement.scrollHeight'); await shot(`${pre}-trail-${name}-end.png`);
+    if (name === '1440') {
+      const b = await box(s.sheet, 0, 0);
+      await shot(`${pre}-trail-${name}-full-end-state.png`, false, { x: 0, y: b.y - 40, width: w, height: b.height + 80 });
     }
   }
 }
+// close-ups at 2x: the four stops visited, the community card at 1440, the first two card footers at 390, the phone hero
+for (const who of ['build', 'mock']) {
+  const s = SEL[who], pre = who === 'mock' ? 'mock' : 'extra';
+  await open(s.url, { w: 1440, h: 900, touch: false, calm: true, dpr: 2 });
+  await evaluate(loadAll);
+  await scrollAt('document.scrollingElement.scrollHeight');
+  for (let i = 0; i < 4; i++) await shot(`${pre}-trail-stop-${i + 1}-2x.png`, false, await box(s.stop, i, 24));
+  await shot(`${pre}-trail-card-community-1440-2x.png`, false, await box(s.card, 0, 12));
+  await open(s.url, { w: 390, h: 844, touch: true, calm: true, dpr: 2 });
+  await evaluate(loadAll);
+  for (let i = 0; i < 2; i++) await shot(`${pre}-trail-card-foot-390-${i + 1}-2x.png`, false, await box(s.foot, i, 0));
+}
+await open(`${ORIGIN}/`, { w: 390, h: 844, touch: true });
+await shot('extra-hero-390-neutral-prompt.png');
+await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false, dpr: 2 });
+await scrollAt(top('.experience__roles', 2) + ' - 300');
+await shot('extra-desktop-1440-scopely-rail-2x.png', false, await box('.experience__stop', 2, 12));
+
+// sprint 4 checks 4, 5, 7, 8: walk the trail (reduced motion) at 1440 and 1024, and on the phone rail at 390
+for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['laptop-1024', 1024, 768, false], ['phone-390', 390, 844, true]]) {
+  await open(`${ORIGIN}/`, { w, h, touch, calm: true });
+  walkRows.push({ name, ...(await evaluate(TRAIL_WALK)) });
+}
+// the same end check with the normal (smoothed) motion: the bear settles on the end dot
+{
+  await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false });
+  await evaluate(`(async () => { for (let y = 0; y < document.scrollingElement.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } scrollTo(0, document.scrollingElement.scrollHeight); await new Promise(r => setTimeout(r, 1500)); return true; })()`);
+  const e = await evaluate(`(() => { const b = document.querySelector('.experience__bear').getBoundingClientRect(), e = document.querySelector('.experience__dot--end').getBoundingClientRect();
+    return { dx: +(b.left + b.width / 2 - e.left - e.width / 2).toFixed(2), inDot: b.bottom >= e.top && b.bottom <= e.bottom }; })()`);
+  const issues = [];
+  if (Math.abs(e.dx) > 1 || !e.inDot) issues.push('smoothed bear did not settle on the end dot (' + JSON.stringify(e) + ')');
+  walkRows.push({ name: 'desktop-1440 (smoothed motion)', issues, end: e });
+}
+// check 6: stamps
+for (const w of [1440, 1280, 1100, 960, 861, 700, 390]) {
+  await open(`${ORIGIN}/`, { w, h: 900, touch: w <= 700 });
+  stampRows.push({ w, ...(await evaluate(STAMP_CHECK)) });
+}
+// no JS: no line, rings, bear or paws; title, stops and cards laid out exactly the same, nothing overlapping
+const noJs = {};
+for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['phone-390', 390, 844, true]]) {
+  // positions relative to the kraft sheet (without JS the hero shows both paragraphs, which pushes the whole section down)
+  const geo = `(() => { const s = document.querySelector('.experience__sheet').getBoundingClientRect();
+    return [...document.querySelectorAll('.experience__head, .experience__stop, .experience__work, .experience__end')].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left - s.left), Math.round(r.top - s.top), Math.round(r.width), Math.round(r.height)].join(','); }); })()`;
+  await open(`${ORIGIN}/`, { w, h, touch });
+  const withJs = await evaluate(geo);
+  await open(`${ORIGIN}/`, { w, h, touch, noJs: true });
+  const r = await evaluate(`(() => ({ line: !!document.querySelector('.experience__line, .experience__bear'), paws: [...document.querySelectorAll('.experience__paw')].filter(p => +getComputedStyle(p).opacity > 0).length,
+    overlap: [...document.querySelectorAll('.experience__leg')].some(l => { const a = l.querySelector('.experience__stop').getBoundingClientRect(), b = l.querySelector('.experience__work').getBoundingClientRect(); return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }) }))()`);
+  const without = await evaluate(geo);
+  const moved = withJs.filter((g, i) => g !== without[i]).length;
+  noJs[name] = { ...r, moved };
+  if (r.line) navIssues.push(`${name} no-JS: trail line or bear present`);
+  if (r.paws) navIssues.push(`${name} no-JS: ${r.paws} paw(s) visible`);
+  if (r.overlap) navIssues.push(`${name} no-JS: a stop overlaps its card`);
+  if (moved) navIssues.push(`${name} no-JS: ${moved} block(s) laid out differently than with JS`);
+  await shot(`extra-${name}-trail-no-js.png`, false, await box('.experience__sheet', 0, 0));
+}
+// reduced motion: no transitions on the paw, the rings and the button
+{
+  await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false, calm: true });
+  const t = await evaluate(`[...document.querySelectorAll('.experience__paw, .experience__ring, .experience__cta')].filter(e => getComputedStyle(e).transitionDuration.split(',').some(d => parseFloat(d) > 0)).length`);
+  if (t) navIssues.push(`reduced motion: ${t} Trail element(s) still animate`);
+}
+// keyboard: the four buttons in order, with the site's focus ring
+const ctaFocus = await (async () => {
+  await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false });
+  await evaluate(`document.querySelector('.choice--wildlife').focus(); true`);
+  const seen = [];
+  for (let i = 0; i < 4; i++) {
+    await S('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    await S('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    seen.push(await evaluate(`(() => { const a = document.activeElement, cs = getComputedStyle(a); return (a.getAttribute('aria-label') || a.textContent.trim()) + ' [' + cs.outlineStyle + ' ' + cs.outlineWidth + ']'; })()`));
+    if (i === 0) { await sleep(400); await shot('extra-desktop-1440-cta-focus.png'); }
+  }
+  return seen;
+})();
+const titles = ['Turning audiences into communities', 'Getting the message out there', 'From zero to a whole team', 'Making AI actually useful'];
+ctaFocus.forEach((s, i) => { if (!s.startsWith('See Case Studies: ' + titles[i])) navIssues.push(`Tab ${i + 1} after the hero lands on "${s}", not button ${i + 1}`); else if (!/solid 3px/.test(s)) navIssues.push(`button ${i + 1}: no focus ring (${s})`); });
 // keyboard: the nav's Experience link lands on the section with the tag clear of the sticky nav
 const anchor = {};
 for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['phone-390', 390, 844, true]]) {
   await open(`${ORIGIN}/`, { w, h, touch });
   anchor[name] = await evaluate(`(async () => { location.hash = '#experience'; await new Promise(r => setTimeout(r, 600));
     const nav = document.querySelector('header').getBoundingClientRect().bottom, t = document.querySelector('.experience__tag-paper').getBoundingClientRect().top,
-      foc = [...document.querySelectorAll('#experience a, #experience button, #experience [tabindex]')].length;
+      foc = [...document.querySelectorAll('#experience a, #experience button, #experience [tabindex]')].filter(e => !e.classList.contains('experience__cta')).length;
     return { navBottom: Math.round(nav), tagTop: Math.round(t), focusables: foc }; })()`);
   if (anchor[name].tagTop < anchor[name].navBottom + 8) navIssues.push(`${name}: Experience tag under the sticky nav after the anchor jump`);
-  if (anchor[name].focusables) navIssues.push(`${name}: focusable items in the Experience section`);
+  if (anchor[name].focusables) navIssues.push(`${name}: focusable items in the Experience section other than the four buttons`);
 }
 
 /* ---------- report ---------- */
@@ -440,6 +613,7 @@ const bad = rows.filter(r => r.issues.length);
 if (navIssues.length) bad.push(...navIssues);
 const expBad = expRows.filter(r => r.issues.length);
 bad.push(...expBad);
+bad.push(...walkRows.filter(r => r.issues.length), ...stampRows.filter(r => r.issues.length));
 const md = [
   `# Screenshot review — ${SPRINT.replace(/sprint-(\d+)\/pass-(\d+)/, 'Sprint $1, pass $2')}`, '',
   `Generated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} by \`node tools/shoot.mjs ${SPRINT}\`.`, '',
@@ -462,12 +636,28 @@ const md = [
   '## Tab order', '',
   ...Object.entries(tabOrder).map(([n, v]) => `- ${n}: ${v}`),
   '',
-  '## Experience section (sprint 3)', '',
-  'Checks per screen: strips equal width ±1px and hanging 26–36px below the picture (phone: numbers right-aligned and labels left-aligned ±1px), number never over its label · logo cards equal width, dashed line through every card centre ±1px, first card to last (≤860px: vertical, through every card centre) · role rail dots on x = 7px ±0.5 and segments dot centre to dot centre ±0.5 · title on one line at ≥1024, rules ≥24px · Gaming tag inside the picture. Extra files: `extra-*-experience.png` / `mock-*-experience.png`, `*-scopely-rail-2x.png`.', '',
-  '| Screen | Strips (px) | Card | Path line | Rail dots (x, y) | Title lines | Rules | Problems |',
-  '|---|---|---|---|---|---|---|---|',
-  ...expRows.map(r => `| ${r.name} | ${r.strips.join(' / ')} | ${r.cardW} | ${JSON.stringify(r.line).replace(/"/g, '')} | ${r.dots.map(d => d.join(', ')).join(' · ')} | ${r.titleLines} | ${r.rules.join(' / ')} | ${r.issues.join('; ') || 'none'} |`),
+  '## Experience section (sprints 3 and 4)', '',
+  'Checks per screen: strips equal width ±1px and hanging 26–36px below the picture (phone: numbers right-aligned and labels left-aligned ±1px), number never over its label · logo cards equal width · role rail dots on x = 7px ±0.5 and segments dot centre to dot centre ±0.5 · Gaming tag inside the picture · "along the way." on one line (height < 1.3 × font size) · desktop: the line through every stop\'s centre x ±1px (top, middle, bottom of the block) and every ring on its block ±2px · no stop overlapping its card.', '',
+  '| Screen | Strips (px) | Card | Title / line off stop centres (px) | Rail dots (x, y) | Problems |',
+  '|---|---|---|---|---|---|',
+  ...expRows.map(r => `| ${r.name} | ${r.strips.join(' / ')} | ${r.cardW} | ${r.line.title}${r.line.stopOff ? ' · ' + r.line.stopOff : ''} | ${r.dots.map(d => d.join(', ')).join(' · ')} | ${r.issues.join('; ') || 'none'} |`),
   '',
+  '### The bear (reduced motion, 40px scroll steps from above the title to the end)', '',
+  'Pacing: ≤160px per step and ≥12px from the window edge (desktop) · layers: over a card picture at a crossing, hidden behind each stop block at its centre (desktop) · paws and rings on at the end, off again after scrolling back, never before the bear reaches the logo card · the bear centred on the end dot ±1px with its bottom within the dot.', '',
+  '| Screen | Steps | Largest step (px) | Closest to edge (px) | Over a picture | End (dx, bottom below dot top) | Problems |',
+  '|---|---|---|---|---|---|---|',
+  ...walkRows.map(r => `| ${r.name} | ${r.steps ?? '–'} | ${r.maxStep ?? '–'} | ${r.minEdge ?? '–'} | ${r.crossing ?? '–'} | ${r.end ? JSON.stringify(r.end).replace(/"/g, '') : '–'} | ${r.issues.join('; ') || 'none'} |`),
+  '',
+  '### Card stamps (first stamp size, then the gap (+) or overlap (−) between stamps, per card)', '',
+  '| Width | Button width | Card 1 | Card 2 | Card 3 | Card 4 | Problems |',
+  '|---|---|---|---|---|---|---|',
+  ...stampRows.map(r => `| ${r.w} | ${r.cta} | ${r.stamps.join(' | ')} | ${r.issues.join('; ') || 'none'} |`),
+  '',
+  '### No JS, reduced motion, keyboard', '',
+  ...Object.entries(noJs).map(([n, v]) => `- ${n}, no JS: line/bear ${v.line ? 'present' : 'absent'}, ${v.paws} paw(s) visible, stop/card overlap: ${v.overlap ? 'yes' : 'no'}, blocks moved vs with JS: ${v.moved}`),
+  `- Tab after "Wildlife?": ${ctaFocus.join(' → ')}`,
+  '',
+  'Trail files: `extra-trail-<width>-{title,leg1,crossing,end,full-end-state}.png` next to `mock-trail-*` (the v7 mock, same scroll positions), `*-trail-stop-N-2x.png`, `*-trail-card-community-1440-2x.png`, `*-trail-card-foot-390-N-2x.png`, `extra-hero-390-neutral-prompt.png`, `extra-*-trail-no-js.png`, `extra-desktop-1440-cta-focus.png`. Compare with `reference/screenshots/trail-*.png`.', '',
   ...Object.entries(anchor).map(([n, a]) => `- ${n}, after the "Experience" link: nav bottom ${a.navBottom}px, tag top ${a.tagTop}px, focusable items in the section: ${a.focusables}`),
   '',
 ].join('\n');
