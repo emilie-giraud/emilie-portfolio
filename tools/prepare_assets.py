@@ -9,6 +9,10 @@ What it produces (into --out, default ./site/assets/hero):
 (the number is the width for backgrounds, the height for figures)
 And into --brand-out (default ./site/assets/brand):
   sticker-bear.webp                  nav logo sticker: trimmed to its alpha bbox, 240px long side
+And into --exp-out (default ./site/assets/experience):
+  cafe-{1280,1672,2560}.webp         gaming café picture, only the widths the source is wide enough for
+  logo-{playstation,gameloft,scopely,bluetile}.webp
+                                     trimmed to the alpha bbox, fit into 480x160; prints sqrt(aspect) for the CSS
 
 These are the same treatments used in the approved prototype (reference/prototype). Emilie's face
 is never redrawn: only a light colour shift towards the scene, a light wrap on her edge, and a
@@ -35,7 +39,17 @@ p.add_argument("--wildlife", default=ROOT / "backgrounds" / "v4-wallabies.png")
 p.add_argument("--bear", default=ROOT / "sticker_bear.png")
 p.add_argument("--out", default=Path(__file__).resolve().parents[1] / "site" / "assets" / "hero")
 p.add_argument("--brand-out", default=Path(__file__).resolve().parents[1] / "site" / "assets" / "brand")
+p.add_argument("--cafe", default=ROOT / "backgrounds" / "v5 - Cozy Paper-Craft Gaming Café.png")
+p.add_argument("--exp-out", default=Path(__file__).resolve().parents[1] / "site" / "assets" / "experience")
 args = p.parse_args()
+
+CAFE_WIDTHS = (1280, 1672, 2560)   # only the ones the source is wide enough for (never upscaled)
+LOGOS = {                          # sources in C:\Projects\Emilie_Revamp
+    "playstation": "Playstation_logo_colour.svg.webp",
+    "gameloft": "Gameloft-Logo.png",
+    "scopely": "Scopely_logo.png",
+    "bluetile": "logo-bluetile_640.png",
+}
 out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
 
@@ -129,6 +143,24 @@ k = 240 / max(bear.size)
 bear = bear.resize((round(bear.width * k), round(bear.height * k)), Image.LANCZOS)
 bear.save(brand / "sticker-bear.webp", "WEBP", quality=90)
 print(f"Sticker: sticker-bear.webp {bear.width}x{bear.height}")
+
+# Experience section: café picture (never upscaled) + company logos (original colours, transparent)
+exp = Path(args.exp_out)
+exp.mkdir(parents=True, exist_ok=True)
+cafe = Image.open(args.cafe).convert("RGB")
+cafe_widths = [w for w in CAFE_WIDTHS if w <= cafe.width]
+for w in cafe_widths:
+    img = cafe if w == cafe.width else cafe.resize((w, round(w * cafe.height / cafe.width)), Image.LANCZOS)
+    img.save(exp / f"cafe-{w}.webp", "WEBP", quality=86)
+print(f"Cafe: source {cafe.width}x{cafe.height}, wrote widths {cafe_widths} (height at 1280: {round(1280 * cafe.height / cafe.width)})")
+for name, src in LOGOS.items():
+    logo = Image.open(ROOT / src).convert("RGBA")
+    logo = logo.crop(logo.getchannel("A").getbbox())
+    k = min(480 / logo.width, 160 / logo.height)
+    logo = logo.resize((round(logo.width * k), round(logo.height * k)), Image.LANCZOS)
+    logo.save(exp / f"logo-{name}.webp", "WEBP", quality=92)
+    a = logo.width / logo.height
+    print(f"Logo {name}: {logo.width}x{logo.height}, aspect {a:.3f} -> --ars (sqrt) {a ** .5:.3f}")
 
 print("Wrote", *sorted(x.name for x in out.glob("*.webp")))
 print(f"Figure: {fg.width}x{fg.height} -> CSS --fig-ratio: {fg.width / fg.height:.4f}  (width / height)")
