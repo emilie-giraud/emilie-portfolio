@@ -94,6 +94,8 @@ img { display: block; }
 }
 .nav__logo:hover .nav__sticker { transform: translateY(-2px) rotate(4deg) scale(1.08); }
 .nav__wordmark { position: relative; top: -3px; font: 400 22px/1 "Dela Gothic One", Impact, sans-serif; }
+/* the links' panel: inline in the bar on desktop (display: contents), the Menu panel on phones */
+.nav__panel { display: contents; }
 .nav__links { display: flex; align-items: center; gap: 22px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
 .nav__links li { display: flex; }
 .nav__links a { display: inline-flex; align-items: center; min-height: 40px; line-height: 1; color: var(--mute); text-decoration: none; }
@@ -115,17 +117,31 @@ img { display: block; }
 .nav__cta:hover { transform: translateY(-1.5px) rotate(-3deg) scale(1.05); }
 .nav__cta:hover .nav__cta-paper { background: var(--gaming-deep); color: var(--gaming-paper); }
 @media (min-width: 861px) { .nav__cta { margin-left: -2px; } }   /* 22px from the links, as in the mock */
+/* language switcher, as on her current site: EN active; FR / ES / CA disabled until the translations are ready.
+   Two copies: after "Let's connect" in the bar, and in the phone menu; only one is displayed, so Tab follows what you see */
+.nav__langs { display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid rgba(0, 0, 0, .15); border-radius: 999px; }
+.nav__langs button {
+  min-width: 34px; min-height: 32px; padding: 0 8px; border: 0; border-radius: 999px; background: none;
+  font: 700 13px/1 "Atkinson Hyperlegible", Verdana, sans-serif; letter-spacing: .02em; color: var(--mute); cursor: pointer;
+}
+.nav__langs button[aria-pressed="true"] { background: var(--forest); color: var(--paper); }
+.nav__langs button:disabled { color: rgba(93, 90, 82, .45); cursor: default; }
+.nav__langs--menu { display: none; }
 .nav__menu { display: none; align-items: center; min-height: 40px; padding: 0 16px; font: 500 15px Inter, sans-serif; color: var(--ink); background: none; border: 1px solid rgba(0, 0, 0, .15); border-radius: 999px; cursor: pointer; }
 
 @media (max-width: 860px) {
   .js .nav__menu { display: inline-flex; margin-left: 4px; }
-  /* menu panel: the same links, stacked under the bar */
-  .js .nav__links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 6px 0 12px; background: var(--page); box-shadow: 0 12px 24px rgba(0, 0, 0, .06); border-bottom: 1px solid rgba(0, 0, 0, .08); font-size: 17px; }
-  .js .nav__links.is-open { display: flex; }
+  /* menu panel: the same links and the language switcher, stacked under the bar */
+  .js .nav__panel { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; padding: 6px 0 16px; background: var(--page); box-shadow: 0 12px 24px rgba(0, 0, 0, .06); border-bottom: 1px solid rgba(0, 0, 0, .08); }
+  .js .nav__panel.is-open { display: flex; }
+  .js .nav__links { flex-direction: column; align-items: stretch; gap: 0; font-size: 17px; }
   .js .nav__links a { display: block; padding: 12px max(4vw, 16px); }
+  .js .nav__langs--bar { display: none; }
+  .js .nav__langs--menu { display: flex; align-self: flex-start; margin: 8px max(4vw, 16px) 0; }
   /* without JS: links wrap under the logo */
   .no-js .nav__bar { height: auto; min-height: 64px; flex-wrap: wrap; padding-block: 12px; row-gap: 8px; }
   .no-js .nav__links { order: 3; flex-basis: 100%; flex-wrap: wrap; gap: 6px 16px; }
+  .no-js .nav__langs--bar { order: 4; }
 }
 @media (max-width: 700px) {
   .nav__bar { gap: 12px; }

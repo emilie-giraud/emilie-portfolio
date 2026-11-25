@@ -24,7 +24,9 @@ A portfolio site for **Emilie Giraud**, a communications & community professiona
 - **Papercut style**: layered cut-paper look shared by both worlds; the worlds differ by palette and subject, not by style.
 - **Phone layout**: screens up to 700px wide. The labels sit side by side at the top of the hero and the paragraph appears **under** the hero instead of on a text sheet.
 - **Neutral prompt**: the line shown under the hero on phones before anything is tapped ("Tap Gaming or Wildlife above to see that side of my story.", Sprint 4; it was "Gaming or wildlife? Pick one above."). Not Emilie's words yet, flagged for her approval.
-- **Menu panel**: on narrow screens, the "Menu" button opens a plain stacked list of the nav links under the bar.
+- **Menu panel**: on narrow screens, the "Menu" button opens a plain stacked list of the nav links under the bar, with the language switcher below them.
+- **Language switcher**: EN · FR · ES · CA after the connect tag, as on her current site (in the menu panel on phones). English only for now: FR, ES and CA are greyed out until every line is translated (Thomas, 26 Nov). Her current site already has her own translations for most of her copy.
+- **Nav links**: only links to sections that exist, in page order (now: About, Experience). Her other links (What I do, Selected work) come back with their sections; Purpose is left out (Thomas, 26 Nov).
 - **Experience section**: the section after the Purpose banner, i.e. the gaming side of her story. Sprint 3 built the picture, the number strips and the kraft sheet; Sprint 4 turns the kraft sheet into the **trail**.
 - **Gaming tag**: the orange torn tag "Gaming" (no question mark) on the café picture; it's the Experience section's heading.
 - **Café picture**: papercut gaming café (friends on orange sofas, arcade cabinets, coffee bar). It replaced a meetup scene that looked like a classroom.
