@@ -1,13 +1,15 @@
 # Hero spec (from the approved prototype)
 
-The approved mock is `reference/prototype/index.html` (open it in a browser from that folder; the "Test menu" top-right switches variants, the defaults are the approved ones). Screenshots: `reference/screenshots/`. Live version: https://claude.ai/artifact/Rm1KjJncnH2zYMZ3ZauoaZ (Thomas only).
+**Updated for v2 / Sprint 2 (24 Nov 2026).** The approved mock is now v2: `reference/prototype/index.html`, live at https://claude.ai/artifact/YM8i2BR3gstK9g3UkeDMzw (Thomas only). Its test menu only has the tagline style; the default (paper) is approved. v1 is kept in `reference/prototype-v1/` (live: https://claude.ai/artifact/Rm1KjJncnH2zYMZ3ZauoaZ). Screenshots, refreshed with real fonts: `reference/screenshots/`. What changed in v2 and why: `docs/CHANGES-v2.md`; build-ready values: `docs/SPRINT_2_SPEC.md`.
 
-The prototype is a **reference, not code to copy**: it carries test-menu options, old styles (photo, flat) and designs A/B/C that are not part of the build. Rebuild only **design D, papercut, hub + wildlife**, cleanly.
+The prototype is a **reference, not code to copy**. v1 carried old styles and designs A/B/C; v2 is stripped down to the approved design D, papercut, hub + wildlife.
 
 ## Layout
-- Sticky nav, 64px: logo "emilie." (Instrument Serif 28px) left; links About · What I do · Experience · Purpose · Selected work · **Let's connect ↗** right. Below 860px: a "Menu" button.
+- Sticky nav, 64px: logo = bear sticker (46px) + "emilie." (Dela Gothic One 22px) left; links About · What I do · Experience · Purpose · Selected work, then **Let’s connect** as a torn orange tag (no ↗). Below 860px: the links go into the "Menu" panel, but the tag stays in the bar. Every item is optically centred on the bar (SPRINT_2_SPEC S2.1–S2.3).
 - Hero height `clamp(460px, 68svh, 700px)`, full width, `overflow:hidden`. Page background #F6F2EA.
-- Figure: centred, bottom-anchored, height 86% of the hero, `object-fit:contain`. Flush with the bottom edge (no gap).
+- Figure: centred, bottom-anchored, height **80%** of the hero (v1: 86%), `object-fit:contain`. Flush with the bottom edge (no gap).
+- Tagline "Hi, I’m Emilie!" (needs Emilie's OK): torn cream paper tag centred above her head, 22px gap (12px on phone, and clear of the labels). See SPRINT_2_SPEC S2.5.
+- Phone hero height: `clamp(440px, 70svh, 600px)` (v1: 420px / 66svh).
 - Bottom edge: an 11%-tall fade from transparent to the page colour so the hero melts into the page.
 
 ## Worlds and seam
@@ -41,3 +43,6 @@ The prototype is a **reference, not code to copy**: it carries test-menu options
 
 ## Accessibility & quality bar
 Labels are keyboard reachable and toggle like on phone; visible focus ring; text sheet `aria-live="polite"`; images have alt text (figure: "Emilie pointing to both sides"); no layout shift on load (reserve sizes); assets as WebP with sensible `sizes`; works from 360px to 1920px.
+
+## Below the hero: Purpose section (v2)
+Torn dark-green banner (#1E3A2F, lime under-layer) holding the Purpose statement, verbatim. The five key terms are straight torn tags on the text line: orange for the skills, green for the causes. Values: SPRINT_2_SPEC S2.6.
