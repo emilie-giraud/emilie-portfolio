@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emilie homepage v7 test: line through the stops</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Atkinson+Hyperlegible:wght@400;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, personal portfolio; confident, playful, handmade
+   IDEA: two papercut worlds behind one person; she points, the visitor chooses
+   PICTURE: split hero, her cut-out across the seam, torn-paper tags and text sheets
+   COLOUR and TYPE: cream paper, terracotta/brown for games, leaf/forest green for wildlife; Dela Gothic One + Atkinson Hyperlegible
+   LAYOUT: nav with sticker logo, hero, purpose banner, gaming section (live top + the Trail) */
+@property --x{syntax:'<percentage>';inherits:true;initial-value:50%}
+:root{color-scheme:light;--bg:#f6f2ea;--ink:#1b1a17;--mute:#5d5a52;--acc:#0f7f80;
+  --paper:#F7F1E3;--og:#E58A5C;--og2:#C9552A;--brown:#4A1E0D;--gr:#9BC062;--forest:#1E3A2F;--x:50%;--fh:80%;
+  --kraft:#E8DCC3;--line:rgba(30,58,47,.35);--tear:rgba(74,30,13,.22);--mute2:#4E5B52;--og-ink:#FFF6EA;--ink-shade:rgba(0,0,0,.3);--line-l:rgba(247,241,227,.4);
+  --f-d:"Dela Gothic One",Impact,sans-serif;--f-b:"Atkinson Hyperlegible",sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .14 0 0 0 0 .05 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+html{scroll-padding-top:72px;scroll-behavior:smooth;overflow-x:clip}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:0 max(4vw,16px);height:64px;background:rgba(246,242,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.06)}
+.logo{margin-right:auto;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--forest)}
+.logo img{width:46px;height:46px;object-fit:contain;display:block;transform:translateY(-2px) rotate(-6deg);filter:drop-shadow(2px 3px 0 rgba(74,30,13,.25));transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover img{transform:translateY(-2px) rotate(4deg) scale(1.08)}
+.logo .wm{font:400 22px/1 "Dela Gothic One",Impact,sans-serif;position:relative;top:-3px}
+.links{display:flex;align-items:center;gap:22px;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);line-height:1;display:inline-flex;align-items:center;min-height:40px}.links a:hover{color:var(--ink)}
+/* Let's connect: torn orange tag, brown text, hard brown shadow (matches the "Gaming?" tag family) */
+.connect{display:inline-flex;align-items:center;text-decoration:none;filter:drop-shadow(3px 3px 0 var(--brown));transform:translateY(-1.5px) rotate(-2deg);transition:transform .2s,filter .2s}
+.connect span{display:inline-flex;align-items:center;min-height:40px;background:var(--og);color:var(--brown);font:700 15px/1 "Atkinson Hyperlegible",sans-serif;padding:1px 16px 1px;white-space:nowrap}
+.links a.connect{color:var(--brown)}
+.connect:hover{transform:translateY(-1.5px) rotate(-3deg) scale(1.05)}
+.connect:hover span{background:var(--og2);color:var(--og-ink)}
+.menu-btn{display:none;font:500 15px Inter,sans-serif;background:none;border:1px solid rgba(0,0,0,.15);border-radius:999px;padding:0 16px;min-height:40px}
+
+/* stage */
+.stage{position:relative;height:clamp(460px,68svh,700px);overflow:hidden;background:var(--bg);touch-action:manipulation;transition:--x .75s cubic-bezier(.2,.7,.2,1)}
+.world{position:absolute;inset:0}
+.world .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bgE{object-position:50% 100%}
+.world .fig{position:absolute;left:2%;bottom:0;width:96%;height:var(--fh);object-fit:contain;object-position:50% 100%;pointer-events:none;filter:drop-shadow(8px 8px 0 rgba(0,0,0,.16)) drop-shadow(0 14px 22px rgba(0,0,0,.16))}
+.eco{-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--x) - 7%),#000 calc(var(--x) + 7%));mask-image:linear-gradient(90deg,transparent calc(var(--x) - 7%),#000 calc(var(--x) + 7%))}
+.edge{position:absolute;left:0;right:0;bottom:0;height:11%;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(246,242,234,0),rgba(246,242,234,.7) 55%,var(--bg))}
+.world .wash{position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.stage[data-active=gam] .eco .wash,.stage[data-active=eco] .gam .wash{opacity:.4}
+
+/* tagline above her head */
+.hello{position:absolute;z-index:4;left:50%;top:0;margin:0;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+.hello.ready{opacity:1}
+.hello .in{display:block;font:400 clamp(26px,2.9vw,42px)/1 "Dela Gothic One",Impact,sans-serif;color:var(--forest)}
+.stage[data-hello=paper] .hello{filter:drop-shadow(5px 4px 0 var(--forest))}
+.stage[data-hello=paper] .hello .in{background:var(--paper);padding:14px 26px 17px;transform:rotate(-2deg)}
+
+/* choice tags */
+.choice{position:absolute;z-index:6;top:18px;border:0;background:none;padding:0;cursor:pointer;transition:transform .2s,filter .2s}
+#cG{filter:drop-shadow(5px 4px 0 var(--brown));transform:rotate(-4deg)}
+#cE{filter:drop-shadow(5px 4px 0 var(--forest));transform:rotate(3deg)}
+#cG:hover{transform:rotate(-6deg) scale(1.06)}#cE:hover{transform:rotate(5deg) scale(1.06)}
+.choice .rough{display:block;font:400 clamp(26px,2.7vw,38px)/1 "Dela Gothic One",Impact,sans-serif;padding:16px 30px 19px}
+#cG .rough{background:var(--og);color:var(--brown)}#cE .rough{background:var(--gr);color:var(--forest)}
+#cG[aria-pressed=true] .rough{background:var(--og2);color:var(--og-ink)}#cG[aria-pressed=true]{filter:drop-shadow(6px 5px 0 var(--brown))}
+#cE[aria-pressed=true] .rough{background:var(--forest);color:var(--paper)}#cE[aria-pressed=true]{filter:drop-shadow(5px 4px 0 var(--gr))}
+
+/* text sheet */
+.panel{position:absolute;z-index:5;top:50%;margin-top:-150px;opacity:0;pointer-events:none;filter:drop-shadow(7px 6px 0 var(--a2,var(--og)));transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.panel.on{opacity:1;pointer-events:auto;transform:none!important}
+.panel.is-eco,.mobile-text.is-eco{--a2:var(--gr)}
+.sheet{background:var(--paper);color:var(--forest);padding:24px 28px 28px;transform:rotate(-1.2deg)}
+.panel.is-eco .sheet{transform:rotate(1.2deg)}
+p.t{margin:0;font:400 18px/1.55 "Atkinson Hyperlegible",sans-serif;color:var(--forest)}
+p.t strong{font-weight:700;background:linear-gradient(transparent 58%,var(--a2,var(--og)) 58%)}
+.mobile-text{display:none}
+
+/* parallax */
+.stage{--mx:0;--my:0;--pa:1}
+.world .bg{transform:translate(calc(var(--mx) * -18px * var(--pa)),calc(var(--my) * -10px * var(--pa))) scale(calc(1 + .03 * var(--pa)))}
+.world .fig,.stage .choice,.hello{translate:calc(var(--mx) * 10px * var(--pa)) calc((var(--my) + 1) * 3px * var(--pa))}
+.panel{translate:calc(var(--mx) * -6px * var(--pa)) calc(var(--my) * -4px * var(--pa))}
+@media (prefers-reduced-motion:reduce){.stage{--pa:0!important}}
+
+/* ===== Purpose: torn banner + inline tags (4a, chosen 24 Nov) ===== */
+/* Banner + inline tags (tidy): one flat row of straight tags sitting on the text baseline */
+.g4{position:relative;overflow-x:clip;overflow-y:visible;margin:clamp(22px,3vw,40px) 0 clamp(14px,1.6vw,20px)}
+.g4 .wrap{max-width:1320px;margin:0 auto;text-align:center}
+.g4 p{margin:0 auto;max-width:44ch;font:700 clamp(26px,3.2vw,46px)/1.6 "Atkinson Hyperlegible",sans-serif;text-wrap:balance}
+.g4 .tw{display:inline-block;vertical-align:baseline;margin:0 .06em;transition:transform .2s ease}
+.g4 .tw span{display:inline-block;padding:.06em .32em .12em;line-height:1.15}
+.g4 .tw:hover{transform:translateY(-3px)}
+.g4 .nw{white-space:nowrap}
+.g4 .o span{background:var(--og);color:var(--brown)}.g4 .v span{background:var(--gr);color:var(--forest)}
+/* 4a · on the green banner */
+.g4a .band{position:relative;background:var(--forest);color:var(--paper);padding:clamp(56px,7vw,100px) max(5vw,16px)}
+.g4a .under{position:absolute;inset:-14px 0 -12px;background:var(--gr);transform:rotate(-.6deg)}
+.g4a .tw{filter:drop-shadow(3px 3px 0 rgba(0,0,0,.38))}
+
+/* ===== Gaming section (v4, chosen 25 Nov) =====
+   picture with "Gaming" tag → orange number strips on its bottom edge → kraft sheet (torn top + bottom) with the job path → cards */
+.gm .wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.gm h3{font:400 clamp(22px,2.1vw,30px)/1.1 "Dela Gothic One",Impact,sans-serif;color:var(--forest);margin:0 0 10px;text-wrap:balance}
+.gm p{margin:0}
+.gm .t{font:400 17px/1.65 "Atkinson Hyperlegible",sans-serif;color:var(--forest)}
+.gm mark{background:linear-gradient(transparent 30%,var(--og) 30% 92%,transparent 92%);color:inherit;padding:0 2px}
+.gm .meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:700 15px/1.4 "Atkinson Hyperlegible",sans-serif;color:var(--mute2);margin:0 0 14px}
+.gm .more{display:inline-block;margin-top:16px;font:700 16px "Atkinson Hyperlegible",sans-serif;color:var(--forest);text-underline-offset:4px}
+
+/* picture: framed on the action (less ceiling), fades into the page at top and bottom like the hero */
+.gm .scene{position:relative}
+.gm .scene img{display:block;width:100%;height:clamp(380px,44vw,640px);object-fit:cover;object-position:50% 78%}
+.gm .scene::before,.gm .scene::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:1}
+.gm .scene::before{top:0;height:11%;background:linear-gradient(to top,rgba(246,242,234,0),rgba(246,242,234,.7) 55%,var(--bg))}
+.gm .scene::after{bottom:0;height:16%;background:linear-gradient(to bottom,rgba(246,242,234,0),rgba(246,242,234,.7) 55%,var(--bg))}
+.gm .tag{position:absolute;z-index:2;top:clamp(64px,8vw,120px);left:max(4vw,16px);margin:0;transform:rotate(-3deg);filter:drop-shadow(5px 4px 0 var(--brown))}
+.gm .tag span{display:block;background:var(--og);color:var(--brown);font:400 clamp(26px,2.7vw,38px)/1 "Dela Gothic One",Impact,sans-serif;padding:16px 30px 19px}
+
+/* number strips: three equal orange torn strips hanging over the picture's bottom edge */
+.gm .tix{position:absolute;z-index:2;left:0;right:0;bottom:calc(-1 * clamp(26px,2.4vw,36px));display:flex;justify-content:center;gap:clamp(18px,2.4vw,32px);max-width:1152px;margin-inline:auto;padding-inline:16px}
+.gm .tix .tw{flex:1 1 0;min-width:0;filter:drop-shadow(5px 5px 0 var(--brown))}
+.gm .tix .tk{display:flex;align-items:center;justify-content:center;gap:16px;background:var(--og);padding:20px 24px 22px;height:100%}
+.gm .tix b{flex:none;font:400 clamp(34px,3.7vw,54px)/1 "Dela Gothic One",Impact,sans-serif;color:var(--brown)}
+.gm .tix span{flex:0 1 auto;min-width:0;font:700 clamp(15px,1.3vw,18px)/1.2 "Atkinson Hyperlegible",sans-serif;color:var(--brown);max-width:17ch;text-wrap:balance}
+
+/* job path on a kraft sheet, torn at the top and the bottom */
+.gm .tl{position:relative;background:var(--kraft);margin-top:clamp(78px,7.6vw,108px);padding:clamp(52px,5.6vw,76px) 0 clamp(44px,4.6vw,64px)}
+.gm .tl::before,.gm .tl::after,.gm .cards::before,.gm .cards::after{content:"";position:absolute;left:0;right:0;top:-1px;height:24px;clip-path:var(--rip)}
+.gm .tl::before{background:var(--bg);z-index:1}
+.gm .cards::before{background:var(--kraft);z-index:1}
+.gm .tl::after,.gm .cards::after{background:var(--tear);top:3px}
+/* title: centred, with the path's dashed line filling both sides */
+.gm .places{display:flex;align-items:center;gap:clamp(16px,2vw,28px);margin:0 0 clamp(30px,3.4vw,44px);text-align:center;font:400 clamp(24px,2.6vw,38px)/1.12 "Dela Gothic One",Impact,sans-serif;color:var(--forest)}
+.gm .places span{flex:0 1 auto;text-wrap:balance}
+.gm .places::before,.gm .places::after{content:"";flex:1 1 0;min-width:24px;border-top:3px dashed var(--line)}
+.gm .path{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+/* dashed line through the middle of the logo cards: year (18px) + gap (12px) + half the 88px card */
+.gm .path::before{content:"";position:absolute;left:0;right:calc(25% - 18px);top:74px;border-top:3px dashed var(--line)}
+.gm .stop{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.gm .yr{font:400 18px/1 "Dela Gothic One",Impact,sans-serif;color:var(--forest)}
+.gm .lw{width:min(100%,200px);filter:drop-shadow(4px 4px 0 var(--forest))}
+.gm .lp{background:var(--bg);height:88px;width:100%;display:flex;align-items:center;justify-content:center;padding:0 20px}
+/* logos balanced by visual weight (area), not height: height = 62px / sqrt(aspect) */
+.gm .lp img{display:block;height:calc(62px / var(--ars));width:auto;max-width:100%;object-fit:contain}
+/* roles; several roles at one company = a rail with a dot each, the latest on top (filled, bold) */
+.gm .steps{list-style:none;margin:4px 0 0;padding:0;font:700 15px/1.35 "Atkinson Hyperlegible",sans-serif;color:var(--forest)}
+.gm .steps:has(li+li){padding-left:22px}
+.gm .steps:has(li+li) li{position:relative;font-weight:400}
+.gm .steps:has(li+li) li+li{margin-top:10px}
+/* dots centred on x = 7px of the list (= the rail's centre) and on the first text line (≈10px) */
+.gm .steps:has(li+li) li::before{content:"";position:absolute;z-index:1;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;box-sizing:border-box;background:var(--kraft);border:2px solid var(--forest)}
+.gm .steps:has(li+li) li:first-child{font-weight:700}
+.gm .steps:has(li+li) li:first-child::before{left:-22px;top:3px;width:14px;height:14px;background:var(--og2);border-color:var(--og2)}
+/* rail: each role draws the segment from its dot's centre to the next dot's centre, so it stays exact when a role wraps */
+.gm .steps:has(li+li) li:not(:last-child)::after{content:"";position:absolute;left:-16px;top:10px;width:2px;height:calc(100% + 10px);background:var(--forest)}
+
+/* cards on the page background, after the sheet's torn bottom edge */
+.gm .cards{position:relative;padding:clamp(56px,6vw,84px) 0 clamp(60px,8vw,110px)}
+.gm .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+.gm .card{filter:drop-shadow(6px 6px 0 var(--sh,var(--og)))}
+.gm .card.f{--sh:var(--forest)}
+.gm .card>div{background:var(--paper);padding:30px 32px 34px;height:100%}
+
+@media (max-width:860px){
+  .gm .board{grid-template-columns:minmax(0,1fr)}
+  /* path turns vertical: logo card left, year + roles right, dashed line down through the cards */
+  .gm .path{grid-template-columns:minmax(0,1fr);gap:28px}
+  .gm .path::before{top:0;bottom:0;left:min(80px,22vw);right:auto;border-top:0;border-left:3px dashed var(--line)}
+  .gm .stop{display:grid;grid-template-columns:min(160px,44vw) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:20px;row-gap:8px;align-items:start}
+  .gm .lw{grid-row:1/3;grid-column:1;width:100%}
+  .gm .yr{grid-column:2;padding-top:6px}.gm .steps{grid-column:2;margin:0}
+  .gm .lp{height:76px}
+}
+@media (max-width:700px){
+  .gm .scene img{height:360px;object-position:56% 60%}
+  .gm .tag{top:44px;left:16px}
+  /* strips stack under the picture; number and label columns shared by all three (subgrid) */
+  .gm .tix{position:relative;bottom:auto;margin:-44px 16px 0;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr);row-gap:12px}
+  .gm .tix .tw{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
+  .gm .tix .tk{grid-column:1/-1;display:grid;grid-template-columns:subgrid;column-gap:14px;padding:14px 18px 16px}
+  .gm .tix b{text-align:right;font-size:34px}.gm .tix span{max-width:none}
+  .gm .tl{margin-top:48px}
+}
+
+@media (max-width:860px){.links{display:none}.menu-btn{display:inline-flex;align-items:center}.nav .connect.m{display:inline-block}}
+.nav .connect.m{display:none}
+@media (max-width:860px){.nav .connect.m{display:inline-flex}.menu-btn{margin-left:4px}}
+@media (max-width:700px){
+  .nav{gap:12px}.logo{gap:8px}.logo img{width:40px;height:40px}.logo .wm{font-size:19px}
+  .connect span{font-size:14px;padding:1px 12px 1px}.menu-btn{padding:0 12px}
+  .stage{height:clamp(440px,70svh,600px)}
+  .choice{top:14px!important}
+  .choice .rough{font-size:22px;padding:12px 18px 14px}
+  #cG{right:calc(50% + 6px)}#cE{left:calc(50% + 6px)}
+  .hello .in{font-size:24px}
+  .stage[data-hello=paper] .hello .in{padding:10px 18px 12px}
+  .panel{display:none}
+  .mobile-text{display:block;padding:20px max(4vw,16px) 4px;min-height:230px}
+  .mobile-text p.t{font-size:17px}
+  .mobile-text .in{transition:opacity .3s}
+  .mobile-text .in.out{opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.stage,.panel,.mobile-text .in,.logo img,.connect{transition:none}html{scroll-behavior:auto}}
+
+/* ===== v7 · Gaming: the Trail (25 Nov, evening) =====
+   live top (picture, Gaming tag, three strips) → kraft sheet: Emilie's sentence as the title, its full stop is where the path starts →
+   four legs (company stop + the card she built there, zigzag) → end dot below the last leg, where the bear comes to rest.
+   Layers: path (0) < stops, cards, title (2) < bear (3): the bear walks over the pictures; the path is never cut. */
+.v7 .tl{background-image:var(--grain);padding-bottom:clamp(56px,6vw,84px)}
+.v7 .trail{position:relative}
+.v7 .tp{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none}
+.v7 .tp path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.v7 .tp .base{stroke:var(--line);stroke-width:3;stroke-dasharray:10 10}
+.v7 .tp .done{stroke:var(--og2);stroke-width:5;stroke-dasharray:0 99999}
+.v7 .bear{position:absolute;z-index:3;left:0;top:0;width:74px;height:74px;pointer-events:none;display:none}
+.v7 .trail.js .bear{display:block}
+.v7 .bear.rest{z-index:3}
+.v7 .bear img{display:block;width:100%;height:100%;object-fit:contain;rotate:-6deg;filter:drop-shadow(2px 3px 0 var(--ink-shade))}
+.v7 .head,.v7 .legs,.v7 .end{position:relative;z-index:2}
+/* TEST "through": on desktop the line runs through the middle of each stop. The stop is a kraft block (it masks the line and the bear)
+   ringed by the same dashed line, which turns orange once the bear has walked through. Layers: path 0 < cards 2 < bear 3 < stops 4 */
+.v7 .tp .ring{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:10 10;transition:stroke .3s}
+.v7 .tp .ring.on{stroke:var(--og2);stroke-width:4;stroke-dasharray:none}
+@media (min-width:861px){
+  .v7.thru .legs{z-index:auto}
+  .v7.thru .gcard{position:relative;z-index:2}
+  .v7.thru .leg .stop{position:relative;z-index:4;width:258px;padding:20px 24px 22px;border-radius:22px;background-color:var(--kraft);background-image:var(--grain)}
+  /* everything centred on the line; the roles list stays left-aligned inside its own centred box */
+  .v7.thru .leg .stop,.v7.thru .leg.r .stop{align-items:center;text-align:center}
+  .v7.thru .leg .steps{align-self:center;text-align:left}
+  /* the paw stamp sits on the white tile's top-right corner, well inside the kraft block */
+  .v7.thru .leg.l .paw,.v7.thru .leg.r .paw{left:auto;right:7px;top:7px;width:44px;height:44px;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4.5px var(--og2);background:var(--paper);transform:rotate(-8deg) scale(1.35)}
+  .v7.thru .leg .paw svg{width:21px;height:21px}
+  .v7.thru .leg .stop.seen .paw,.v7.thru .leg.r .stop.seen .paw{transform:rotate(-8deg) scale(1)}
+}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* title: Emilie's sentence in two sizes; the full stop is the trail's first marker */
+.v7 .lab{margin:0;display:inline-block;transform:rotate(-2deg);filter:drop-shadow(3px 3px 0 var(--brown))}
+.v7 .lab span{display:block;background:var(--og);color:var(--brown);font:700 16px/1.2 var(--f-b);padding:7px 14px 8px}
+.v7 .ttl{margin:22px 0 0;font:inherit;color:inherit}
+.v7 .ttl .k{display:block;font:400 clamp(24px,2.6vw,36px)/1.1 var(--f-d);color:var(--brown)}
+.v7 .head{container-type:inline-size}
+/* one line at every width: the phrase is 8.06em wide in Dela, so 12.2% of the column fits with a little air */
+.v7 .ttl .h{display:block;margin-top:6px;font:400 clamp(40px,9vw,140px)/.95 var(--f-d);font-size:min(140px,12.2cqi);color:var(--forest);letter-spacing:-.01em;white-space:nowrap}
+.v7 .dot{position:relative;display:inline-block;width:.2em;height:.2em;margin-left:.06em;border-radius:50%;background:var(--og2);box-shadow:3px 3px 0 var(--brown)}
+
+/* legs: a stop on one side, the card she started building there on the other */
+.v7 .legs{list-style:none;margin:clamp(96px,10vw,140px) 0 0;padding:0}
+.v7 .leg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+.v7 .leg+.leg{margin-top:clamp(72px,7.4vw,104px)}
+.v7 .leg .stop{width:210px;justify-self:center;grid-row:1}
+.v7 .leg.l .stop{grid-column:1/5}
+.v7 .leg.l .gcard{grid-column:5/13;grid-row:1}
+.v7 .leg.r .stop{grid-column:9/13}
+.v7 .leg.r .gcard{grid-column:1/9;grid-row:1}
+.v7 .leg .lw{position:relative;width:100%;filter:none}
+.v7 .lws{filter:drop-shadow(4px 4px 0 var(--forest))}
+.v7 .leg .lp{height:96px}
+.v7 .leg .lp img{height:calc(66px / var(--ars))}
+.v7 .stop .steps:has(li+li) li::before{background:var(--kraft)}
+/* right-hand stops mirror the left ones: text against the path side, so the stamp corner stays clear */
+.v7 .leg.r .stop{align-items:flex-end;text-align:right}
+
+/* visited: a paw stamp presses onto the tile's inner corner once the bear has walked past */
+.v7 .paw{position:absolute;z-index:1;top:-24px;width:54px;height:54px;border-radius:50%;border:2.5px solid var(--og2);box-shadow:inset 0 0 0 3.5px var(--kraft),inset 0 0 0 5px var(--og2);background:var(--kraft);display:flex;align-items:center;justify-content:center;opacity:0;transform:rotate(-8deg) scale(1.35);transition:opacity .12s,transform .28s cubic-bezier(.2,1.5,.4,1)}
+.v7 .leg.l .paw{right:-24px}
+.v7 .leg.r .paw{left:-24px;transform:rotate(7deg) scale(1.35)}
+.v7 .paw svg{width:26px;height:26px;fill:var(--og2)}
+.v7 .stop.seen .paw{opacity:1;transform:rotate(-8deg) scale(1)}
+.v7 .leg.r .stop.seen .paw{transform:rotate(7deg) scale(1)}
+
+/* card: portrait picture left, then category pill, title, text, and a footer with the button and the company stamps */
+.v7 .gcard{--sh:var(--og);display:flex;filter:drop-shadow(6px 6px 0 var(--sh))}
+.v7 .gcard.f{--sh:var(--forest)}
+.v7 .gc{display:flex;flex:1;background-color:var(--paper);background-image:var(--grain)}
+.v7 .art{position:relative;flex:0 0 33%;overflow:hidden}
+.v7 .art img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) 50%}
+.v7 .gb{display:flex;flex-direction:column;flex:1;padding:26px 32px 30px}
+.v7 .cat{margin:0 0 14px}
+/* category: a small square sage tab with a hard forest shadow (sage = a hint of the wildlife side) */
+.v7 .cat span{display:inline-flex;align-items:center;min-height:30px;padding:0 13px 1px;background-color:#DCE6CF;background-image:var(--grain);box-shadow:2px 2px 0 var(--forest);font:700 14px/1 var(--f-b);color:var(--forest)}
+.v7 h4{font:400 clamp(23px,2.1vw,29px)/1.14 var(--f-d);color:var(--forest);margin:0;text-wrap:balance;overflow-wrap:break-word}
+.v7 .gb .t{margin:12px 0 24px}
+.v7 .t strong{font-weight:700}
+.v7 .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;container-type:inline-size}
+.v7 .cta{display:inline-flex;text-decoration:none;filter:drop-shadow(3px 3px 0 var(--brown));transition:transform .2s}
+.v7 .cta span{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 18px 1px 18px;background:var(--og);color:var(--brown);font:700 16px/1 var(--f-b);white-space:nowrap}
+.v7 .cta svg{width:9px;height:14px;flex:none;transition:translate .2s}
+.v7 .cta:hover{transform:translateY(-2px)}
+.v7 .cta:hover span{background:var(--og2);color:var(--og-ink)}
+.v7 .cta:hover svg{translate:2px 0}
+.v7 .cta:active{transform:translateY(1px)}
+/* company stamps: double ring, orange ink, fixed small tilts */
+.v7 .stamps{display:flex;list-style:none;margin:0 0 0 auto;padding:0;--a:calc(100cqi - var(--cta,185px) - 12px)}
+/* the stamps stay on the button's row: --a = footer width − button (185px) − 12px gap. They shrink from 64px to 34px,
+   then overlap (up to 30% of a stamp, logos stay readable) rather than wrap; --n = number of stamps on the card */
+.v7 .stamps li{--s:clamp(34px,calc((var(--a) - (var(--n,1) - 1) * 10px) / var(--n,1)),64px);width:var(--s);height:var(--s);background:var(--paper);border-radius:50%;border:2.5px solid var(--og2);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5.5px var(--og2);transform:rotate(-6deg);
+  -webkit-mask:var(--inkm) 0 0/180px 180px;mask:var(--inkm) 0 0/180px 180px}
+.v7 .stamps li+li{margin-left:clamp(calc(var(--s) * -.3),calc((var(--a) - var(--n,2) * var(--s)) / (var(--n,2) - 1)),10px)}
+.v7 .stamps li:nth-child(2){transform:rotate(3deg)}
+.v7 .stamps li:nth-child(3){transform:rotate(-2deg)}
+.v7 .stamps img{display:block;height:var(--h,39%);width:auto}
+:root{--inkm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.3 1.4'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)'/%3E%3C/svg%3E")}
+
+/* end of the trail: a second orange dot, mirroring the title's full stop */
+.v7 .end{display:flex;justify-content:center;margin-top:clamp(140px,13vw,180px)}
+.v7 .end .dot{width:30px;height:30px;margin:0}
+.v7-tail{height:max(62vh,360px)}
+
+@media (max-width:860px){
+  /* phone and small tablet: the path runs down a rail on the left, beside the cards */
+  .v7 .legs{margin:88px 0 0 46px}
+  .v7 .leg{grid-template-columns:minmax(0,1fr);row-gap:24px}
+  .v7 .leg+.leg{margin-top:64px}
+  .v7 .leg .stop,.v7 .leg .gcard{grid-column:1!important;grid-row:auto!important}
+  .v7 .leg .stop{width:auto;justify-self:stretch;display:grid;grid-template-columns:min(160px,40vw) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:20px;row-gap:8px;align-items:start}
+  .v7 .leg .lw{grid-row:1/3;grid-column:1}
+  .v7 .leg .yr{grid-column:2;padding-top:6px}.v7 .leg .steps{grid-column:2;margin:0}
+  .v7 .leg.r .stop{text-align:left}
+  .v7 .leg .lp{height:76px}
+  .v7 .leg .lp img{height:calc(52px / var(--ars))}
+  .v7 .leg .paw,.v7 .leg.r .paw{right:auto;left:-20px;top:-20px;width:46px;height:46px}
+  .v7 .paw svg{width:22px;height:22px}
+  .v7 .gc{flex-direction:column}
+  .v7 .art{flex:none;aspect-ratio:5/2}
+  .v7 .art img{object-position:50% var(--fy,45%)}
+  .v7 .bear{width:40px;height:40px}
+  .v7 .end{justify-content:flex-start;margin:96px 0 0 6px}
+  .v7 .end .dot{width:20px;height:20px;box-shadow:2px 2px 0 var(--brown)}
+}
+@media (max-width:700px){
+  .v7 .gb{padding:18px 20px 24px}
+  .v7 .cta span{padding:0 14px 1px 14px}
+  .v7 .stamps{--cta:177px}
+}
+@media (prefers-reduced-motion:reduce){
+  .v7 .paw,.v7 .cta,.v7 .cta svg{transition:none}
+}
+
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#" aria-label="emilie., home"><img src="img/sticker-bear.webp" alt=""><span class="wm">emilie.</span></a>
+  <div class="links"><a href="#">About</a><a href="#">What I do</a><a href="#gaming">Experience</a><a href="#purpose">Purpose</a><a href="#">Selected work</a><a class="connect" href="#"><span class="rough">Let's connect</span></a></div>
+  <a class="connect m" href="#"><span class="rough">Let's connect</span></a>
+  <button class="menu-btn" type="button">Menu</button>
+</nav>
+
+<section class="stage" id="stage" data-hello="paper" aria-label="Two worlds: gaming and wildlife">
+  <div class="world gam"><img class="bg" src="bg/paper-gamer-hub.webp" alt=""><div class="wash"></div><img class="fig" id="figG" src="fig/paper-gamer-hub.webp" alt=""></div>
+  <div class="world eco"><img class="bg" id="bgE" src="bg/paper-eco-2.webp" alt=""><div class="wash"></div><img class="fig" id="figE" src="fig/paper-eco-2.webp" alt="Emilie pointing to both sides"></div>
+  <div class="edge"></div>
+  <h1 class="hello" id="hello"><span class="in rough">Hi, I'm Emilie!</span></h1>
+  <div class="panel" id="panel" aria-live="polite"><div class="sheet"><p class="t" id="ptx"></p></div></div>
+  <button class="choice" id="cG" type="button" aria-pressed="false"><span class="rough">Gaming?</span></button>
+  <button class="choice" id="cE" type="button" aria-pressed="false"><span class="rough">Wildlife?</span></button>
+</section>
+
+<div class="mobile-text" id="mt"><div class="in out" id="mtIn"><p class="t" id="mtx"></p></div></div>
+
+<!-- Purpose: torn banner + inline tags -->
+<section class="g4 g4a" id="purpose" aria-label="Purpose">
+  <div class="under rough-b"></div>
+  <div class="band rough-b"><div class="wrap"><p>My goal is to bring my experience in <span class="nw"><span class="tw o"><span class="rt">communications</span></span>,</span> <span class="tw o"><span class="rt">community</span></span> and <span class="tw o"><span class="rt">partnerships</span></span> to organisations working in <span class="tw v"><span class="rt">conservation</span></span> and <span class="nw"><span class="tw v"><span class="rt">environmental restoration</span></span>.</span></p></div></div>
+</section>
+
+
+<!-- ===== Gaming section (v7: the Trail) ===== -->
+<!-- top: as the live site (thomasq-game.github.io/emilie-website): three strips, "6 Multinationals and startups supported" removed on purpose (Thomas) -->
+<section class="gm v7 thru" id="gaming" aria-labelledby="gm-h">
+ <div class="scene">
+  <img src="bg/paper-gamer-cafe.webp" alt="Papercut scene of a cosy gaming café: friends playing on orange sofas with controllers, arcade cabinets, plants and a coffee bar">
+  <h2 class="tag" id="gm-h"><span class="rough">Gaming</span></h2>
+  <div class="tix"><div class="tw"><div class="tk rough-t"><b>10+</b><span>Years of experience</span></div></div><div class="tw"><div class="tk rough-t"><b>1M+</b><span>Community members reached</span></div></div><div class="tw"><div class="tk rough-t"><b>400+</b><span>Creators engaged</span></div></div></div>
+ </div>
+ <div class="tl"><div class="wrap"><div class="trail">
+  <svg class="tp" aria-hidden="true"><path class="base"/><path class="done"/></svg>
+  <div class="head"><p class="lab"><span class="rt">Where I’ve left my mark</span></p>
+   <h3 class="ttl"><span class="k">A few things I’ve built</span> <span class="h">along the way<span class="dot" id="trail-start"><span class="vh">.</span></span></span></h3></div>
+  <ol class="legs"><li class="leg l"><div class="stop"><span class="yr">2013–2015</span><div class="lw"><span class="paw" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="5.2" cy="10" rx="2.3" ry="2.9" transform="rotate(-18 5.2 10)"/><ellipse cx="9.4" cy="5.6" rx="2.3" ry="3" transform="rotate(-6 9.4 5.6)"/><ellipse cx="14.6" cy="5.6" rx="2.3" ry="3" transform="rotate(6 14.6 5.6)"/><ellipse cx="18.8" cy="10" rx="2.3" ry="2.9" transform="rotate(18 18.8 10)"/><path d="M12 11.2c-3.2 0-6.6 4.3-6.6 7.1 0 1.9 1.5 2.7 3.2 2.7 1.4 0 2.2-.7 3.4-.7s2 .7 3.4.7c1.7 0 3.2-.8 3.2-2.7 0-2.8-3.4-7.1-6.6-7.1z"/></svg></span><div class="lws"><div class="lp rough-t"><img src="logo/playstation2.webp" alt="PlayStation" style="--ars:1.148"></div></div></div><ol class="steps"><li>Lead Community Manager</li></ol></div><article class="gcard"><div class="gc rough-k"><div class="art" style="--fx:45%"><img src="art/community.webp" alt="" loading="lazy"></div><div class="gb"><p class="cat"><span>Community &amp; engagement</span></p><h4>Turning audiences into communities</h4><p class="t">I’ve spent years bringing people together around shared interests, building communities, developing <strong>ambassador and creator programmes</strong>, and finding ways to encourage meaningful participation. At Scopely, I helped grow communities reaching <strong>over a million members</strong> and worked with a network of <strong>400+ creators</strong>, turning engagement into an ongoing conversation rather than a one-way message.</p><div class="foot"><a class="cta" href="#" data-href="/work/communications-in-games/#communities" aria-label="See Case Studies: Turning audiences into communities"><span class="rt">See Case Studies<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><ul class="stamps" aria-label="Companies" style="--n:3"><li><img src="stamp/ps.webp" alt="PlayStation" style="--h:39%"></li><li><img src="stamp/gameloft.webp" alt="Gameloft" style="--h:39%"></li><li><img src="stamp/scopely2.webp" alt="Scopely" style="--h:50%"></li></ul></div></div></div></article></li><li class="leg r"><div class="stop"><span class="yr">2016–2018</span><div class="lw"><span class="paw" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="5.2" cy="10" rx="2.3" ry="2.9" transform="rotate(-18 5.2 10)"/><ellipse cx="9.4" cy="5.6" rx="2.3" ry="3" transform="rotate(-6 9.4 5.6)"/><ellipse cx="14.6" cy="5.6" rx="2.3" ry="3" transform="rotate(6 14.6 5.6)"/><ellipse cx="18.8" cy="10" rx="2.3" ry="2.9" transform="rotate(18 18.8 10)"/><path d="M12 11.2c-3.2 0-6.6 4.3-6.6 7.1 0 1.9 1.5 2.7 3.2 2.7 1.4 0 2.2-.7 3.4-.7s2 .7 3.4.7c1.7 0 3.2-.8 3.2-2.7 0-2.8-3.4-7.1-6.6-7.1z"/></svg></span><div class="lws"><div class="lp rough-t"><img src="logo/gameloft.webp" alt="Gameloft" style="--ars:1.199"></div></div></div><ol class="steps"><li>Digital Marketing Specialist</li></ol></div><article class="gcard f"><div class="gc rough-k"><div class="art" style="--fx:48%"><img src="art/comms.webp" alt="" loading="lazy"></div><div class="gb"><p class="cat"><span>International communications</span></p><h4>Getting the message out there</h4><p class="t">From coordinating communications across <strong>12 studios</strong> at Gameloft to leading monthly campaigns for <strong>Stumble Guys</strong> at Scopely, I’ve worked on <strong>international communications</strong> across different markets and audiences. Product launches, awareness and engagement campaigns, social media, content, CRM and brand partnerships: bringing the right message to the right people, through the right channels.</p><div class="foot"><a class="cta" href="#" data-href="/work/communications-in-games/#international" aria-label="See Case Studies: Getting the message out there"><span class="rt">See Case Studies<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><ul class="stamps" aria-label="Companies" style="--n:2"><li><img src="stamp/gameloft.webp" alt="Gameloft" style="--h:39%"></li><li><img src="stamp/scopely2.webp" alt="Scopely" style="--h:50%"></li></ul></div></div></div></article></li><li class="leg l"><div class="stop"><span class="yr">2018–2025</span><div class="lw"><span class="paw" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="5.2" cy="10" rx="2.3" ry="2.9" transform="rotate(-18 5.2 10)"/><ellipse cx="9.4" cy="5.6" rx="2.3" ry="3" transform="rotate(-6 9.4 5.6)"/><ellipse cx="14.6" cy="5.6" rx="2.3" ry="3" transform="rotate(6 14.6 5.6)"/><ellipse cx="18.8" cy="10" rx="2.3" ry="2.9" transform="rotate(18 18.8 10)"/><path d="M12 11.2c-3.2 0-6.6 4.3-6.6 7.1 0 1.9 1.5 2.7 3.2 2.7 1.4 0 2.2-.7 3.4-.7s2 .7 3.4.7c1.7 0 3.2-.8 3.2-2.7 0-2.8-3.4-7.1-6.6-7.1z"/></svg></span><div class="lws"><div class="lp rough-t"><img src="logo/scopely.webp" alt="Scopely" style="--ars:1.323"></div></div></div><ol class="steps" reversed><li>Marketing Director</li><li>Player Experience Director</li><li>Lead Community Manager</li></ol></div><article class="gcard"><div class="gc rough-k"><div class="art" style="--fx:45%"><img src="art/leadership.webp" alt="" loading="lazy"></div><div class="gb"><p class="cat"><span>Leadership &amp; project management</span></p><h4>From zero to a whole team</h4><p class="t">At Scopely, I built the <strong>first Player Experience team from scratch</strong> and later led a <strong>multidisciplinary team of 10</strong>. Beyond managing people, I’ve driven complex projects involving multiple teams and stakeholders, aligning priorities, coordinating delivery and making sure good ideas actually make it across the finish line.</p><div class="foot"><a class="cta" href="#" data-href="/work/communications-in-games/#leadership" aria-label="See Case Studies: From zero to a whole team"><span class="rt">See Case Studies<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><ul class="stamps" aria-label="Companies" style="--n:1"><li><img src="stamp/scopely2.webp" alt="Scopely" style="--h:50%"></li></ul></div></div></div></article></li><li class="leg r"><div class="stop"><span class="yr">2026–present</span><div class="lw"><span class="paw" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="5.2" cy="10" rx="2.3" ry="2.9" transform="rotate(-18 5.2 10)"/><ellipse cx="9.4" cy="5.6" rx="2.3" ry="3" transform="rotate(-6 9.4 5.6)"/><ellipse cx="14.6" cy="5.6" rx="2.3" ry="3" transform="rotate(6 14.6 5.6)"/><ellipse cx="18.8" cy="10" rx="2.3" ry="2.9" transform="rotate(18 18.8 10)"/><path d="M12 11.2c-3.2 0-6.6 4.3-6.6 7.1 0 1.9 1.5 2.7 3.2 2.7 1.4 0 2.2-.7 3.4-.7s2 .7 3.4.7c1.7 0 3.2-.8 3.2-2.7 0-2.8-3.4-7.1-6.6-7.1z"/></svg></span><div class="lws"><div class="lp rough-t"><img src="logo/bluetile.webp" alt="Bluetile" style="--ars:2.202"></div></div></div><ol class="steps"><li>Head of Community</li></ol></div><article class="gcard f"><div class="gc rough-k"><div class="art" style="--fx:4%;--fy:38%"><img src="art/ai.webp" alt="" loading="lazy"></div><div class="gb"><p class="cat"><span>AI &amp; operations</span></p><h4>Making AI actually useful</h4><p class="t">I’ve used AI to help customer service teams <strong>handle more work</strong>. My focus was on reducing repetitive tasks in <strong>reporting, translation and support workflows</strong> so teams had more time to help customers.</p><div class="foot"><a class="cta" href="#" data-href="/work/communications-in-games/#ai-operations" aria-label="See Case Studies: Making AI actually useful"><span class="rt">See Case Studies<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><ul class="stamps" aria-label="Companies" style="--n:1"><li><img src="stamp/bluetile.webp" alt="Bluetile" style="--h:45%"></li></ul></div></div></div></article></li></ol>
+  <div class="end" aria-hidden="true"><span class="dot"></span></div>
+  <div class="bear" aria-hidden="true"><img src="img/sticker-bear.webp" alt=""></div>
+ </div></div></div>
+</section>
+<div class="v7-tail"></div>
+
+<script>
+{
+const COPY={
+  gam:[['I’ve spent my career in '],['video games','b'],['. I started out working directly with '],['player communities','b'],[', listening to what mattered to people, figuring out what we could do about it and occasionally navigating a bit of online chaos. From there, I went on to lead '],['communications for launches','b'],[', build '],['partnerships','b'],[' and help teams figure out what to say when things went sideways.']],
+  eco:[['I bring over a decade of communications and community-building experience to '],['conservation','b'],['. I can help organisations tell '],['stories that make people care','b'],[', build partnerships and create campaigns that give people practical ways to get involved in '],['protecting wildlife','b'],[' and '],['restoring biodiversity','b'],['.']]
+};
+
+const $=id=>document.getElementById(id);
+const stage=$('stage'),panel=$('panel'),hello=$('hello');let side='none',seam=50;
+const GROW=60,TAP=100;
+const phone=()=>!matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function rough(a,n=28,m=9){const P=[];
+  for(let i=0;i<=n;i++)P.push(`${(i/n*100).toFixed(2)}% ${(rnd()*a).toFixed(1)}px`);
+  for(let i=1;i<m;i++)P.push(`calc(100% - ${(rnd()*a).toFixed(1)}px) ${(i/m*100).toFixed(2)}%`);
+  for(let i=n;i>=0;i--)P.push(`${(i/n*100).toFixed(2)}% calc(100% - ${(rnd()*a).toFixed(1)}px)`);
+  for(let i=m-1;i>0;i--)P.push(`${(rnd()*a).toFixed(1)}px ${(i/m*100).toFixed(2)}%`);
+  return `polygon(${P.join(',')})`}
+/* torn top and bottom only, straight sides (full-bleed bands) */
+function roughTB(a,n=60){const P=[];
+  for(let i=0;i<=n;i++)P.push(`${(i/n*100).toFixed(2)}% ${(rnd()*a).toFixed(1)}px`);
+  for(let i=n;i>=0;i--)P.push(`${(i/n*100).toFixed(2)}% calc(100% - ${(rnd()*a).toFixed(1)}px)`);
+  return `polygon(${P.join(',')})`}
+document.querySelectorAll('.rough').forEach(el=>el.style.clipPath=rough(5));
+document.querySelectorAll('.sheet').forEach(el=>el.style.clipPath=rough(7));
+document.querySelectorAll('.rt').forEach(el=>el.style.clipPath=rough(2.5,16,4));
+document.querySelectorAll('.rough-b').forEach(el=>el.style.clipPath=roughTB(16));
+document.querySelectorAll('.rough-s').forEach(el=>el.style.clipPath=rough(7));
+document.querySelectorAll('.rough-k').forEach(el=>el.style.clipPath=rough(7,24,8));
+document.querySelectorAll('.tl,.cards').forEach(el=>{const P=['0 0','100% 0'];for(let i=60;i>=0;i--)P.push(`${(i/60*100).toFixed(2)}% ${(6+rnd()*14).toFixed(1)}px`);el.style.setProperty('--rip',`polygon(${P.join(',')})`)});
+document.querySelectorAll('.rough-t').forEach(el=>el.style.clipPath=rough(4,18,4));
+
+function fill(el,seg){el.replaceChildren(...seg.map(([t,b])=>{if(!b)return document.createTextNode(t);const e=document.createElement('strong');e.textContent=t;return e}))}
+function apply(){setSide(side,true);requestAnimationFrame(layout)}
+function setSide(s,force){
+  if(s===side&&!force)return;side=s;
+  const g=phone()?TAP:GROW;
+  seam=s=='gam'?g:s=='eco'?100-g:50;
+  stage.style.setProperty('--x',(seam>=100?108:seam<=0?-8:seam)+'%');
+  if(s=='none')delete stage.dataset.active;else stage.dataset.active=s;
+  $('cG').setAttribute('aria-pressed',s=='gam');$('cE').setAttribute('aria-pressed',s=='eco');
+  panel.classList.remove('on');
+  if(s!='none'){
+    fill($('ptx'),COPY[s]);panel.classList.toggle('is-eco',s=='eco');
+    panel.style.transition='none';panel.style.transform=`translateX(${s=='gam'?60:-60}px)`;
+    layout();void panel.offsetWidth;panel.style.transition='';panel.classList.add('on');
+  }
+  const mi=$('mtIn');mi.classList.add('out');
+  clearTimeout(mi._t);mi._t=setTimeout(()=>{$('mt').classList.toggle('is-eco',s=='eco');if(s=='none'){$('mtx').textContent='Tap Gaming or Wildlife above to see that side of my story.'}else{fill($('mtx'),COPY[s])}mi.classList.remove('out')},200);
+}
+function imgRect(img){const bw=img.clientWidth,bh=img.clientHeight,nw=img.naturalWidth||1,nh=img.naturalHeight||1,s=Math.min(bw/nw,bh/nh),w=nw*s,h=nh*s;return{x:img.offsetLeft+(bw-w)/2,y:img.offsetTop+(bh-h),w,h}}
+const HEAD_TOP=.025; // top of her hair, as a fraction of the cut-out's height
+function layout(){
+  const W=stage.clientWidth,H=stage.clientHeight,r=imgRect($('figE'));
+  if(side!='none'){
+    const regL=side=='gam'?W*seam/100:0, regW=side=='gam'?W*(1-seam/100):W*seam/100;
+    const w=Math.min(460,regW-40);panel.style.width=w+'px';panel.style.left=(side=='gam'?regL+regW-w-20:regL+20)+'px';
+  }
+  if(W>700){
+    const y=r.y+r.h*.87,g=$('cG'),e=$('cE');
+    g.style.top=e.style.top=(y-22)+'px';
+    g.style.left=Math.max(12,r.x+r.w*.02-g.offsetWidth+r.w*.035)+'px';g.style.right='auto';
+    e.style.left=Math.min(W-e.offsetWidth-12,r.x+r.w*.98-r.w*.035)+'px';e.style.right='auto';
+  }else{['cG','cE'].forEach(id=>{$(id).style.top='';$(id).style.left='';$(id).style.right=''})}
+  // tagline: centred over her head, with a clear gap
+  const gap=W>700?22:12, hh=hello.offsetHeight, hw=hello.offsetWidth;
+  const minTop=W>700?14:$('cG').offsetTop+$('cG').offsetHeight+10;
+  const top=Math.max(minTop,r.y+r.h*HEAD_TOP-gap-hh);
+  hello.style.top=top+'px';hello.style.marginLeft=(r.x+r.w/2-W/2-hw/2)+'px';
+  hello.classList.add('ready');
+}
+stage.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||e.target.closest('.panel,.choice'))return;
+  const r=stage.getBoundingClientRect(),p=(e.clientX-r.left)/r.width*100;
+  const f=imgRect($('figE')),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(x>f.x+f.w*.3&&x<f.x+f.w*.7&&y>f.y-60){setSide('none');return}
+  if(side=='none')setSide(p<50?'gam':'eco');
+  else if(side=='gam'&&p>seam+2)setSide('eco');
+  else if(side=='eco'&&p<seam-2)setSide('gam');
+});
+let tx=0,ty=0,cx=0,cy=0,raf=0;
+function tick(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;stage.style.setProperty('--mx',cx.toFixed(4));stage.style.setProperty('--my',cy.toFixed(4));
+  raf=(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)?requestAnimationFrame(tick):0}
+function aim(x,y){tx=x;ty=y;if(!raf)raf=requestAnimationFrame(tick)}
+stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect();aim(((e.clientX-r.left)/r.width-.5)*2,((e.clientY-r.top)/r.height-.5)*2)});
+stage.addEventListener('pointerleave',e=>{aim(0,0);if(e.pointerType==='mouse')setSide('none')});
+['cG','cE'].forEach(id=>{const s=id=='cG'?'gam':'eco',b=$(id);
+  b.addEventListener('mouseenter',()=>{if(!phone())setSide(s)});
+  b.onclick=()=>setSide(phone()&&side===s?'none':s);
+});
+$('figE').addEventListener('load',layout);new ResizeObserver(layout).observe(stage);
+document.fonts&&document.fonts.ready.then(layout);
+
+apply();
+}
+</script>
+<script>
+{
+/* v7: the Trail. One path from the title's full stop, past the four stops, to the end dot.
+   Desktop: it runs beside each stop on the side away from its card (64px off the tile), and crosses in the gaps between legs.
+   Phone (≤860px): it runs down a rail on the left of the stops and cards.
+   The bear stays on the reading line (56% of the viewport), eases as it passes each stop, and stamps it. */
+const trail=document.querySelector('.v7 .trail');
+let seed=41;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+if(trail){
+  const svg=trail.querySelector('.tp'),base=svg.querySelector('.base'),done=svg.querySelector('.done'),bear=trail.querySelector('.bear');
+  const start=trail.querySelector('#trail-start'),endDot=trail.querySelector('.end .dot'),head=trail.querySelector('.head');
+  const legs=[...trail.querySelectorAll('.leg')],stops=legs.map(l=>l.querySelector('.stop'));
+  const still=matchMedia('(prefers-reduced-motion:reduce)');
+  const OFF=64,R=40,W=120,D=50;
+  let rings=[],total=0,y0=0,s0=0,y1=0,ys=[],K=[],cur=null,goal=0,raf=0;
+
+  /* orthogonal path with rounded corners through the given vertices */
+  const rounded=v=>{v=v.filter((p,i)=>!i||Math.hypot(p.x-v[i-1].x,p.y-v[i-1].y)>.5);
+    let d=`M${v[0].x.toFixed(1)} ${v[0].y.toFixed(1)}`;
+    for(let i=1;i<v.length-1;i++){const a=v[i-1],b=v[i],c=v[i+1];
+      const l1=Math.hypot(b.x-a.x,b.y-a.y),l2=Math.hypot(c.x-b.x,c.y-b.y),r=Math.min(R,l1/2,l2/2);
+      const p={x:b.x-(b.x-a.x)/l1*r,y:b.y-(b.y-a.y)/l1*r},q={x:b.x+(c.x-b.x)/l2*r,y:b.y+(c.y-b.y)/l2*r};
+      d+=`L${p.x.toFixed(1)} ${p.y.toFixed(1)}Q${b.x.toFixed(1)} ${b.y.toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`}
+    const z=v[v.length-1];return d+`L${z.x.toFixed(1)} ${z.y.toFixed(1)}`};
+
+  const build=()=>{if(!trail.offsetParent)return;
+    const T=trail.getBoundingClientRect(),two=innerWidth>860,rel=r=>({l:r.left-T.left,r:r.right-T.left,t:r.top-T.top,b:r.bottom-T.top,cx:r.left-T.left+r.width/2,cy:r.top-T.top+r.height/2});
+    const s=rel(start.getBoundingClientRect()),e=rel(endDot.getBoundingClientRect()),h=rel(head.getBoundingClientRect());
+    const L=legs.map(l=>rel(l.getBoundingClientRect())),tiles=stops.map(st=>rel(st.querySelector('.lp').getBoundingClientRect()));
+    const thru=two&&!!trail.closest('.thru'),SB=stops.map(st=>rel(st.getBoundingClientRect()));
+    const v=[{x:s.cx,y:s.cy}],g0=(h.b+L[0].t)/2;
+    if(two){
+      const m=(parseFloat(getComputedStyle(bear).width)||74)/2+12,lo=m-T.left,hi=document.documentElement.clientWidth-m-T.left;
+      legs.forEach((l,i)=>{const x=thru?SB[i].cx:Math.min(hi,Math.max(lo,l.classList.contains('r')?tiles[i].r+OFF:tiles[i].l-OFF)),gy=i?(L[i-1].b+L[i].t)/2:g0;
+        v.push({x:v[v.length-1].x,y:gy},{x,y:gy})});
+      const ge=(L[L.length-1].b+e.t)/2;
+      v.push({x:v[v.length-1].x,y:ge},{x:e.cx,y:ge},{x:e.cx,y:e.cy})}
+    else v.push({x:s.cx,y:g0},{x:e.cx,y:g0},{x:e.cx,y:e.cy});
+    const d=rounded(v),V=v;
+    svg.setAttribute('width',T.width);svg.setAttribute('height',T.height);
+    base.setAttribute('d',d);done.setAttribute('d',d);total=base.getTotalLength();
+    /* rings: one dashed rounded rectangle around each stop (through mode only) */
+    rings.forEach(r=>r.remove());rings=thru?SB.map(b=>{const r=document.createElementNS('http://www.w3.org/2000/svg','rect'),o=1.5;
+      r.setAttribute('class','ring');r.setAttribute('x',b.l-o);r.setAttribute('y',b.t-o);r.setAttribute('width',b.r-b.l+2*o);r.setAttribute('height',b.b-b.t+2*o);r.setAttribute('rx',22+o);
+      svg.insertBefore(r,done);return r}):[];
+    y0=s.cy;y1=e.cy;ys=tiles.map(t=>t.cy);
+    /* scroll → distance along the path. Anchors: the title dot, each stop (the bear meets the reading line there), the end dot.
+       Between two anchors the bear walks at a steady pace along the path (sideways runs count 80%), so crossings never jump
+       and straight drops are never squeezed */
+    s0=y0-Math.min(260,Math.max(0,y0-60));
+    const A=[[s0,0]];if(two)ys.forEach(y=>A.push([y,at(y)]));A.push([y1,total]);
+    K=[A[0]];
+    for(let i=1;i<A.length;i++){const[sa,la]=A[i-1],[sb,lb]=A[i],pts=[];let acc=0,q=base.getPointAtLength(la);
+      for(let L=la+6;L<lb+6;L+=6){const l=Math.min(L,lb),r=base.getPointAtLength(l);acc+=Math.hypot(r.y-q.y,.8*(r.x-q.x));pts.push([acc,l]);q=r;if(l===lb)break}
+      pts.forEach(([w,l])=>K.push([sa+(sb-sa)*w/(acc||1),l]))}
+    bear.style.setProperty('--h',bear.offsetWidth);
+    trail.classList.add('js');cur=null;aim()};
+
+  /* first length along the path whose point reaches height y (the path never goes up) */
+  const at=y=>{let lo=0,hi=total;for(let i=0;i<24;i++){const m=(lo+hi)/2;base.getPointAtLength(m).y<y?lo=m:hi=m}return hi};
+  /* the bear lags up to D px as it reaches a stop, then catches up after it: it slows at each stop */
+  const ease=y=>{for(const c of ys){const u=(y-(c-W))/(2*W);if(u>0&&u<1)return y-D*Math.sin(Math.PI*u)}return y};
+  const map=y=>{if(y<=K[0][0])return 0;let lo=1,hi=K.length-1;if(y>=K[hi][0])return total;while(lo<hi){const m=(lo+hi)>>1;K[m][0]<y?lo=m+1:hi=m}const[a,la]=K[lo-1],[b,lb]=K[lo];return b>a?la+(lb-la)*(y-a)/(b-a):lb};
+  const draw=len=>{const p=base.getPointAtLength(len),b=bear.offsetWidth;
+    done.style.strokeDasharray=`${len.toFixed(1)} ${(total+10).toFixed(1)}`;
+    bear.style.transform=`translate(${(p.x-b*.5).toFixed(1)}px,${(p.y-b*.84).toFixed(1)}px)`;
+    bear.classList.toggle('rest',len<1||len>total-1);
+    /* a stop is stamped once the bear has passed it, and the stamp lifts off again if you scroll back */
+    stops.forEach((st,i)=>{const on=p.y>=ys[i]-2;st.classList.toggle('seen',on);if(rings[i])rings[i].classList.toggle('on',on)})};
+  const tick=()=>{cur+=(goal-cur)*.18;if(Math.abs(goal-cur)<.5)cur=goal;draw(cur);raf=cur===goal?0:requestAnimationFrame(tick)};
+  function aim(){if(!total||!trail.offsetParent)return;
+    const line=innerHeight*.56-trail.getBoundingClientRect().top;
+    goal=map(Math.min(y1,Math.max(s0,ease(line))));
+    if(cur===null||still.matches){cur=goal;draw(cur)}else if(!raf)raf=requestAnimationFrame(tick)}
+  addEventListener('scroll',aim,{passive:true});
+  new ResizeObserver(build).observe(trail);
+  document.fonts&&document.fonts.ready.then(build);
+  addEventListener('load',build);
+}
+}
+</script>
+</body>
+</html>
