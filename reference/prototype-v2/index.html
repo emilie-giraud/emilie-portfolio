@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emilie hero v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Atkinson+Hyperlegible:wght@400;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, personal portfolio; confident, playful, handmade
+   IDEA: two papercut worlds behind one person; she points, the visitor chooses
+   PICTURE: split hero, her cut-out across the seam, torn-paper tags and text sheets
+   COLOUR and TYPE: cream paper, terracotta/brown for games, leaf/forest green for wildlife; Dela Gothic One + Atkinson Hyperlegible
+   LAYOUT: nav with sticker logo, hero, purpose statement section (3 proposals in test menu) */
+@property --x{syntax:'<percentage>';inherits:true;initial-value:50%}
+:root{color-scheme:light;--bg:#f6f2ea;--ink:#1b1a17;--mute:#5d5a52;--acc:#0f7f80;
+  --paper:#F7F1E3;--og:#E58A5C;--og2:#C9552A;--brown:#4A1E0D;--gr:#9BC062;--forest:#1E3A2F;--x:50%;--fh:80%}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:0 max(4vw,16px);height:64px;background:rgba(246,242,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.06)}
+.logo{margin-right:auto;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--forest)}
+.logo img{width:46px;height:46px;object-fit:contain;display:block;transform:translateY(-2px) rotate(-6deg);filter:drop-shadow(2px 3px 0 rgba(74,30,13,.25));transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover img{transform:translateY(-2px) rotate(4deg) scale(1.08)}
+.logo .wm{font:400 22px/1 "Dela Gothic One",Impact,sans-serif;position:relative;top:-3px}
+.links{display:flex;align-items:center;gap:22px;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);line-height:1;display:inline-flex;align-items:center;min-height:40px}.links a:hover{color:var(--ink)}
+/* Let's connect: torn orange tag, brown text, hard brown shadow (matches the "Gaming?" tag family) */
+.connect{display:inline-flex;align-items:center;text-decoration:none;filter:drop-shadow(3px 3px 0 var(--brown));transform:translateY(-1.5px) rotate(-2deg);transition:transform .2s,filter .2s}
+.connect span{display:inline-flex;align-items:center;min-height:40px;background:var(--og);color:var(--brown);font:700 15px/1 "Atkinson Hyperlegible",sans-serif;padding:1px 16px 1px;white-space:nowrap}
+.links a.connect{color:var(--brown)}
+.connect:hover{transform:translateY(-1.5px) rotate(-3deg) scale(1.05)}
+.connect:hover span{background:var(--og2);color:#FFF6EA}
+.menu-btn{display:none;font:500 15px Inter,sans-serif;background:none;border:1px solid rgba(0,0,0,.15);border-radius:999px;padding:0 16px;min-height:40px}
+
+/* stage */
+.stage{position:relative;height:clamp(460px,68svh,700px);overflow:hidden;background:var(--bg);touch-action:manipulation;transition:--x .75s cubic-bezier(.2,.7,.2,1)}
+.world{position:absolute;inset:0}
+.world .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bgE{object-position:50% 100%}
+.world .fig{position:absolute;left:2%;bottom:0;width:96%;height:var(--fh);object-fit:contain;object-position:50% 100%;pointer-events:none;filter:drop-shadow(8px 8px 0 rgba(0,0,0,.16)) drop-shadow(0 14px 22px rgba(0,0,0,.16))}
+.eco{-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--x) - 7%),#000 calc(var(--x) + 7%));mask-image:linear-gradient(90deg,transparent calc(var(--x) - 7%),#000 calc(var(--x) + 7%))}
+.edge{position:absolute;left:0;right:0;bottom:0;height:11%;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(246,242,234,0),rgba(246,242,234,.7) 55%,var(--bg))}
+.world .wash{position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.stage[data-active=gam] .eco .wash,.stage[data-active=eco] .gam .wash{opacity:.4}
+
+/* tagline above her head */
+.hello{position:absolute;z-index:4;left:50%;top:0;margin:0;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+.hello.ready{opacity:1}
+.hello .in{display:block;font:400 clamp(26px,2.9vw,42px)/1 "Dela Gothic One",Impact,sans-serif;color:var(--forest)}
+.stage[data-hello=paper] .hello{filter:drop-shadow(5px 4px 0 var(--forest))}
+.stage[data-hello=paper] .hello .in{background:var(--paper);padding:14px 26px 17px;transform:rotate(-2deg)}
+.stage[data-hello=plain] .hello .in{color:var(--paper);-webkit-text-stroke:0;text-shadow:3px 3px 0 var(--forest),-1px -1px 0 var(--forest),1px -1px 0 var(--forest),-1px 1px 0 var(--forest),0 0 18px rgba(0,0,0,.35)}
+
+/* choice tags */
+.choice{position:absolute;z-index:6;top:18px;border:0;background:none;padding:0;cursor:pointer;transition:transform .2s,filter .2s}
+#cG{filter:drop-shadow(5px 4px 0 var(--brown));transform:rotate(-4deg)}
+#cE{filter:drop-shadow(5px 4px 0 var(--forest));transform:rotate(3deg)}
+#cG:hover{transform:rotate(-6deg) scale(1.06)}#cE:hover{transform:rotate(5deg) scale(1.06)}
+.choice .rough{display:block;font:400 clamp(26px,2.7vw,38px)/1 "Dela Gothic One",Impact,sans-serif;padding:16px 30px 19px}
+#cG .rough{background:var(--og);color:var(--brown)}#cE .rough{background:var(--gr);color:var(--forest)}
+#cG[aria-pressed=true] .rough{background:var(--og2);color:#FFF6EA}#cG[aria-pressed=true]{filter:drop-shadow(6px 5px 0 var(--brown))}
+#cE[aria-pressed=true] .rough{background:var(--forest);color:var(--paper)}#cE[aria-pressed=true]{filter:drop-shadow(5px 4px 0 var(--gr))}
+
+/* text sheet */
+.panel{position:absolute;z-index:5;top:50%;margin-top:-150px;opacity:0;pointer-events:none;filter:drop-shadow(7px 6px 0 var(--a2,var(--og)));transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.panel.on{opacity:1;pointer-events:auto;transform:none!important}
+.panel.is-eco,.mobile-text.is-eco{--a2:var(--gr)}
+.sheet{background:var(--paper);color:var(--forest);padding:24px 28px 28px;transform:rotate(-1.2deg)}
+.panel.is-eco .sheet{transform:rotate(1.2deg)}
+p.t{margin:0;font:400 18px/1.55 "Atkinson Hyperlegible",sans-serif;color:var(--forest)}
+p.t strong{font-weight:700;background:linear-gradient(transparent 58%,var(--a2,var(--og)) 58%)}
+.mobile-text{display:none}
+
+/* parallax */
+.stage{--mx:0;--my:0;--pa:1}
+.world .bg{transform:translate(calc(var(--mx) * -18px * var(--pa)),calc(var(--my) * -10px * var(--pa))) scale(calc(1 + .03 * var(--pa)))}
+.world .fig,.stage .choice,.hello{translate:calc(var(--mx) * 10px * var(--pa)) calc((var(--my) + 1) * 3px * var(--pa))}
+.panel{translate:calc(var(--mx) * -6px * var(--pa)) calc(var(--my) * -4px * var(--pa))}
+@media (prefers-reduced-motion:reduce){.stage{--pa:0!important}}
+
+/* ===== Purpose: torn banner + inline tags (4a, chosen 24 Nov) ===== */
+/* Banner + inline tags (tidy): one flat row of straight tags sitting on the text baseline */
+.g4{position:relative;margin:clamp(22px,3vw,40px) 0 clamp(40px,6vw,80px)}
+.g4 .wrap{max-width:1320px;margin:0 auto;text-align:center}
+.g4 p{margin:0 auto;max-width:44ch;font:700 clamp(26px,3.2vw,46px)/1.6 "Atkinson Hyperlegible",sans-serif;text-wrap:balance}
+.g4 .tw{display:inline-block;vertical-align:baseline;margin:0 .06em;transition:transform .2s ease}
+.g4 .tw span{display:inline-block;padding:.06em .32em .12em;line-height:1.15}
+.g4 .tw:hover{transform:translateY(-3px)}
+.g4 .nw{white-space:nowrap}
+.g4 .o span{background:var(--og);color:var(--brown)}.g4 .v span{background:var(--gr);color:var(--forest)}
+/* 4a · on the green banner */
+.g4a .band{position:relative;background:var(--forest);color:var(--paper);padding:clamp(56px,7vw,100px) max(5vw,16px)}
+.g4a .under{position:absolute;inset:-14px 0 -12px;background:var(--gr);transform:rotate(-.6deg)}
+.g4a .tw{filter:drop-shadow(3px 3px 0 rgba(0,0,0,.38))}
+/* test menu */
+.tm-toggle{position:fixed;z-index:50;right:16px;top:76px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#111;color:#fff;font:600 14px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+.tm{position:fixed;z-index:50;right:16px;top:128px;width:min(320px,calc(100vw - 32px));max-height:calc(100svh - 150px);overflow:auto;background:#111;color:#eee;border-radius:14px;padding:14px 16px;font-size:14px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.tm[hidden]{display:none}
+.tm h3{margin:0 0 8px;font-size:14px}
+.tm .row{margin:10px 0}
+.tm .lab{display:block;color:#9d9d9d;font-size:12px;margin-bottom:4px}
+.tm .opts{display:flex;flex-wrap:wrap;gap:4px}
+.tm button.o{font:500 13px Inter,sans-serif;color:#eee;background:#262626;border:0;border-radius:8px;min-height:36px;padding:0 10px;cursor:pointer}
+.tm button.o[aria-pressed=true]{background:var(--acc);color:#fff}
+.tm .note{color:#9d9d9d;font-size:12px;margin:10px 0 0}
+
+@media (max-width:860px){.links{display:none}.menu-btn{display:inline-flex;align-items:center}.nav .connect.m{display:inline-block}}
+.nav .connect.m{display:none}
+@media (max-width:860px){.nav .connect.m{display:inline-flex}.menu-btn{margin-left:4px}}
+@media (max-width:700px){
+  .nav{gap:12px}.logo{gap:8px}.logo img{width:40px;height:40px}.logo .wm{font-size:19px}
+  .connect span{font-size:14px;padding:1px 12px 1px}.menu-btn{padding:0 12px}
+  .stage{height:clamp(440px,70svh,600px)}
+  .choice{top:14px!important}
+  .choice .rough{font-size:22px;padding:12px 18px 14px}
+  #cG{right:calc(50% + 6px)}#cE{left:calc(50% + 6px)}
+  .hello .in{font-size:24px}
+  .stage[data-hello=paper] .hello .in{padding:10px 18px 12px}
+  .panel{display:none}
+  .mobile-text{display:block;padding:20px max(4vw,16px) 4px;min-height:230px}
+  .mobile-text p.t{font-size:17px}
+  .mobile-text .in{transition:opacity .3s}
+  .mobile-text .in.out{opacity:0}
+  .tm-toggle{top:auto;bottom:16px}.tm{top:auto;bottom:70px}
+}
+@media (prefers-reduced-motion:reduce){.stage,.panel,.mobile-text .in,.logo img,.connect{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#" aria-label="emilie., home"><img src="img/sticker-bear.webp" alt=""><span class="wm">emilie.</span></a>
+  <div class="links"><a href="#">About</a><a href="#">What I do</a><a href="#">Experience</a><a href="#purpose">Purpose</a><a href="#">Selected work</a><a class="connect" href="#"><span class="rough">Let's connect</span></a></div>
+  <a class="connect m" href="#"><span class="rough">Let's connect</span></a>
+  <button class="menu-btn" type="button">Menu</button>
+</nav>
+
+<section class="stage" id="stage" aria-label="Two worlds: gaming and wildlife">
+  <div class="world gam"><img class="bg" src="bg/paper-gamer-hub.webp" alt=""><div class="wash"></div><img class="fig" id="figG" src="fig/paper-gamer-hub.webp" alt=""></div>
+  <div class="world eco"><img class="bg" id="bgE" src="bg/paper-eco-2.webp" alt=""><div class="wash"></div><img class="fig" id="figE" src="fig/paper-eco-2.webp" alt="Emilie pointing to both sides"></div>
+  <div class="edge"></div>
+  <h1 class="hello" id="hello"><span class="in rough">Hi, I'm Emilie!</span></h1>
+  <div class="panel" id="panel" aria-live="polite"><div class="sheet"><p class="t" id="ptx"></p></div></div>
+  <button class="choice" id="cG" type="button" aria-pressed="false"><span class="rough">Gaming?</span></button>
+  <button class="choice" id="cE" type="button" aria-pressed="false"><span class="rough">Wildlife?</span></button>
+</section>
+
+<div class="mobile-text" id="mt"><div class="in out" id="mtIn"><p class="t" id="mtx"></p></div></div>
+
+<!-- Purpose: torn banner + inline tags -->
+<section class="g4 g4a" id="purpose" aria-label="Purpose">
+  <div class="under rough-b"></div>
+  <div class="band rough-b"><div class="wrap"><p>My goal is to bring my experience in <span class="nw"><span class="tw o"><span class="rt">communications</span></span>,</span> <span class="tw o"><span class="rt">community</span></span> and <span class="tw o"><span class="rt">partnerships</span></span> to organisations working in <span class="tw v"><span class="rt">conservation</span></span> and <span class="nw"><span class="tw v"><span class="rt">environmental restoration</span></span>.</span></p></div></div>
+</section>
+
+<div style="height:120px"></div>
+
+<button class="tm-toggle" id="tmT" type="button" aria-expanded="false" aria-controls="tm">Test menu</button>
+<div class="tm" id="tm" hidden>
+  <h3>v2 test settings</h3>
+  <div id="tmRows"></div>
+  <p class="note">Only options still being decided. Settings are remembered in this browser.</p>
+</div>
+
+<script>
+{
+const COPY={
+  gam:[['I’ve spent my career in '],['video games','b'],['. I started out working directly with '],['player communities','b'],[', listening to what mattered to people, figuring out what we could do about it and occasionally navigating a bit of online chaos. From there, I went on to lead '],['communications for launches','b'],[', build '],['partnerships','b'],[' and help teams figure out what to say when things went sideways.']],
+  eco:[['I bring over a decade of communications and community-building experience to '],['conservation','b'],['. I can help organisations tell '],['stories that make people care','b'],[', build partnerships and create campaigns that give people practical ways to get involved in '],['protecting wildlife','b'],[' and '],['restoring biodiversity','b'],['.']]
+};
+const OPTS=[
+  ['hello','Tagline',[['paper','Paper tag'],['plain','Plain text']]]
+];
+const DEF={hello:'paper'};
+let cfg={...DEF};try{Object.assign(cfg,JSON.parse(localStorage.getItem('emilieHeroV2b')||'{}'))}catch(e){}
+const $=id=>document.getElementById(id);
+const stage=$('stage'),panel=$('panel'),hello=$('hello');let side='none',seam=50;
+const GROW=60,TAP=100;
+const phone=()=>!matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function rough(a,n=28,m=9){const P=[];
+  for(let i=0;i<=n;i++)P.push(`${(i/n*100).toFixed(2)}% ${(rnd()*a).toFixed(1)}px`);
+  for(let i=1;i<m;i++)P.push(`calc(100% - ${(rnd()*a).toFixed(1)}px) ${(i/m*100).toFixed(2)}%`);
+  for(let i=n;i>=0;i--)P.push(`${(i/n*100).toFixed(2)}% calc(100% - ${(rnd()*a).toFixed(1)}px)`);
+  for(let i=m-1;i>0;i--)P.push(`${(rnd()*a).toFixed(1)}px ${(i/m*100).toFixed(2)}%`);
+  return `polygon(${P.join(',')})`}
+/* torn top and bottom only, straight sides (full-bleed bands) */
+function roughTB(a,n=60){const P=[];
+  for(let i=0;i<=n;i++)P.push(`${(i/n*100).toFixed(2)}% ${(rnd()*a).toFixed(1)}px`);
+  for(let i=n;i>=0;i--)P.push(`${(i/n*100).toFixed(2)}% calc(100% - ${(rnd()*a).toFixed(1)}px)`);
+  return `polygon(${P.join(',')})`}
+document.querySelectorAll('.rough').forEach(el=>el.style.clipPath=rough(5));
+document.querySelectorAll('.sheet').forEach(el=>el.style.clipPath=rough(7));
+document.querySelectorAll('.rt').forEach(el=>el.style.clipPath=rough(2.5,16,4));
+document.querySelectorAll('.rough-b').forEach(el=>el.style.clipPath=roughTB(16));
+
+function fill(el,seg){el.replaceChildren(...seg.map(([t,b])=>{if(!b)return document.createTextNode(t);const e=document.createElement('strong');e.textContent=t;return e}))}
+function apply(){
+  stage.dataset.hello=cfg.hello;
+  try{localStorage.setItem('emilieHeroV2b',JSON.stringify(cfg))}catch(e){}
+  renderMenu();setSide(side,true);requestAnimationFrame(layout);
+}
+function setSide(s,force){
+  if(s===side&&!force)return;side=s;
+  const g=phone()?TAP:GROW;
+  seam=s=='gam'?g:s=='eco'?100-g:50;
+  stage.style.setProperty('--x',(seam>=100?108:seam<=0?-8:seam)+'%');
+  if(s=='none')delete stage.dataset.active;else stage.dataset.active=s;
+  $('cG').setAttribute('aria-pressed',s=='gam');$('cE').setAttribute('aria-pressed',s=='eco');
+  panel.classList.remove('on');
+  if(s!='none'){
+    fill($('ptx'),COPY[s]);panel.classList.toggle('is-eco',s=='eco');
+    panel.style.transition='none';panel.style.transform=`translateX(${s=='gam'?60:-60}px)`;
+    layout();void panel.offsetWidth;panel.style.transition='';panel.classList.add('on');
+  }
+  const mi=$('mtIn');mi.classList.add('out');
+  clearTimeout(mi._t);mi._t=setTimeout(()=>{$('mt').classList.toggle('is-eco',s=='eco');if(s=='none'){$('mtx').textContent='Gaming or wildlife? Pick one above.'}else{fill($('mtx'),COPY[s])}mi.classList.remove('out')},200);
+}
+function imgRect(img){const bw=img.clientWidth,bh=img.clientHeight,nw=img.naturalWidth||1,nh=img.naturalHeight||1,s=Math.min(bw/nw,bh/nh),w=nw*s,h=nh*s;return{x:img.offsetLeft+(bw-w)/2,y:img.offsetTop+(bh-h),w,h}}
+const HEAD_TOP=.025; // top of her hair, as a fraction of the cut-out's height
+function layout(){
+  const W=stage.clientWidth,H=stage.clientHeight,r=imgRect($('figE'));
+  if(side!='none'){
+    const regL=side=='gam'?W*seam/100:0, regW=side=='gam'?W*(1-seam/100):W*seam/100;
+    const w=Math.min(460,regW-40);panel.style.width=w+'px';panel.style.left=(side=='gam'?regL+regW-w-20:regL+20)+'px';
+  }
+  if(W>700){
+    const y=r.y+r.h*.87,g=$('cG'),e=$('cE');
+    g.style.top=e.style.top=(y-22)+'px';
+    g.style.left=Math.max(12,r.x+r.w*.02-g.offsetWidth+r.w*.035)+'px';g.style.right='auto';
+    e.style.left=Math.min(W-e.offsetWidth-12,r.x+r.w*.98-r.w*.035)+'px';e.style.right='auto';
+  }else{['cG','cE'].forEach(id=>{$(id).style.top='';$(id).style.left='';$(id).style.right=''})}
+  // tagline: centred over her head, with a clear gap
+  const gap=W>700?22:12, hh=hello.offsetHeight, hw=hello.offsetWidth;
+  const minTop=W>700?14:$('cG').offsetTop+$('cG').offsetHeight+10;
+  const top=Math.max(minTop,r.y+r.h*HEAD_TOP-gap-hh);
+  hello.style.top=top+'px';hello.style.marginLeft=(r.x+r.w/2-W/2-hw/2)+'px';
+  hello.classList.add('ready');
+}
+stage.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||e.target.closest('.panel,.choice'))return;
+  const r=stage.getBoundingClientRect(),p=(e.clientX-r.left)/r.width*100;
+  const f=imgRect($('figE')),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(x>f.x+f.w*.3&&x<f.x+f.w*.7&&y>f.y-60){setSide('none');return}
+  if(side=='none')setSide(p<50?'gam':'eco');
+  else if(side=='gam'&&p>seam+2)setSide('eco');
+  else if(side=='eco'&&p<seam-2)setSide('gam');
+});
+let tx=0,ty=0,cx=0,cy=0,raf=0;
+function tick(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;stage.style.setProperty('--mx',cx.toFixed(4));stage.style.setProperty('--my',cy.toFixed(4));
+  raf=(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)?requestAnimationFrame(tick):0}
+function aim(x,y){tx=x;ty=y;if(!raf)raf=requestAnimationFrame(tick)}
+stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect();aim(((e.clientX-r.left)/r.width-.5)*2,((e.clientY-r.top)/r.height-.5)*2)});
+stage.addEventListener('pointerleave',e=>{aim(0,0);if(e.pointerType==='mouse')setSide('none')});
+['cG','cE'].forEach(id=>{const s=id=='cG'?'gam':'eco',b=$(id);
+  b.addEventListener('mouseenter',()=>{if(!phone())setSide(s)});
+  b.onclick=()=>setSide(phone()&&side===s?'none':s);
+});
+$('figE').addEventListener('load',layout);new ResizeObserver(layout).observe(stage);
+document.fonts&&document.fonts.ready.then(layout);
+
+function renderMenu(){
+  $('tmRows').innerHTML=OPTS.map(([k,l,os])=>`<div class="row"><span class="lab">${l}</span><div class="opts">${os.map(([v,t])=>`<button type="button" class="o" data-k="${k}" data-v="${v}" aria-pressed="${cfg[k]==v}">${t}</button>`).join('')}</div></div>`).join('');
+}
+$('tmRows').onclick=e=>{const b=e.target.closest('button.o');if(!b)return;cfg[b.dataset.k]=b.dataset.v;apply()};
+$('tmT').onclick=()=>{const tm=$('tm');tm.hidden=!tm.hidden;$('tmT').setAttribute('aria-expanded',!tm.hidden)};
+apply();
+}
+</script>
+</body>
+</html>

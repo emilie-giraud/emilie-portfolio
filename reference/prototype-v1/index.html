@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emilie hero prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Atkinson+Hyperlegible:wght@400;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, personal portfolio; confident but friendly
+   IDEA: two worlds behind one person; she points, the visitor chooses
+   PICTURE: full-bleed split hero, her cut-out standing across the seam, text sliding in on the other side
+   COLOUR and TYPE: warm paper white, ink, teal accent; Instrument Serif + Inter
+   LAYOUT: nav, shorter stage, choice buttons, side text block; floating test menu */
+@property --x{syntax:'<percentage>';inherits:true;initial-value:50%}
+:root{color-scheme:light;--zink:#1E3A2F;--zpaper:#F7F1E3;--zg:#E58A5C;--zw:#9BC062;--bg:#f6f2ea;--ink:#1b1a17;--mute:#5d5a52;--acc:#0f7f80;--x:50%;--fh:86%}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:0 max(4vw,16px);height:64px;background:rgba(246,242,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.06)}
+.logo{font:400 28px/1 "Instrument Serif",serif;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:22px;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+.links .cta{color:var(--ink);font-weight:600}
+.menu-btn{display:none;font:500 15px Inter,sans-serif;background:none;border:1px solid rgba(0,0,0,.15);border-radius:999px;padding:0 16px;min-height:40px}
+
+/* stage */
+.stage{position:relative;height:clamp(460px,68svh,700px);overflow:hidden;background:var(--bg);touch-action:manipulation;transition:--x .75s cubic-bezier(.2,.7,.2,1)}
+.world{position:absolute;inset:0}
+.world .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.world .fig{position:absolute;left:2%;bottom:0;width:96%;height:var(--fh);object-fit:contain;object-position:50% 100%;pointer-events:none}
+.stage[data-style=photo] .fig{filter:drop-shadow(0 18px 30px rgba(0,0,0,.3))}
+.stage[data-style=flat] .fig{filter:drop-shadow(0 10px 20px rgba(0,0,0,.22))}
+.stage[data-style=paper] .fig{filter:drop-shadow(8px 8px 0 rgba(0,0,0,.16)) drop-shadow(0 14px 22px rgba(0,0,0,.16))}
+.eco{clip-path:inset(0 0 0 var(--x))}
+.stage[data-seam=soft] .eco{clip-path:none;-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--x) - 7%),#000 calc(var(--x) + 7%));mask-image:linear-gradient(90deg,transparent calc(var(--x) - 7%),#000 calc(var(--x) + 7%))}
+.stage[data-seam=angled] .eco{clip-path:polygon(calc(var(--x) + 6%) 0,100% 0,100% 100%,calc(var(--x) - 6%) 100%)}
+.line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:rgba(255,255,255,.85);pointer-events:none;z-index:2}
+.stage:not([data-seam=hard]) .line{display:none}
+/* bottom edge: connect the cut to the page */
+.edge{position:absolute;left:0;right:0;bottom:0;height:11%;z-index:3;pointer-events:none}
+.stage[data-edge=fade] .edge{background:linear-gradient(to bottom,rgba(246,242,234,0),rgba(246,242,234,.7) 55%,var(--bg))}
+.stage[data-edge=shadow] .edge{height:12%;background:linear-gradient(to bottom,rgba(20,18,14,0),rgba(20,18,14,.38))}
+.stage[data-edge=none] .edge{display:none}
+
+/* choice buttons */
+.choice{position:absolute;z-index:6;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;color:var(--ink);background:rgba(250,247,240,.94);box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.choice[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.choice:hover{transform:translateY(-2px)}
+.stage[data-layout=column] .choice{top:18px}
+.stage[data-layout=column] #cG{left:18px}.stage[data-layout=column] #cE{right:18px}
+.stage[data-layout=lower] .choice{top:18px}
+.stage[data-layout=lower] #cG{right:calc(50% + 5px)}.stage[data-layout=lower] #cE{left:calc(50% + 5px)}
+
+/* text panel */
+.panel{position:absolute;z-index:5;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.panel.on{opacity:1;pointer-events:auto;transform:none!important}
+.panel .k{font-size:13px;font-weight:600;color:var(--acc);margin:0 0 8px}
+.panel p.t{margin:0;font-size:17px;line-height:1.6}
+.stage[data-layout=card] .panel{top:50%;margin-top:-140px;background:rgba(250,247,240,.9);backdrop-filter:blur(10px);border-radius:18px;padding:22px 24px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.stage[data-layout=column] .panel{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;background:var(--bg);padding:24px clamp(20px,3vw,44px)}
+.stage[data-layout=column] .panel p.t{font:400 clamp(20px,1.7vw,24px)/1.35 "Instrument Serif",serif}
+.stage[data-layout=lower] .panel{bottom:26px;background:var(--ink);color:var(--bg);border-radius:14px;padding:20px 22px}
+.stage[data-layout=lower] .panel .k{color:#7fd0cf}
+.stage[data-layout=lower] .panel p.t{font-size:16px}
+
+
+/* D · zine labels: boxed, rough-edged, rotated tags with hard offset shadows */
+.stage[data-layout=zine] .choice{background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;filter:drop-shadow(5px 4px 0 var(--zink));transition:transform .2s,filter .2s}
+.stage[data-layout=zine] #cG{transform:rotate(-4deg)}.stage[data-layout=zine] #cE{transform:rotate(3deg)}
+.stage[data-layout=zine] #cG:hover{transform:rotate(-6deg) scale(1.06)}.stage[data-layout=zine] #cE:hover{transform:rotate(5deg) scale(1.06)}
+.stage[data-layout=zine] .rough{display:block;font:400 clamp(26px,2.7vw,38px)/1 "Dela Gothic One",Impact,sans-serif;color:var(--zink);padding:16px 30px 19px;min-height:56px;box-sizing:border-box}
+.stage[data-layout=zine] #cG .rough{background:var(--zg)}.stage[data-layout=zine] #cE .rough{background:var(--zw)}
+.stage[data-layout=zine] #cE[aria-pressed=true] .rough{background:var(--zink);color:var(--zpaper)}
+.stage[data-layout=zine] #cG .rough{color:#4A1E0D}
+.stage[data-layout=zine] #cG{filter:drop-shadow(5px 4px 0 #4A1E0D)}
+.stage[data-layout=zine] #cG[aria-pressed=true] .rough{background:#C9552A;color:#FFF6EA}
+.stage[data-layout=zine] #cG[aria-pressed=true]{filter:drop-shadow(6px 5px 0 #4A1E0D)}.stage[data-layout=zine] #cE[aria-pressed=true]{filter:drop-shadow(5px 4px 0 var(--zw))}
+.stage[data-layout=zine] .panel{top:50%;margin-top:-150px;filter:drop-shadow(7px 6px 0 var(--acc2,var(--zg)))}
+.stage[data-layout=zine] .panel.is-eco{--acc2:var(--zw)}
+.stage[data-layout=zine] .sheet{background:var(--zpaper);color:var(--zink);padding:24px 28px 28px;transform:rotate(-1.2deg)}
+.stage[data-layout=zine] .panel.is-eco .sheet{transform:rotate(1.2deg)}
+.stage[data-layout=zine] .panel .k,.mobile-text.zine .k{display:inline-block;margin:0 0 14px;font:700 14px/1.2 "Atkinson Hyperlegible",sans-serif;color:var(--zink);border:2.5px solid var(--zink);padding:5px 10px;background:var(--zpaper);transform:rotate(1.5deg)}
+.stage[data-layout=zine] .panel p.t,.mobile-text.zine p.t{font:400 18px/1.55 "Atkinson Hyperlegible",sans-serif;color:var(--zink)}
+.stage[data-layout=zine] .panel strong,.mobile-text.zine strong{font-weight:700;background:linear-gradient(transparent 58%,var(--acc2,var(--zg)) 58%)}
+.mobile-text.zine.is-eco{--acc2:var(--zw)}
+
+
+/* parallax: backgrounds drift against the mouse, Emilie and her labels drift with it */
+.stage{--mx:0;--my:0;--pa:1}
+.world .bg{transform:translate(calc(var(--mx) * -18px * var(--pa)),calc(var(--my) * -10px * var(--pa))) scale(calc(1 + .03 * var(--pa)))}
+.world .fig,.stage .choice{translate:calc(var(--mx) * 10px * var(--pa)) calc((var(--my) + 1) * 3px * var(--pa))}
+.stage .panel{translate:calc(var(--mx) * -6px * var(--pa)) calc(var(--my) * -4px * var(--pa))}
+@media (prefers-reduced-motion:reduce){.stage{--pa:0!important}}
+
+
+/* when a side is chosen, the scenery steps back so the text block pops */
+.world .wash{position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.stage[data-active=gam] .eco .wash,.stage[data-active=eco] .gam .wash{opacity:calc(1 - var(--bgo,.6))}
+
+/* below: next section stub so the bottom edge can be judged */
+.next{padding:clamp(28px,4vw,56px) max(4vw,16px) 80px;max-width:1240px;margin:0 auto}
+.next .k{font-size:14px;color:var(--mute);margin:0 0 6px}
+.next h2{font:400 clamp(30px,3.4vw,44px)/1.05 "Instrument Serif",serif;margin:0 0 24px;text-wrap:balance;max-width:20ch}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-top:1px solid rgba(0,0,0,.12);padding-top:18px}
+.nums b{display:block;font:400 clamp(34px,4vw,52px)/1 "Instrument Serif",serif}
+.nums span{font-size:14px;color:var(--mute)}
+.mobile-text{display:none}
+
+/* test menu */
+.tm-toggle{position:fixed;z-index:50;right:16px;top:76px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#111;color:#fff;font:600 14px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+.tm{position:fixed;z-index:50;right:16px;top:128px;width:min(340px,calc(100vw - 32px));max-height:calc(100svh - 150px);overflow:auto;background:#111;color:#eee;border-radius:14px;padding:14px 16px;font-size:14px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.tm[hidden]{display:none}
+.tm h3{margin:0 0 8px;font-size:14px}
+.tm .row{margin:10px 0}
+.tm .lab{display:block;color:#9d9d9d;font-size:12px;margin-bottom:4px}
+.tm .opts{display:flex;flex-wrap:wrap;gap:4px}
+.tm button.o{font:500 13px Inter,sans-serif;color:#eee;background:#262626;border:0;border-radius:8px;min-height:36px;padding:0 10px;cursor:pointer}
+.tm button.o[aria-pressed=true]{background:var(--acc);color:#fff}
+.tm .note{color:#9d9d9d;font-size:12px;margin:10px 0 0}
+
+@media (max-width:860px){.links{display:none}.menu-btn{display:inline-flex;align-items:center}}
+@media (max-width:700px){
+  .stage{height:clamp(420px,66svh,600px)}
+  .stage .choice{top:14px!important;bottom:auto!important;font-size:15px}
+  .stage #cG{left:auto!important;right:calc(50% + 5px)!important}.stage #cE{right:auto!important;left:calc(50% + 5px)!important}
+  .panel{display:none}
+  .mobile-text{display:block;padding:20px max(4vw,16px) 4px;min-height:230px}
+  .mobile-text .k{font-size:13px;font-weight:600;color:var(--acc);margin:0 0 6px}
+  .mobile-text p{margin:0;font-size:16px}
+  .mobile-text .in{transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+  .mobile-text .in.out{opacity:0}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tm-toggle{top:auto;bottom:16px}.tm{top:auto;bottom:70px}
+}
+@media (prefers-reduced-motion:reduce){.stage,.panel,.mobile-text .in{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#">emilie.</a>
+  <div class="links"><a href="#">About</a><a href="#">What I do</a><a href="#">Experience</a><a href="#">Purpose</a><a href="#">Selected work</a><a class="cta" href="#">Let's connect ↗</a></div>
+  <button class="menu-btn" type="button">Menu</button>
+</nav>
+
+<section class="stage" id="stage" data-style="paper" data-seam="soft" data-layout="card" data-edge="fade" aria-label="Two worlds: gaming and wildlife">
+  <div class="world gam"><img class="bg" id="bgG" alt=""><div class="wash"></div><img class="fig" id="figG" alt=""></div>
+  <div class="world eco"><img class="bg" id="bgE" alt=""><div class="wash"></div><img class="fig" id="figE" alt="Emilie pointing to both sides"></div>
+  <div class="line"></div>
+  <div class="edge"></div>
+  <div class="panel" id="panel" aria-live="polite"><div class="sheet"><p class="t" id="ptx"></p></div></div>
+  <button class="choice" id="cG" type="button" aria-pressed="false"><span class="rough">Gaming?</span></button>
+  <button class="choice" id="cE" type="button" aria-pressed="false"><span class="rough">Wildlife?</span></button>
+</section>
+
+<div class="mobile-text" id="mt"><div class="in out" id="mtIn"><p class="t" id="mtx"></p></div></div>
+
+<div style="height:120px"></div>
+
+<button class="tm-toggle" id="tmT" type="button" aria-expanded="false" aria-controls="tm">Test menu</button>
+<div class="tm" id="tm" hidden>
+  <h3>Hero test settings</h3>
+  <div id="tmRows"></div>
+  <p class="note">Desktop: hover a side or a button. Phone: tap a button. Settings are remembered in this browser.</p>
+</div>
+
+<script>
+{
+const COPY={
+  gam:{k:'',seg:[['I’ve spent my career in '],['video games','b'],['. I started out working directly with '],['player communities','b'],[', listening to what mattered to people, figuring out what we could do about it and occasionally navigating a bit of online chaos. From there, I went on to lead '],['communications for launches','b'],[', build '],['partnerships','b'],[' and help teams figure out what to say when things went sideways.']],l:'',t:"I started out working directly with player communities, listening to what mattered to people, figuring out what we could do about it and occasionally navigating a bit of online chaos. From there, I went on to lead communications for launches, build partnerships and help teams figure out what to say when things went sideways."},
+  eco:{k:'',seg:[['I bring over a decade of communications and community-building experience to '],['conservation','b'],['. I can help organisations tell '],['stories that make people care','b'],[', build partnerships and create campaigns that give people practical ways to get involved in '],['protecting wildlife','b'],[' and '],['restoring biodiversity','b'],['.']],l:'',t:'I can help organisations tell stories that make people care, build partnerships and create campaigns that give people practical ways to get involved in protecting wildlife and restoring biodiversity.'}
+};
+const OPTS=[
+  ['layout','Design',[['zine','D · Boxed labels'],['card','A · Glass card'],['column','B · Text column'],['lower','C · Lower third']]],
+  ['edge','Bottom edge',[['fade','Fade into page'],['shadow','Ground shadow'],['none','Hard cut']]],
+  ['style','Style',[['paper','Papercut'],['photo','Photoreal'],['flat','Flat vector']]],
+  ['gscene','Gamer scene',[['hub','Hub'],['meet','Meetup']]],
+  ['escene','Wildlife scene',[['2','Beach 2'],['1','Beach 1']]],
+  ['grow','Chosen side grows to',[['60','60%'],['70','70%'],['80','80%']]],
+  ['tap','Phone: chosen side takes',[['70','70%'],['100','Full width']]],
+  ['seam','Seam',[['soft','Soft blend'],['hard','Hard line'],['angled','Angled']]],
+  ['size','Her size',[['78','Small'],['86','Medium'],['94','Large']]],
+  ['bgo','Other side fades when a side is chosen',[['.6','Medium'],['.8','Light'],['.4','Strong'],['1','None']]],
+  ['para','Parallax',[['1','Subtle'],['2','Strong'],['0','Off']]],
+  ['leave','Mouse leaves hero',[['reset','Back to 50/50, hide text'],['keep','Keep choice']]]
+];
+const DEF={layout:'zine',edge:'fade',style:'paper',gscene:'hub',escene:'2',grow:'60',tap:'100',seam:'soft',size:'86',leave:'reset',para:'1',bgo:'.6'};
+let cfg={...DEF};try{Object.assign(cfg,JSON.parse(localStorage.getItem('emilieHero7')||'{}'))}catch(e){}
+const $=id=>document.getElementById(id);
+const stage=$('stage'),panel=$('panel');let side='none',seam=50;
+const phone=()=>!matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function rough(a){const n=28,m=9,P=[];
+  for(let i=0;i<=n;i++)P.push(`${(i/n*100).toFixed(2)}% ${(rnd()*a).toFixed(1)}px`);
+  for(let i=1;i<m;i++)P.push(`calc(100% - ${(rnd()*a).toFixed(1)}px) ${(i/m*100).toFixed(2)}%`);
+  for(let i=n;i>=0;i--)P.push(`${(i/n*100).toFixed(2)}% calc(100% - ${(rnd()*a).toFixed(1)}px)`);
+  for(let i=m-1;i>0;i--)P.push(`${(rnd()*a).toFixed(1)}px ${(i/m*100).toFixed(2)}%`);
+  return `polygon(${P.join(',')})`}
+function fill(el,seg){el.replaceChildren(...seg.map(([t,b])=>{if(!b)return document.createTextNode(t);const e=document.createElement('strong');e.textContent=t;return e}))}
+function apply(){
+  Object.assign(stage.dataset,{style:cfg.style,seam:cfg.seam,layout:cfg.layout,edge:cfg.edge});
+  $('mt').classList.toggle('zine',cfg.layout=='zine');
+  document.querySelectorAll('.rough,.sheet').forEach(el=>el.style.clipPath=cfg.layout=='zine'?rough(el.classList.contains('sheet')?7:5):'');
+  stage.style.setProperty('--fh',cfg.size+'%');stage.style.setProperty('--pa',cfg.para);stage.style.setProperty('--bgo',cfg.bgo);
+  $('bgG').src=`bg/${cfg.style}-gamer-${cfg.gscene}.webp`;$('figG').src=`fig/${cfg.style}-gamer-${cfg.gscene}.webp`;
+  $('bgE').src=`bg/${cfg.style}-eco-${cfg.escene}.webp`;$('bgE').style.objectPosition=(cfg.style=='paper'&&cfg.escene=='2')?'50% 100%':'';$('figE').src=`fig/${cfg.style}-eco-${cfg.escene}.webp`;
+  try{localStorage.setItem('emilieHero7',JSON.stringify(cfg))}catch(e){}
+  renderMenu();setSide(side,true);requestAnimationFrame(layout);
+}
+function setSide(s,force){
+  if(s===side&&!force)return;side=s;
+  const g=+(phone()?cfg.tap:cfg.grow);
+  seam=s=='gam'?g:s=='eco'?100-g:50;
+  stage.style.setProperty('--x',(seam>=100?108:seam<=0?-8:seam)+'%');
+  if(s=='none')delete stage.dataset.active;else stage.dataset.active=s;
+  $('cG').setAttribute('aria-pressed',s=='gam');$('cE').setAttribute('aria-pressed',s=='eco');
+  // panel: opposite side of the chosen world, slides in from that edge
+  panel.classList.remove('on');
+  if(s!='none'){
+    fill($('ptx'),COPY[s].seg);panel.classList.toggle('is-eco',s=='eco');
+    panel.style.transition='none';panel.style.transform=`translateX(${s=='gam'?60:-60}px)`;
+    layout();void panel.offsetWidth;panel.style.transition='';panel.classList.add('on');
+  }
+  // phone text below the hero
+  const mi=$('mtIn');mi.classList.add('out');
+  clearTimeout(mi._t);mi._t=setTimeout(()=>{const mt=$('mt');mt.classList.toggle('is-eco',s=='eco');if(s=='none'){$('mtx').textContent='Gaming or wildlife? Pick one above.'}else{fill($('mtx'),COPY[s].seg)}mi.classList.remove('out')},200);
+}
+function imgRect(img){const bw=img.clientWidth,bh=img.clientHeight,nw=img.naturalWidth||1,nh=img.naturalHeight||1,s=Math.min(bw/nw,bh/nh),w=nw*s,h=nh*s;return{x:img.offsetLeft+(bw-w)/2,y:img.offsetTop+(bh-h),w,h}}
+function layout(){
+  const W=stage.clientWidth,H=stage.clientHeight;
+  // panel geometry: inside the region left uncovered by the chosen world
+  if(side!='none'){
+    const regL=side=='gam'?W*seam/100:0, regW=side=='gam'?W*(1-seam/100):W*seam/100;
+    if(cfg.layout=='column'){panel.style.left=regL+'px';panel.style.width=regW+'px';panel.style.marginTop='';}
+    else{const w=Math.min(cfg.layout=='card'?420:460,regW-40);panel.style.width=w+'px';panel.style.left=(side=='gam'?regL+regW-w-20:regL+20)+'px';}
+  }
+  // choice buttons at her fingertips (design A)
+  if((cfg.layout=='card'||cfg.layout=='zine')&&W>700){
+    const r=imgRect($('figE')),y=r.y+r.h*.87;
+    const g=$('cG'),e=$('cE');
+    g.style.top=e.style.top=(y-22)+'px';
+    g.style.left=Math.max(12,r.x+r.w*.02-g.offsetWidth+(cfg.layout=='zine'?r.w*.035:-6))+'px';g.style.right='auto';
+    e.style.left=Math.min(W-e.offsetWidth-12,r.x+r.w*.98-(cfg.layout=='zine'?r.w*.035:-6))+'px';e.style.right='auto';
+  }else{['cG','cE'].forEach(id=>{$(id).style.top='';$(id).style.left='';$(id).style.right=''})}
+}
+stage.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||e.target.closest('.panel,.choice'))return;
+  const r=stage.getBoundingClientRect(),p=(e.clientX-r.left)/r.width*100;
+  // over Emilie herself (her body, not her outstretched arms): back to neutral
+  const f=imgRect($('figE')),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(x>f.x+f.w*.3&&x<f.x+f.w*.7&&y>f.y){setSide('none');return}
+  if(side=='none')setSide(p<50?'gam':'eco');
+  else if(side=='gam'&&p>seam+2)setSide('eco');
+  else if(side=='eco'&&p<seam-2)setSide('gam');
+});
+
+let tx=0,ty=0,cx=0,cy=0,raf=0;
+function tick(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;stage.style.setProperty('--mx',cx.toFixed(4));stage.style.setProperty('--my',cy.toFixed(4));
+  raf=(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)?requestAnimationFrame(tick):0}
+function aim(x,y){tx=x;ty=y;if(!raf)raf=requestAnimationFrame(tick)}
+stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect();aim(((e.clientX-r.left)/r.width-.5)*2,((e.clientY-r.top)/r.height-.5)*2)});
+stage.addEventListener('pointerleave',()=>aim(0,0));
+stage.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&cfg.leave=='reset')setSide('none')});
+['cG','cE'].forEach(id=>{const s=id=='cG'?'gam':'eco',b=$(id);
+  b.addEventListener('mouseenter',()=>{if(!phone())setSide(s)});
+  b.onclick=()=>setSide(phone()&&side===s?'none':s);
+});
+$('figE').addEventListener('load',layout);new ResizeObserver(layout).observe(stage);
+
+function renderMenu(){
+  $('tmRows').innerHTML=OPTS.map(([k,l,os])=>`<div class="row"><span class="lab">${l}</span><div class="opts">${os.map(([v,t])=>`<button type="button" class="o" data-k="${k}" data-v="${v}" aria-pressed="${cfg[k]==v}">${t}</button>`).join('')}</div></div>`).join('');
+}
+$('tmRows').onclick=e=>{const b=e.target.closest('button.o');if(!b)return;cfg[b.dataset.k]=b.dataset.v;apply()};
+$('tmT').onclick=()=>{const tm=$('tm');tm.hidden=!tm.hidden;$('tmT').setAttribute('aria-expanded',!tm.hidden)};
+apply();
+}
+</script>
+</body>
+</html>
