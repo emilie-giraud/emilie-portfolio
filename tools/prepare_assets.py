@@ -29,6 +29,17 @@ And into --work-out (default ./site/assets/work):
                                      Selected work polaroids: not in image_old, so copied losslessly from the v9 mock
                                      (reference/prototype-v9/work, pulled from her live site)
 
+And into --work-out/<page>/ (Sprint 7, the case pages; what Sprint 6 already ships is reused, not copied):
+  sea-turtles/beach-encounter-{2,3}.webp     carousel slides 2 and 3 from ../image_old, longest side 1000px (as sw-beach-encounter-1/4)
+  sea-turtles/{loggerhead,green-turtle,leatherback}.webp
+                                     species illustrations from ../image_old, as is (480px)
+  back-to-the-sea/release-illustration-{700,1200}.webp, back-to-the-sea/cram-tracker-{700,1175}.webp
+                                     shown wider than 700px, so two widths (never upscaled)
+  communications-in-games/{gameloft-worlds,player-experience-office,reputation-health-check-cover,
+                           translation-agent-cover,stumble-workshop-clean}.webp
+                                     case prints: not in image_old, so from the interior prototype
+                                     (reference/prototype-interior/g, pulled from her live site), longest side 1000px
+
 These are the same treatments used in the approved prototype (reference/prototype). Emilie's face
 is never redrawn: only a light colour shift towards the scene, a light wrap on her edge, and a
 white cut-paper border. The border's padding is cropped at the bottom so she sits flush on the
@@ -37,9 +48,11 @@ hero's bottom edge (no gap).
 Usage (from C:\\Projects\\Emilie_Revamp\\website):
   pip install pillow numpy opencv-python-headless
   python tools/prepare_assets.py
+  python tools/prepare_assets.py --case-only     only the Sprint 7 case-page pictures
 """
 import argparse
 import shutil
+import sys
 from pathlib import Path
 
 import cv2
@@ -61,7 +74,40 @@ p.add_argument("--cards", default=ROOT / "card_chatgpt_rework.png")
 p.add_argument("--stamps", default=ROOT / "stamps")
 p.add_argument("--wl-out", default=Path(__file__).resolve().parents[1] / "site" / "assets" / "wildlife")
 p.add_argument("--work-out", default=Path(__file__).resolve().parents[1] / "site" / "assets" / "work")
+p.add_argument("--case-only", action="store_true", help="only write the Sprint 7 case-page pictures")
 args = p.parse_args()
+
+
+def fit_save(src: Path, dst: Path, longest: int, quality: int = 84):
+    """Resize so the longest side is at most `longest` (never upscaled) and save as WebP."""
+    img = Image.open(src).convert("RGB")
+    k = min(1, longest / max(img.size))
+    if k < 1:
+        img = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    img.save(dst, "WEBP", quality=quality)
+    print(f"Case page {dst.parent.name}/{dst.name}: {img.width}x{img.height}, {dst.stat().st_size // 1024} KB")
+
+
+def case_pages():
+    """Sprint 7: the pictures of the three case pages (site/assets/work/<page>/)."""
+    work = Path(args.work_out)
+    mock = Path(__file__).resolve().parents[1] / "reference" / "prototype-interior"
+    for n in ("beach-encounter-2", "beach-encounter-3"):
+        fit_save(ROOT / "image_old" / f"eg-{n}.webp", work / "sea-turtles" / f"{n}.webp", 1000)
+    for n in ("loggerhead", "green-turtle", "leatherback"):
+        fit_save(ROOT / "image_old" / f"eg-{n}.webp", work / "sea-turtles" / f"{n}.webp", 480, 86)
+    for n, widths in (("release-illustration", (700, 1200)), ("cram-tracker", (700, 1175))):
+        for w in widths:
+            fit_save(ROOT / "image_old" / f"eg-{n}.webp", work / "back-to-the-sea" / f"{n}-{w}.webp", w)
+    for n in ("gameloft-worlds", "player-experience-office", "reputation-health-check-cover",
+              "translation-agent-cover", "stumble-workshop-clean"):
+        fit_save(mock / "g" / f"{n}.webp", work / "communications-in-games" / f"{n}.webp", 1000)
+
+
+if args.case_only:
+    case_pages()
+    sys.exit()
 
 # Wildlife cards (Sprint 6): Emilie's photos. Wallaby crop = the v9 mock's (y 215 -> 1160 of the 630x1400 source):
 # face and ears, eyes at about 40% of the height. Boxes are stored relative to the source size.
@@ -248,6 +294,8 @@ for name in SW_FROM_MOCK:
     src = Path(__file__).resolve().parents[1] / "reference" / "prototype-v9" / "work" / f"{name}.webp"
     shutil.copyfile(src, work / f"sw-{name}.webp")
     print(f"Selected work sw-{name}.webp: {'x'.join(map(str, Image.open(src).size))} (copied from the mock)")
+
+case_pages()
 
 print("Wrote", *sorted(x.name for x in out.glob("*.webp")))
 print(f"Figure: {fg.width}x{fg.height} -> CSS --fig-ratio: {fg.width / fg.height:.4f}  (width / height)")
