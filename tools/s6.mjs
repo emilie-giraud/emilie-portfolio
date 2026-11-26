@@ -275,6 +275,7 @@ export async function shootS6({ open, evaluate, shot, S, ORIGIN, sleep }, refDir
       await save(`${w}-work-title`, false, await region(I.work).then(r => ({ ...r, height: Math.min(r.height, 360) })));
       for (const b of ['beach', 'sea', 'night']) await save(`${w}-work-${b}`, false, await region(I[b]));
       // the shore: turtle at the start, halfway, at the end (reduced motion, so the turtle sits where the scroll puts it)
+      if (await evaluate(`!document.querySelector('${I.ft}')`)) continue;
       const max = await evaluate('document.documentElement.scrollHeight - innerHeight');
       const a = await evaluate(`(() => { const b = document.querySelector('${I.ft} .beach, ${I.ft} .shore__beach').getBoundingClientRect(); return b.top + scrollY + b.height * ${w < 860 ? .55 : .08} - innerHeight * .85; })()`);
       for (const [n, y] of [['start', a], ['middle', (a + max) / 2], ['end', max]]) { await evaluate(`scrollTo(0, ${y}); 1`); await sleep(500); await save(`${w}-shore-${n}`); }

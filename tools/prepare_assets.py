@@ -18,10 +18,16 @@ And into --exp-out (default ./site/assets/experience):
   stamp-{playstation,gameloft,scopely,bluetile}.webp
                                      card stamp marks from ../stamps, copied losslessly
 And into --wl-out (default ./site/assets/wildlife):
-  wl-{wallaby,turtle}.webp           the two wildlife card illustrations, 1200x1200 (Lanczos), q84
+  eg-{wallaby,cram-turtle}.webp      Emilie's own photos for the wildlife cards (Sprint 6), from ../image_old,
+                                     never upscaled, at most 1200px; the wallaby is cropped to the v9 mock's framing
 And into --work-out (default ./site/assets/work):
   eg-{loggerhead-beach,loggerhead-at-sea,console-mobile}.webp
                                      the nav's work highlights, longest side 640px, q82
+  sw-{beach-encounter-1,beach-encounter-4,release-illustration}.webp
+                                     Selected work prints (Sprint 6) from ../image_old, longest side 1000px, q84
+  sw-{destiny-launch,tmnt-pizza-party,stumble-creator-program}.webp
+                                     Selected work polaroids: not in image_old, so copied losslessly from the v9 mock
+                                     (reference/prototype-v9/work, pulled from her live site)
 
 These are the same treatments used in the approved prototype (reference/prototype). Emilie's face
 is never redrawn: only a light colour shift towards the scene, a light wrap on her edge, and a
@@ -57,8 +63,12 @@ p.add_argument("--wl-out", default=Path(__file__).resolve().parents[1] / "site" 
 p.add_argument("--work-out", default=Path(__file__).resolve().parents[1] / "site" / "assets" / "work")
 args = p.parse_args()
 
-WILDLIFE_ART = {"wallaby": "wildlife-wallaby-9ce4bb64.png", "turtle": "wildlife-turtle-882621d0.png"}
+# Wildlife cards (Sprint 6): Emilie's photos. Wallaby crop = the v9 mock's (y 215 -> 1160 of the 630x1400 source):
+# face and ears, eyes at about 40% of the height. Boxes are stored relative to the source size.
+WILDLIFE_PHOTOS = {"wallaby": ("eg-wallaby.jpg", (0, 215 / 1400, 1, 1160 / 1400)), "cram-turtle": ("eg-cram-turtle.png", None)}
 WORK_HIGHLIGHTS = ("eg-loggerhead-beach", "eg-loggerhead-at-sea", "eg-console-mobile")
+SW_ORIGINALS = ("beach-encounter-1", "beach-encounter-4", "release-illustration")      # ../image_old/eg-<name>.webp
+SW_FROM_MOCK = ("destiny-launch", "tmnt-pizza-party", "stumble-creator-program")       # reference/prototype-v9/work/<name>.webp
 
 CARDS_GRID = 1254                  # width of the grid the crop boxes were measured on
 WORK_CARDS = {                     # (x0, y0, x1, y1) on that grid
@@ -202,13 +212,18 @@ for src in sorted(Path(args.stamps).glob("stamp-*.webp")):
     shutil.copyfile(src, exp / src.name)
     print(f"Stamp {src.name}: {'x'.join(map(str, Image.open(src).size))}")
 
-# Wildlife cards: the two papercut illustrations, 1200x1200
+# Wildlife cards: Emilie's photos, cropped where the mock crops, longest side at most 1200px (never upscaled)
 wl = Path(args.wl_out)
 wl.mkdir(parents=True, exist_ok=True)
-for name, src in WILDLIFE_ART.items():
-    img = Image.open(ROOT / src).convert("RGB").resize((1200, 1200), Image.LANCZOS)
-    img.save(wl / f"wl-{name}.webp", "WEBP", quality=84)
-    print(f"Wildlife wl-{name}.webp: {img.width}x{img.height}, {(wl / f'wl-{name}.webp').stat().st_size // 1024} KB")
+for name, (src, box) in WILDLIFE_PHOTOS.items():
+    img = Image.open(ROOT / "image_old" / src).convert("RGB")
+    if box:
+        img = img.crop(tuple(round(v * (img.width if i % 2 == 0 else img.height)) for i, v in enumerate(box)))
+    k = min(1, 1200 / max(img.size))
+    if k < 1:
+        img = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
+    img.save(wl / f"eg-{name}.webp", "WEBP", quality=86)
+    print(f"Wildlife photo eg-{name}.webp: {img.width}x{img.height}, {(wl / f'eg-{name}.webp').stat().st_size // 1024} KB")
 
 # Nav work highlights: longest side 640px (never upscaled)
 work = Path(args.work_out)
@@ -220,6 +235,19 @@ for name in WORK_HIGHLIGHTS:
         img = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
     img.save(work / f"{name}.webp", "WEBP", quality=82)
     print(f"Work highlight {name}.webp: {img.width}x{img.height}, {(work / f'{name}.webp').stat().st_size // 1024} KB")
+
+# Selected work (Sprint 6): the originals where image_old has them, longest side 1000px (never upscaled); the rest from the mock as is
+for name in SW_ORIGINALS:
+    img = Image.open(ROOT / "image_old" / f"eg-{name}.webp").convert("RGB")
+    k = min(1, 1000 / max(img.size))
+    if k < 1:
+        img = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
+    img.save(work / f"sw-{name}.webp", "WEBP", quality=84)
+    print(f"Selected work sw-{name}.webp: {img.width}x{img.height}, {(work / f'sw-{name}.webp').stat().st_size // 1024} KB")
+for name in SW_FROM_MOCK:
+    src = Path(__file__).resolve().parents[1] / "reference" / "prototype-v9" / "work" / f"{name}.webp"
+    shutil.copyfile(src, work / f"sw-{name}.webp")
+    print(f"Selected work sw-{name}.webp: {'x'.join(map(str, Image.open(src).size))} (copied from the mock)")
 
 print("Wrote", *sorted(x.name for x in out.glob("*.webp")))
 print(f"Figure: {fg.width}x{fg.height} -> CSS --fig-ratio: {fg.width / fg.height:.4f}  (width / height)")

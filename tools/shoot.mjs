@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 const ROOT = resolve(import.meta.dirname, '..');
 const SPRINT = process.argv[2] || 'sprint-1/pass-1';
 // --s6: only the Sprint 6 checks (quick, between steps); --shots: also write the S6.8 shots to reference/screenshots/v9-*.png
-const S6_ONLY = process.argv.includes('--s6'), S6_SHOTS = process.argv.includes('--shots');
+const S6_ONLY = process.argv.includes('--s6'), S6_PEEK = process.argv.includes('--peek'), S6_SHOTS = process.argv.includes('--shots') || S6_PEEK;   // --peek: the S6.8 shots into the pass folder (drafts)
 const OUT = join(ROOT, 'screenshots', SPRINT);
 // SITE=<folder>: test a snapshot of site/ (e.g. one commit, via git archive) while site/ keeps changing
 const SITE = process.env.SITE ? resolve(process.env.SITE) : join(ROOT, 'site');
@@ -425,8 +425,18 @@ const s6report = (r, files) => ['## Sprint 6 (Wildlife photos, Selected work, th
   ...(r.pending.length ? ['Not built yet: ' + r.pending.join(', '), ''] : []),
   '### Checks (S6.7)', '', ...r.notes, '',
   ...(files.length ? ['Shots: ' + files.map(f => '`' + rel(f) + '`').join(', '), ''] : [])].join('\n');
+// --probe=<width> "<js for the build>" "<js for the mock>": print both results (debugging the comparison with the v9 mock)
+const PROBE = process.argv.find(a => a.startsWith('--probe='));
+if (PROBE) {
+  const w = +PROBE.split('=')[1], [jb, jm] = process.argv.slice(process.argv.indexOf(PROBE) + 1);
+  for (const [who, url, js] of [['build', `${ORIGIN}/`, jb], ['mock', `${ORIGIN}/mock9/`, jm || jb]]) {
+    await open(url, { w, h: 900, touch: w <= 700 });
+    console.log(who, JSON.stringify(await evaluate(js), null, 1));
+  }
+  ws.close(); chrome.kill(); server.close(); process.exit(0);
+}
 if (S6_ONLY) {
-  const r = await runS6(H6), files = S6_SHOTS ? await shootS6(H6, join(ROOT, 'reference', 'screenshots')) : [];
+  const r = S6_PEEK ? { issues: [], notes: ['(shots only)'], pending: [] } : await runS6(H6), files = S6_SHOTS ? await shootS6(H6, S6_PEEK ? OUT : join(ROOT, 'reference', 'screenshots')) : [];
   const md = `# Sprint 6 checks — ${SPRINT}\n\nGenerated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} by \`node tools/shoot.mjs ${SPRINT} --s6\`.\n\n` + s6report(r, files);
   await writeFile(join(OUT, 'REPORT.md'), md); console.log(md);
   ws.close(); chrome.kill(); server.close(); await sleep(300);
@@ -939,7 +949,7 @@ await shot('s5-nav-bar-2x.png', false, { x: 0, y: 0, width: 1440, height: 64 });
 await scrollToSel('.help__card', 120); await shotSel('s5-help-card-2x.png', '.help__card', 12);
 
 /* ---------- Sprint 6 ---------- */
-const s6 = await runS6(H6), s6files = S6_SHOTS ? await shootS6(H6, join(ROOT, 'reference', 'screenshots')) : [];
+const s6 = await runS6(H6), s6files = S6_SHOTS ? await shootS6(H6, S6_PEEK ? OUT : join(ROOT, 'reference', 'screenshots')) : [];
 
 /* ---------- report ---------- */
 const bad = rows.filter(r => r.issues.length);
