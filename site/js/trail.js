@@ -1,16 +1,21 @@
-/* Experience: the Trail (docs/SPRINT_4_SPEC.md S4.6).
-   One line from the title's full stop, through every stop, to the end dot, and a bear that walks it as you scroll.
+/* Experience: the Trail (docs/SPRINT_4_SPEC.md S4.6; ending from docs/SPRINT_5_SPEC.md S5.8).
+   One line from the title's full stop, through every stop, and on down under the Wildlife picture (the hand-off),
+   and a bear that walks it as you scroll and disappears behind that picture.
    Desktop (>860px): the line runs down through the middle of each stop block and crosses sideways in the gaps between legs;
    each stop gets a dashed ring that turns solid orange once the bear has passed.
-   Phone (≤860px): the line runs down a rail on the left, at the end dot's x.
+   Phone (≤860px): the line runs down a rail on the left (16px into the column).
+   End point: 110px below the kraft sheet's bottom, i.e. under the Wildlife picture (#wildlife sits above #experience),
+   at the column's centre (desktop) or on the rail (phone). The last turn runs midway between the last leg and the sheet's bottom.
    The bear sits on the reading line (56% of the viewport), meets it at every stop and slows a little there.
    Layout is CSS only: without this script the section reads the same, just without the line, rings, bear and paws. */
 (function () {
   'use strict';
   var box = document.querySelector('.experience__wrap');
   var start = box && box.querySelector('#trail-start');
-  var endDot = box && box.querySelector('.experience__dot--end');
-  if (!start || !endDot || !('ResizeObserver' in window)) return;
+  var sheet = box && box.closest('.experience__sheet');
+  if (!start || !sheet || !('ResizeObserver' in window)) return;
+  var END_DROP = 110;    // how far below the kraft sheet the line ends (under the Wildlife picture)
+  var RAIL = 16;         // phone: the rail's x inside the column (Sprint 4's end dot centre)
 
   var NS = 'http://www.w3.org/2000/svg';
   var R = 40;            // corner radius (max)
@@ -70,7 +75,14 @@
       return { l: r.left - T.left, r: r.right - T.left, t: r.top - T.top, b: r.bottom - T.top, cx: r.left - T.left + r.width / 2, cy: r.top - T.top + r.height / 2 };
     }
     wide = window.innerWidth > 860;
-    var s = rel(start), e = rel(endDot), h = rel(head);
+    var s = rel(start), h = rel(head);
+    var cs = getComputedStyle(box), padL = parseFloat(cs.paddingLeft), padR = parseFloat(cs.paddingRight);
+    var sheetBottom = sheet.getBoundingClientRect().bottom - T.top;
+    var e = {
+      cx: wide ? padL + (T.width - padL - padR) / 2 : padL + RAIL,
+      t: sheetBottom,
+      cy: sheetBottom + END_DROP
+    };
     var L = legs.map(rel), SB = stops.map(rel);
     var tiles = stops.map(function (st) { return rel(st.querySelector('.experience__card-paper')); });
     var g0 = (h.b + L[0].t) / 2;
@@ -106,7 +118,7 @@
     }) : [];
 
     // scroll → distance along the path. Anchors: the title dot, each stop (desktop: the bear meets the reading
-    // line there), the end dot. Between two anchors the bear walks at a steady pace along the path
+    // line there), the end point under the picture. Between two anchors the bear walks at a steady pace along the path
     // (sideways runs count 80%), so the crossings never jump.
     y1 = e.cy;
     ys = tiles.map(function (t) { return t.cy; });
