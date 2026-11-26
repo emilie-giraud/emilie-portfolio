@@ -291,7 +291,7 @@ img { display: block; }
 
 /* ---------- text sheet (beside her, on the side the chosen world left uncovered) ---------- */
 .story__text { margin: 0; font: 400 18px/1.55 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); display: none; }
-.story strong, .experience__work-text strong { font-weight: 700; background: linear-gradient(transparent 58%, var(--accent) 58%); }
+.story strong, .experience__work-text strong, .wildlife__text strong { font-weight: 700; background: linear-gradient(transparent 58%, var(--accent) 58%); }
 .story { --accent: var(--gaming); }
 .story[data-text="eco"] { --accent: var(--wildlife); }
 .story[data-text="none"] .story__text--none,
@@ -456,19 +456,19 @@ img { display: block; }
 .experience__head { position: relative; z-index: 2; }
 .experience__head { container-type: inline-size; }
 /* the kicker tag and the title dot are shared by the Trail, How I can help and (in green) Wildlife */
-.experience__label, .help__label { display: inline-block; margin: 0; transform: rotate(-2deg); filter: drop-shadow(3px 3px 0 var(--gaming-ink)); }
-.experience__label span, .help__label span {
+.experience__label, .help__label, .wildlife__label { display: inline-block; margin: 0; transform: rotate(-2deg); filter: drop-shadow(3px 3px 0 var(--gaming-ink)); }
+.experience__label span, .help__label span, .wildlife__label span {
   display: block; padding: 7px 14px 8px; background: var(--gaming); color: var(--gaming-ink);
   font: 700 16px/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; clip-path: var(--torn);
 }
 .experience__title { margin: 22px 0 0; font-weight: 400; }
 .experience__title-lead { display: block; font: 400 clamp(24px, 2.6vw, 36px)/1.1 "Dela Gothic One", Impact, sans-serif; color: var(--gaming-ink); }
 /* always one line: the phrase plus the dot is 8.06em wide in Dela, so 12.2% of the title block fits with a little air */
-.experience__title-way {
+.experience__title-way, .wildlife__title-big {
   display: block; margin-top: 6px; color: var(--forest); letter-spacing: -.01em; white-space: nowrap;
   font: 400 clamp(40px, 9vw, 140px)/.95 "Dela Gothic One", Impact, sans-serif; font-size: min(140px, 12.2cqi);
 }
-.experience__dot, .help__dot {
+.experience__dot, .help__dot, .wildlife__dot {
   position: relative; display: inline-block; width: .2em; height: .2em; margin-left: .06em;
   border-radius: 50%; background: var(--gaming-deep); box-shadow: 3px 3px 0 var(--gaming-ink);
 }
@@ -638,6 +638,86 @@ img { display: block; }
 @media (max-width: 520px) {
   .experience__strip-paper { flex-direction: column; gap: 6px; padding: 14px 16px 16px; text-align: center; }
   .experience__strip span { font-size: 17px; }
+}
+
+/* ---------- Wildlife (Sprint 5): the Gaming top re-inked green (picture + tag), the head, the intro, two picture-top cards ----------
+   #wildlife (2) sits above #experience (1): the Trail's line and the bear slip under the picture and its torn top edge. */
+.wildlife { position: relative; z-index: 2; }
+.wildlife__scene { position: relative; }
+.wildlife__img { display: block; width: 100%; height: clamp(300px, 30vw, 440px); object-fit: cover; object-position: 50% 70%; }
+.wildlife .edge--top { --edge: var(--edge-wl-top); }
+.wildlife .edge--bottom { --edge: var(--edge-wl-bottom); }
+.wildlife__tag {
+  position: absolute; z-index: 2; top: clamp(64px, 8vw, 120px); left: max(4vw, 16px); margin: 0;
+  transform: rotate(3deg); filter: drop-shadow(5px 4px 0 var(--forest));
+}
+.wildlife__tag-paper {
+  display: block; padding: 16px 30px 19px; background: var(--wildlife); color: var(--forest);
+  font: 400 clamp(26px, 2.7vw, 38px)/1 "Dela Gothic One", Impact, sans-serif; clip-path: var(--torn-wl-tag);
+}
+.wildlife__body { padding: clamp(40px, 4vw, 60px) 0 clamp(80px, 9vw, 130px); }
+.wildlife__wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px); }
+.wildlife__head { container-type: inline-size; }
+.wildlife__title { margin: 0; font-weight: 400; color: var(--forest); }
+/* "And then, I am passionate about" is 18.9em wide in Dela: it shrinks with the column so it stays on one line */
+.wildlife__title-lead { display: block; white-space: nowrap; font: 400 clamp(24px, 2.6vw, 36px)/1.1 "Dela Gothic One", Impact, sans-serif; font-size: min(clamp(24px, 2.6vw, 36px), 5.1cqi); }
+.wildlife__dot { background: var(--wildlife); box-shadow: 3px 3px 0 var(--forest); }
+.wildlife__intro { max-width: 62ch; margin: 22px 0 0; font: 400 19px/1.6 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
+/* the cards' heading: the green kicker tag + a dashed rule filling the line */
+.wildlife__group { display: flex; align-items: center; gap: 18px; margin: clamp(44px, 4.6vw, 64px) 0 0; }
+.wildlife__group::after { content: ""; flex: 1 1 40px; border-top: 3px dashed rgba(30, 58, 47, .35); }
+.wildlife__label { flex: 0 1 auto; }
+.wildlife__label { filter: drop-shadow(3px 3px 0 var(--forest)); }
+.wildlife__label span { background: var(--wildlife); color: var(--forest); }
+.wildlife__cards {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px);
+  margin: clamp(28px, 3vw, 40px) 0 0; padding: 0; list-style: none;
+}
+/* card: the work-card frame with the picture on top */
+.wildlife__card { --shadow: var(--wildlife); display: flex; height: 100%; filter: drop-shadow(6px 6px 0 var(--shadow)); }
+.wildlife__card--forest { --shadow: var(--forest); }
+.wildlife__card-paper { display: flex; flex-direction: column; flex: 1; background-color: var(--paper); background-image: var(--grain); clip-path: var(--torn); }
+.wildlife__pic { flex: none; aspect-ratio: 4 / 3; overflow: hidden; }
+.wildlife__pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fx, 50%) var(--fy, 50%); }
+.wildlife__card-body { display: flex; flex-direction: column; flex: 1; padding: 26px 32px 30px; }
+/* place (forest) + activity (sage) as two separate tabs */
+.wildlife__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.wildlife__tabs span {
+  display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px 1px;
+  font: 700 14px/1 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest);
+  background-color: var(--sage); background-image: var(--grain); box-shadow: 2px 2px 0 var(--forest);
+}
+.wildlife__tabs .wildlife__place { background-color: var(--forest); background-image: none; color: var(--paper); box-shadow: 2px 2px 0 var(--wildlife); }
+.wildlife__org { margin: 0; font: 400 clamp(23px, 2.1vw, 29px)/1.14 "Dela Gothic One", Impact, sans-serif; color: var(--forest); text-wrap: balance; }
+.wildlife__sub { margin: 8px 0 0; font: italic 400 16px/1.45 "Atkinson Hyperlegible", Verdana, sans-serif; color: #4E5B52; }
+.wildlife__text { --accent: #BFD99A; margin: 14px 0 0; font: 400 17px/1.65 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
+.wildlife__text + .wildlife__text { margin-top: 12px; }
+.wildlife__text:last-of-type { margin-bottom: 24px; }
+/* pills: rounded paper stickers with a leaf-green dot, under a dashed rule, pushed to the card's bottom.
+   line-height comes AFTER the font shorthand (the shorthand resets it); the dot is nudged up half a pixel with a transform
+   (top would snap to whole pixels). Centring checked numerically at 4x (Thomas checks on Windows). */
+.wildlife__pills { position: relative; display: flex; flex-wrap: wrap; gap: 10px 8px; margin: auto 0 0; padding: 20px 0 0; list-style: none; }
+.wildlife__pills::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 3px dashed rgba(30, 58, 47, .35); }
+.wildlife__pills li {
+  display: inline-block; height: 34px; padding: 0 15px 0 12px; border: 2px solid var(--forest); border-radius: 999px; background: var(--page);
+  font: 700 14px "Atkinson Hyperlegible", Verdana, sans-serif; line-height: 30px; color: var(--forest); white-space: nowrap;
+}
+.wildlife__pills li::before {
+  content: ""; display: inline-block; vertical-align: middle; width: 10px; height: 10px; margin-right: 8px; transform: translateY(-.5px);
+  border-radius: 50%; background: var(--wildlife); box-shadow: 1px 1px 0 var(--forest);
+}
+@media (max-width: 860px) {
+  .wildlife__cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .wildlife__img { height: 300px; object-position: 64% 72%; }
+  .wildlife__tag { top: 44px; left: 16px; }
+  .wildlife__card-body { padding: 18px 20px 24px; }
+  .wildlife__org { font-size: 21px; }
+}
+@media (max-width: 420px) {
+  .wildlife__label span { padding: 7px 12px 8px; font-size: 15px; text-wrap: balance; }
+  .wildlife__group::after { display: none; }
 }
 
 /* ---------- phone layout ---------- */
