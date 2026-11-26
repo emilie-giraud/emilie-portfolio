@@ -73,8 +73,16 @@ ws.addEventListener('message', ev => {
   if (m.id && pending.has(m.id)) { const { ok, fail } = pending.get(m.id); pending.delete(m.id); m.error ? fail(new Error(m.error.message)) : ok(m.result); }
   else if (m.method) for (const w of [...waiters]) if (w.method === m.method) { waiters.splice(waiters.indexOf(w), 1); w.ok(m.params); }
 });
-const send = (method, params = {}, sessionId) => new Promise((ok, fail) => { const i = ++id; pending.set(i, { ok, fail }); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
-const once = method => new Promise(ok => waiters.push({ method, ok }));
+// every call gets a time limit, so one unanswered call fails the run instead of stalling it forever
+const send = (method, params = {}, sessionId) => new Promise((ok, fail) => {
+  const i = ++id, t = setTimeout(() => { pending.delete(i); fail(new Error(`${method} got no answer in 60s`)); }, 60000);
+  pending.set(i, { ok: v => { clearTimeout(t); ok(v); }, fail: e => { clearTimeout(t); fail(e); } });
+  ws.send(JSON.stringify({ id: i, method, params, sessionId }));
+});
+const once = (method, ms = 30000) => new Promise((ok, fail) => {
+  const w = { method, ok: v => { clearTimeout(t); ok(v); } }, t = setTimeout(() => { waiters.splice(waiters.indexOf(w), 1); fail(new Error(`${method} never came (${ms / 1000}s)`)); }, ms);
+  waiters.push(w);
+});
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
@@ -85,10 +93,13 @@ await S('Runtime.enable');
 const evaluate = async expr => (await S('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true })).result.value;
 
 async function open(url, { w, h, touch, calm = false, noJs = false, dpr = 1 }) {
+  console.log(new Date().toISOString().slice(11, 19), 'open', url, w, h, touch ? 'touch' : '');
   await S('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: dpr, mobile: touch && w <= 1024 });
   await S('Emulation.setTouchEmulationEnabled', touch ? { enabled: true, maxTouchPoints: 5 } : { enabled: false });
   await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: calm ? 'reduce' : 'no-preference' }, ...(touch ? [{ name: 'hover', value: 'none' }, { name: 'pointer', value: 'coarse' }, { name: 'any-hover', value: 'none' }] : [])] });
   await S('Emulation.setScriptExecutionDisabled', { value: noJs });
+  // a URL that only adds a #hash to the current page is a same-page jump: no load event, so go through a blank page first
+  if (url.includes('#')) { const blank = once('Page.loadEventFired'); await S('Page.navigate', { url: 'about:blank' }); await blank; }
   const loaded = once('Page.loadEventFired');
   await S('Page.navigate', { url });
   await loaded;
@@ -369,11 +380,9 @@ const TRAIL_WALK = `(async () => {
   if (wide && Math.abs(end.x) > 1) issues.push('last vertical ' + end.x + 'px off the column centre');
   if (wide && Math.abs(end.turn) > 2) issues.push('last turn ' + end.turn + 'px off the midpoint');
   if (Math.abs(end.below - 110) > 1) issues.push('end point ' + end.below + 'px below the sheet (110)');
-  bear.style.pointerEvents = 'auto'; bear.querySelector('img').style.pointerEvents = 'auto';
-  const bb = R(bear), under = document.elementFromPoint(bb.left + bb.width / 2, bb.top + bb.height / 2);
-  end.hidden = !!(under && under.closest('#wildlife'));
-  bear.style.pointerEvents = ''; bear.querySelector('img').style.pointerEvents = '';
-  if (!end.hidden) issues.push('bear not hidden behind the Wildlife picture at the page bottom (' + (under ? under.className : 'nothing') + ')');
+  // hidden = the bear lies wholly inside #wildlife, which stacks above #experience (it is off-screen by now, so no hit test)
+  end.hidden = (() => { const b = bear.getBoundingClientRect(), w = document.getElementById('wildlife').getBoundingClientRect(), z = id => +getComputedStyle(document.getElementById(id)).zIndex || 0; return b.top >= w.top && b.bottom <= w.bottom && b.left >= w.left && b.right <= w.right && z('wildlife') > z('experience'); })();
+  if (!end.hidden) issues.push('bear not hidden behind the Wildlife picture at the page bottom');
   // back above the title: every stamp lifted, every ring dashed again
   scrollTo(0, y0); await frames();
   paws.forEach((p, i) => { if (op(p) > .01) issues.push('paw ' + (i + 1) + ' still shown after scrolling back'); if (rings[i] && rings[i].classList.contains('is-on')) issues.push('ring ' + (i + 1) + ' still solid after scrolling back'); });
@@ -553,9 +562,7 @@ for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['laptop-
 {
   await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false });
   await evaluate(`(async () => { for (let y = 0; y < document.scrollingElement.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } scrollTo(0, document.scrollingElement.scrollHeight); await new Promise(r => setTimeout(r, 1500)); return true; })()`);
-  const e = await evaluate(`(() => { const bear = document.querySelector('.experience__bear'), b = bear.getBoundingClientRect(); bear.style.pointerEvents = 'auto'; bear.firstChild.style.pointerEvents = 'auto';
-    const el = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); bear.style.pointerEvents = ''; bear.firstChild.style.pointerEvents = '';
-    return { hidden: !!(el && el.closest('#wildlife')) }; })()`);
+  const e = await evaluate(`(() => { const bear = document.querySelector('.experience__bear'); return { hidden: (() => { const b = bear.getBoundingClientRect(), w = document.getElementById('wildlife').getBoundingClientRect(), z = id => +getComputedStyle(document.getElementById(id)).zIndex || 0; return b.top >= w.top && b.bottom <= w.bottom && b.left >= w.left && b.right <= w.right && z('wildlife') > z('experience'); })() }; })()`);
   const issues = [];
   if (!e.hidden) issues.push('smoothed bear not hidden behind the Wildlife picture at the page bottom');
   walkRows.push({ name: 'desktop-1440 (smoothed motion)', issues, end: e });
@@ -623,7 +630,8 @@ for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['phone-3
 const s5 = { issues: [], notes: [] };
 const s5bad = m => s5.issues.push(m);
 const settle = ms => sleep(ms);
-const key = async (k, code, vk) => { await S('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code, windowsVirtualKeyCode: vk }); await S('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk }); };
+// Enter needs its character too, or Chrome never turns it into a button press
+const key = async (k, code, vk) => { await S('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code, windowsVirtualKeyCode: vk, ...(k === 'Enter' ? { text: '\r' } : {}) }); await S('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk }); };
 const shotSel = async (file, sel, pad = 0, i = 0) => shot(file, false, await box(sel, i, pad));
 const scrollToSel = async (sel, off = 64) => evaluate(`(async () => { document.documentElement.style.scrollBehavior = 'auto'; const e = document.querySelector('${sel}'); scrollTo(0, e.getBoundingClientRect().top + scrollY - ${off}); await new Promise(r => setTimeout(r, 500)); return scrollY; })()`);
 
@@ -659,7 +667,7 @@ for (const w of [1440, 1100, 900]) {
   await evaluate(loadAll);
   await scrollToSel('.wildlife__pills', 300);
   const pills = await evaluate(`[...document.querySelectorAll('.wildlife__pills li')].map(li => { const r = li.getBoundingClientRect(), rg = document.createRange(), t = li.firstChild; rg.setStart(t, 0); rg.setEnd(t, 1); const c = rg.getBoundingClientRect();
-    return { x: r.left, y: r.top, w: r.width, h: r.height, cx0: c.left, cx1: c.right, text: li.textContent }; })`);
+    return { x: r.left, y: r.top + scrollY, w: r.width, h: r.height, cx0: c.left, cx1: c.right, text: li.textContent }; })`);   // y in page coordinates, like every other clip
   const out = [];
   for (const [i, p] of pills.entries()) {
     // 3px trimmed top and bottom so the forest border (2px + anti-aliasing) never counts as text ink
@@ -757,6 +765,8 @@ for (const [w, touch] of [[1440, false], [1024, true], [390, true]]) {
   await open(`${ORIGIN}/`, { w, h: 900, touch });
   await evaluate(loadAll);
   await scrollToSel('.wildlife__img', 300);
+  // the bear walks down behind the picture as you scroll, so it can sit on this row: hide it and the line, this checks the paper only
+  await evaluate(`document.querySelectorAll('.experience__bear, .experience__line').forEach(e => e.style.visibility = 'hidden'); true`);
   const y = await evaluate(`document.querySelector('.wildlife__img').getBoundingClientRect().top + scrollY`);
   const img = decodePng(await shot(`s5-${w}-seam-row.png`, false, { x: 0, y: y - 6, width: w, height: 12 }));
   const KRAFT = [0xE8, 0xDC, 0xC3], PAGE = [0xF6, 0xF2, 0xEA];
@@ -790,11 +800,12 @@ for (const w of [520, 430, 390, 360, 700]) {
   s5.notes.push(`- ${w}px strips: centre offsets ${r.map(s => s.off).join(' / ')}px; label lines ${r.map(s => s.lines).join('/')}`);
 }
 
-// 13: hero labels: click → the section top lands on scroll-padding-top (±4px)
+// 13: hero labels: click / tap shows that side and the page does NOT scroll (Thomas, after Sprint 5: "clickable, but not scroll")
 for (const [w, touch] of [[1440, false], [390, true]]) {
-  for (const [label, id] of [['.choice--gaming', 'experience'], ['.choice--wildlife', 'wildlife']]) {
+  for (const [label, want] of [['.choice--gaming', 'gam'], ['.choice--wildlife', 'eco']]) {
     await open(`${ORIGIN}/`, { w, h: 900, touch });
     await evaluate(loadAll);
+    await evaluate(`(async () => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); await new Promise(r => setTimeout(r, 200)); return 1; })()`);
     if (touch) await evaluate(`document.querySelector('${label}').click(); true`);
     else {
       const b = await evaluate(`(() => { const r = document.querySelector('${label}').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
@@ -802,11 +813,11 @@ for (const [w, touch] of [[1440, false], [390, true]]) {
       await S('Input.dispatchMouseEvent', { type: 'mousePressed', x: b.x, y: b.y, button: 'left', clickCount: 1 });
       await S('Input.dispatchMouseEvent', { type: 'mouseReleased', x: b.x, y: b.y, button: 'left', clickCount: 1 });
     }
-    await settle(2200);
-    const r = await evaluate(`(() => ({ top: document.getElementById('${id}').getBoundingClientRect().top, pad: parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop), side: document.querySelector('.hero-wrap').dataset.side }))()`);
-    const d = r.top - r.pad;
-    if (Math.abs(d) > 4) s5bad(`${w}px ${label}: #${id} ends ${d.toFixed(1)}px from scroll-padding-top`);
-    s5.notes.push(`- ${w}px ${label} → #${id}: top ${r.top.toFixed(1)}px (scroll-padding-top ${r.pad}px), side set to ${r.side}`);
+    await settle(1500);
+    const r = await evaluate(`({ y: scrollY, side: document.querySelector('.hero-wrap').dataset.side })`);
+    if (r.y !== 0) s5bad(`${w}px ${label}: the page scrolled to ${r.y}px after the click`);
+    if (r.side !== want) s5bad(`${w}px ${label}: side is "${r.side}", expected "${want}"`);
+    s5.notes.push(`- ${w}px ${label}: side ${r.side}, page stays at ${r.y}px`);
   }
 }
 
@@ -819,7 +830,7 @@ for (const [w, touch] of [[1440, false], [390, true]]) {
     const wait = ms => new Promise(r => setTimeout(r, ms));
     document.querySelector('[data-panel="connect"]').click(); await wait(500);
     const c = document.querySelector('.nav__copy'), s = document.querySelector('.nav__copied'); c.click(); await wait(250);
-    let clip = ''; try { clip = await navigator.clipboard.readText(); } catch (e) { clip = 'read failed: ' + e.message; }
+    let clip = ''; try { clip = await Promise.race([navigator.clipboard.readText(), wait(2000).then(() => { throw new Error('timed out'); })]); } catch (e) { clip = 'read failed: ' + e.message; }
     const now = { clip, said: s.textContent, done: c.classList.contains('is-done'), shown: s.classList.contains('is-on') };
     await wait(1600); const later = { said: s.textContent, done: c.classList.contains('is-done'), shown: s.classList.contains('is-on') };
     return { now, later }; })()`);
