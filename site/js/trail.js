@@ -40,7 +40,9 @@
   var bear = document.createElement('div');
   bear.className = 'experience__bear';
   bear.setAttribute('aria-hidden', 'true');
-  bear.innerHTML = '<img src="assets/brand/sticker-bear.webp" width="240" height="238" alt="">';
+  // the nav's sticker gives the right path on every page (the translated pages sit one folder down)
+  var sticker = document.querySelector('.nav__sticker');
+  bear.innerHTML = '<img src="' + (sticker ? sticker.getAttribute('src') : 'assets/brand/sticker-bear.webp') + '" width="240" height="238" alt="">';
   box.appendChild(bear);
 
   var rings = [], total = 0, s0 = 0, y1 = 0, ys = [], K = [], cur = null, goal = 0, raf = 0, wide = true;

@@ -12,7 +12,7 @@ const check = process.argv.includes('--check');
 async function pages(dir) {
   const out = [];
   for (const e of await readdir(dir, { withFileTypes: true })) {
-    if (e.isDirectory() && e.name !== 'partials') out.push(...await pages(join(dir, e.name)));
+    if (e.isDirectory() && !['partials', 'fr', 'es', 'ca'].includes(e.name)) out.push(...await pages(join(dir, e.name)));   // fr/es/ca: written by tools/localize.mjs
     else if (e.isFile() && e.name.endsWith('.html')) out.push(join(dir, e.name));
   }
   return out;

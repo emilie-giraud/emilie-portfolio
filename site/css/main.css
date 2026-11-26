@@ -190,16 +190,19 @@ img { display: block; }
   transform: translateX(3px);   /* on EN until nav.js measures */
   transition: transform .38s var(--ease-v8), width .38s var(--ease-v8);
 }
-.nav__langs button {
-  position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
+.nav__langs a {
+  position: relative; z-index: 1; display: flex; text-decoration: none; align-items: center; justify-content: center;
   width: 38px; height: 30px; padding: 1.5px 0 0; border: 0; border-radius: 999px; background: none; cursor: pointer;
   font: 700 12.5px "Atkinson Hyperlegible", Verdana, sans-serif; line-height: 1; letter-spacing: .03em; color: #6F6B62;
   transition: color .25s ease;
 }
-.nav__langs button::after { content: ""; position: absolute; inset: -7px 0; }   /* 44px tap height, invisible */
-.nav__langs button:not(:disabled):hover { color: var(--forest); }
-.nav__langs button[aria-pressed="true"] { color: var(--paper); }
-.nav__langs button:disabled { cursor: default; }
+.nav__langs a::after { content: ""; position: absolute; inset: -7px 0; }   /* 44px tap height, invisible */
+.nav__langs a:hover { color: var(--forest); }
+.nav__langs a[aria-current="true"] { color: var(--paper); }
+/* the pill under the current language before (or without) nav.js: links are 38px wide in the bar, 54px in the menu */
+.nav__langs:has(a:nth-of-type(2)[aria-current]) .nav__langs-pill { transform: translateX(41px); }
+.nav__langs:has(a:nth-of-type(3)[aria-current]) .nav__langs-pill { transform: translateX(79px); }
+.nav__langs:has(a:nth-of-type(4)[aria-current]) .nav__langs-pill { transform: translateX(117px); }
 
 /* menu button (≤1060px, with JS): a plain round outline button, three bars that turn into an X */
 .nav__menu {
@@ -256,7 +259,7 @@ img { display: block; }
 /* Let's connect sheet: at the left, under the tag; orange hard shadow */
 .nav__sheet--connect { left: max(4vw, 16px); width: 384px; margin-top: 12px; filter: drop-shadow(6px 6px 0 var(--gaming)); }
 .nav__sheet--connect .nav__sheet-paper { clip-path: var(--torn-sheet-connect); }
-.nav__connect-title { margin: 0 0 12px; font: 400 18px/1.15 "Dela Gothic One", Impact, sans-serif; color: var(--forest); white-space: nowrap; }
+.nav__connect-title { margin: 0 0 12px; font: 400 18px/1.15 "Dela Gothic One", Impact, sans-serif; color: var(--forest); text-wrap: balance; }   /* Sprint 8: wraps if a translation is wider than the sheet */
 .nav__connect-text { margin: -4px 0 10px; font: 400 15px/1.5 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
 .nav__linkedin { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 700 15px/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); text-decoration: none; }
 .nav__linkedin svg, .nav__email > svg { width: 20px; height: 20px; flex: none; }
@@ -320,8 +323,11 @@ img { display: block; }
 .nav__row-kicker { display: block; margin-top: 3px; font: 700 12.5px/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; color: #4E5B52; }
 .nav__menu-lang { margin: 22px 0 0; padding-top: 18px; border-top: 3px dashed rgba(30, 58, 47, .35); }
 .nav__langs--menu { display: inline-flex; }
-.nav__langs--menu button { width: 54px; height: 40px; font-size: 14.5px; }
+.nav__langs--menu a { width: 54px; height: 40px; font-size: 14.5px; }
 .nav__langs--menu .nav__langs-pill { width: 54px; }
+.nav__langs--menu:has(a:nth-of-type(2)[aria-current]) .nav__langs-pill { transform: translateX(57px); }
+.nav__langs--menu:has(a:nth-of-type(3)[aria-current]) .nav__langs-pill { transform: translateX(111px); }
+.nav__langs--menu:has(a:nth-of-type(4)[aria-current]) .nav__langs-pill { transform: translateX(165px); }
 
 @media (max-width: 1060px) {
   .js .nav__links, .js .nav__langs--bar { display: none; }
@@ -460,7 +466,7 @@ img { display: block; }
 [data-side] .choice:hover, [data-side] .choice:focus-visible { opacity: 1; }
 .choice__paper {
   display: block; min-height: 56px; padding: 16px 30px 19px;
-  font: 400 var(--lf)/1 "Dela Gothic One", Impact, sans-serif; white-space: nowrap;
+  font: 400 calc(var(--lf) * var(--lk, 1))/1 "Dela Gothic One", Impact, sans-serif; white-space: nowrap;   /* --lk: translated labels (Sprint 8) */
   transition: background-color .2s, color .2s;
 }
 /* the label's inner edge overlaps her fingertip by 3.5% of the figure width,
@@ -531,7 +537,8 @@ img { display: block; }
   filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .38));
   transition: transform .2s ease;
 }
-.term__paper { display: inline-block; padding: .06em .32em .12em; line-height: 1.15; clip-path: var(--torn); }
+.term__paper { display: inline-block; max-width: 100%; white-space: normal;   /* a long term (FR "restauration de l’environnement") may wrap on a phone */
+  padding: .06em .32em .12em; line-height: 1.15; clip-path: var(--torn); }
 .term--skill .term__paper { background: var(--gaming); color: var(--gaming-ink); }
 .term--cause .term__paper { background: var(--wildlife); color: var(--forest); }
 @media (hover: hover) { .term:hover { transform: translateY(-3px); } }
@@ -544,7 +551,7 @@ img { display: block; }
 /* "What I’m good at." is 10.16em wide in Dela, so 9.4% of the column keeps it on one line at every width */
 .help__title {
   margin: 22px 0 0; color: var(--forest); letter-spacing: -.01em; white-space: nowrap;
-  font: 400 clamp(40px, 9vw, 120px)/.95 "Dela Gothic One", Impact, sans-serif; font-size: min(120px, 9.4cqi);
+  font: 400 clamp(40px, 9vw, 120px)/.95 "Dela Gothic One", Impact, sans-serif; font-size: min(120px, calc(9.4cqi * 10.16 / var(--help-em, 10.16)));
 }
 .help__cards {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 2.6vw, 36px);
@@ -570,7 +577,7 @@ img { display: block; }
 .help__skills li {
   display: inline-flex; align-items: center; min-height: 30px; padding: 0 11px 1px;
   background-color: var(--sage); background-image: var(--grain); box-shadow: 2px 2px 0 var(--forest);
-  font: 700 14px/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); white-space: nowrap;
+  font: 700 14px/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); white-space: normal; max-width: 100%;
 }
 @media (max-width: 860px) {
   .help__cards { grid-template-columns: minmax(0, 1fr); }
@@ -620,7 +627,7 @@ img { display: block; }
   padding: 20px 24px 22px; background: var(--gaming); color: var(--gaming-ink); clip-path: var(--torn);
 }
 .experience__strip strong { flex: none; font: 400 clamp(34px, 3.7vw, 54px)/1 "Dela Gothic One", Impact, sans-serif; }   /* never shrinks under the label */
-.experience__strip span { flex: 0 1 auto; min-width: 0; max-width: 17ch; font: 700 clamp(15px, 1.3vw, 18px)/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; text-wrap: balance; }
+.experience__strip span { flex: 0 1 auto; min-width: 0; max-width: 17ch; hyphens: auto; font: 700 clamp(15px, 1.3vw, 18px)/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; text-wrap: balance; }
 
 /* ---------- Experience: the Trail (Sprint 4) ----------
    Kraft sheet (torn top and bottom) holding the title, four legs (a stop + the card she built there, zigzag)
@@ -656,6 +663,7 @@ img { display: block; }
   display: block; margin-top: 6px; color: var(--forest); letter-spacing: -.01em; white-space: nowrap;
   font: 400 clamp(40px, 9vw, 140px)/.95 "Dela Gothic One", Impact, sans-serif; font-size: min(140px, 12.2cqi);
 }
+.experience__title-way { font-size: min(140px, calc(12.2cqi * 8.06 / var(--way-em, 8.06))); }   /* Sprint 8: longer translations shrink to stay on one line */
 .experience__dot, .help__dot, .wildlife__dot {
   position: relative; display: inline-block; width: .2em; height: .2em; margin-left: .06em;
   border-radius: 50%; background: var(--gaming-deep); box-shadow: 3px 3px 0 var(--gaming-ink);
@@ -1078,6 +1086,20 @@ img { display: block; }
   .shore__cta, .shore__cta span { transition: none !important; }
 }
 
+/* ---------- translated pages (Sprint 8): what is sized to the English words, re-sized per language ----------
+   Widths in Dela (em), measured: hero labels (widest) EN 5.31, FR 7.39 "Jeux vidéo ?", CA 6.68 "Videojocs?", ES 5.5 "¿Juegos?";
+   "What I’m good at." 10.16 → ES 11.98, CA 12.5; "along the way." 8.06 → FR 9.72. The labels keep the English width (smaller type). */
+:root:lang(fr) { --lk: .72; --way-em: 9.8; }
+:root:lang(ca) { --lk: .8; --help-em: 12.6; }
+:root:lang(es) { --lk: .96; --help-em: 12.1; }
+/* ES "Creadores movilizados": "movilizados" needs ~5% more than the strip gives at 768–860px */
+:root:lang(es) .experience__strip span { font-size: clamp(14px, 1.2vw, 18px); }
+/* phones: long translated words in the big titles and the section tag (ES "Proyectos destacados", FR "Communication") */
+@media (max-width: 430px) {
+  :root:not(:lang(en)) .work__big { font-size: clamp(30px, 8.4vw, 40px); }
+  :root:not(:lang(en)) .work__tag span { font-size: clamp(22px, 6.4vw, 26px); padding-inline: 22px; white-space: normal; max-width: calc(100vw - 2 * max(4vw, 16px) - 16px); text-wrap: balance; }   /* tilted: keep 16px for the tilt */
+}
+
 /* ---------- phone layout ---------- */
 @media (max-width: 700px) {
   .hero {
@@ -1104,7 +1126,7 @@ img { display: block; }
 /* ---------- reduced motion: no parallax, no animated transitions ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hero-wrap { --pa: 0 !important; }
-  .nav, .nav__sheet, .nav__sheet *, .nav__langs-pill, .nav__langs button, .nav__menu-bars, .nav__menu-bars::before, .nav__menu-bars::after, .nav__chevron,
+  .nav, .nav__sheet, .nav__sheet *, .nav__langs-pill, .nav__langs a, .nav__menu-bars, .nav__menu-bars::before, .nav__menu-bars::after, .nav__chevron,
   .nav__sticker, .nav__cta, .nav__cta-paper, .term, .hero__hello, .hero, .world__wash, .choice, .js .hero-wrap[data-mode="sheet"] .story, .hero-wrap[data-mode="below"] .story__paper,
   .experience__paw, .experience__ring, .experience__cta, .experience__cta svg,
   .work__cta, .work__cta span, .work__cta svg { transition: none !important; }

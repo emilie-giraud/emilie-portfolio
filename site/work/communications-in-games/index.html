@@ -8,6 +8,8 @@
 <meta name="description" content="Across PlayStation, Gameloft and Scopely, I set communications and community strategies, helped teams coordinate game launches across markets, and built ways for players to take part and shape what came next.">
 <meta name="theme-color" content="#F6F2EA">
 <link rel="icon" type="image/png" sizes="64x64" href="../../assets/brand/favicon-kangaroo.png">
+<!-- this page in each language (Sprint 8; tools/localize.mjs points these from each version) -->
+<link rel="alternate" hreflang="en" href="./"><link rel="alternate" hreflang="fr" href="fr/"><link rel="alternate" hreflang="es" href="es/"><link rel="alternate" hreflang="ca" href="ca/"><link rel="alternate" hreflang="x-default" href="./">
 <script>document.documentElement.className = 'js';</script>
 <link rel="preload" href="../../fonts/dela-gothic-one-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +41,7 @@
         <h4 class="nav__connect-title">Got something good in mind?</h4>
         <p class="nav__connect-text">If you’re working on something that brings people together or does some good for the planet, let’s talk about it!</p>
         <a class="nav__linkedin" href="https://www.linkedin.com/in/egiraud/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#1E3A2F"/><path d="M7 10v7M7 7v.01M11 17v-7m0 3.2c0-2 1.2-3.3 2.9-3.3S16.5 11 16.5 13v4" stroke="#F7F1E3" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>Find me on LinkedIn ↗</a>
-        <div class="nav__email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E3A2F" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><span class="nav__email-address">emilie.giraud.ww@gmail.com</span><button class="nav__copy" type="button" aria-label="Copy email address" title="Copy email address"><svg class="nav__copy-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="nav__copy-ok" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span class="nav__copied" role="status"></span></div>
+        <div class="nav__email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E3A2F" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><span class="nav__email-address">emilie.giraud.ww@gmail.com</span><button class="nav__copy" type="button" aria-label="Copy email address" title="Copy email address"><svg class="nav__copy-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="nav__copy-ok" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span class="nav__copied" role="status" data-copied="Copied" data-selected="Selected"></span></div>
       </div>
     </div>
     <ul class="nav__links">
@@ -60,9 +62,9 @@
         </div>
       </li>
     </ul>
-    <!-- Languages as on her current site. English only for now: FR / ES / CA switch on once every line is translated
-         (Thomas, 26 Nov, reconfirmed for Sprint 5). NEEDS EMILIE APPROVAL: the "coming soon" tooltips -->
-    <div class="nav__langs nav__langs--bar" role="group" aria-label="Website language"><span class="nav__langs-pill" aria-hidden="true"></span><button type="button" lang="en" aria-pressed="true" aria-label="English">EN</button><button type="button" lang="fr" aria-pressed="false" aria-label="Français" title="Français: coming soon" disabled>FR</button><button type="button" lang="es" aria-pressed="false" aria-label="Español" title="Español: coming soon" disabled>ES</button><button type="button" lang="ca" aria-pressed="false" aria-label="Català" title="Català: coming soon" disabled>CA</button></div>
+    <!-- Languages as on her current site (Sprint 8): links to this page in each language, the current one aria-current. The FR / ES / CA
+         pages are written by tools/localize.mjs from i18n/<lang>.json (her own translations where her site has them) -->
+    <div class="nav__langs nav__langs--bar" role="group" aria-label="Website language"><span class="nav__langs-pill" aria-hidden="true"></span><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="fr/" lang="fr" hreflang="fr" aria-label="Français">FR</a><a href="es/" lang="es" hreflang="es" aria-label="Español">ES</a><a href="ca/" lang="ca" hreflang="ca" aria-label="Català">CA</a></div>
     <button class="nav__menu" type="button" data-panel="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span class="nav__menu-bars" aria-hidden="true"></span></button>
     <!-- NEEDS EMILIE APPROVAL: "Language" -->
     <div class="nav__sheet nav__sheet--menu" id="nav-menu" role="region" aria-label="Menu">
@@ -76,7 +78,7 @@
         </ul>
         <div class="nav__menu-lang">
           <p class="nav__menu-head">Language</p>
-          <div class="nav__langs nav__langs--menu" role="group" aria-label="Website language"><span class="nav__langs-pill" aria-hidden="true"></span><button type="button" lang="en" aria-pressed="true" aria-label="English">EN</button><button type="button" lang="fr" aria-pressed="false" aria-label="Français" title="Français: coming soon" disabled>FR</button><button type="button" lang="es" aria-pressed="false" aria-label="Español" title="Español: coming soon" disabled>ES</button><button type="button" lang="ca" aria-pressed="false" aria-label="Català" title="Català: coming soon" disabled>CA</button></div>
+          <div class="nav__langs nav__langs--menu" role="group" aria-label="Website language"><span class="nav__langs-pill" aria-hidden="true"></span><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="fr/" lang="fr" hreflang="fr" aria-label="Français">FR</a><a href="es/" lang="es" hreflang="es" aria-label="Español">ES</a><a href="ca/" lang="ca" hreflang="ca" aria-label="Català">CA</a></div>
         </div>
       </div>
     </div>
@@ -138,7 +140,7 @@
                 <div class="case-card games-details" style="--torn: var(--torn-case-card-2)">
                   <p>When the Teenage Mutant Ninja Turtles came to <em>Stumble Guys</em> through a partnership with Paramount, players got new characters and a new level called Turtle Tumble.</p>
                   <p>At Scopely, my team and I built the launch campaign across social media and our community channels. We worked with content creators and influencers to show players what was new, sent a newsletter for the release and organised giveaways so players could join in.</p>
-                  <iframe class="games-video" src="https://www.youtube-nocookie.com/embed/Ixesz3taTr0" title="Stumble Guys × Teenage Mutant Ninja Turtles official trailer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  <iframe class="games-video" src="https://www.youtube-nocookie.com/embed/Ixesz3taTr0" title="Watch the official trailer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                   <ul class="case-src"><li><a href="https://www.youtube.com/watch?v=Ixesz3taTr0" target="_blank" rel="noopener">Watch the official trailer</a></li><li><a href="https://www.scopely.com/en/news/cowabunga-teenage-mutant-ninja-turtles-join-forces-with-stumble-guys" target="_blank" rel="noopener">Read Scopely’s announcement</a></li></ul>
                 </div>
               </details>
@@ -161,7 +163,7 @@
                 <div class="case-card games-details" style="--torn: var(--torn-case-card-3)">
                   <p>At PlayStation, I led community engagement for France and supported communications for the worldwide launch of <em>Destiny</em>.</p>
                   <p>To engage players on our French community channels, we created how-to content and organised competitions and tournaments that gave players ways to take part.</p>
-                  <iframe class="games-video" src="https://www.youtube-nocookie.com/embed/pp3-3oXiZyU" title="Destiny launch trailer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  <iframe class="games-video" src="https://www.youtube-nocookie.com/embed/pp3-3oXiZyU" title="Destiny trailer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                   <ul class="case-src"><li><a href="https://www.youtube.com/watch?v=pp3-3oXiZyU" target="_blank" rel="noopener">Watch on YouTube</a></li><li><a href="https://blog.playstation.com/2014/09/07/the-drop-new-playstation-games-for-992014/" target="_blank" rel="noopener">PlayStation.Blog</a></li></ul>
                 </div>
               </details>
@@ -213,7 +215,7 @@
                   <p>The goal of the Workshop was to give players a new way to spend time in <em>Stumble Guys</em> by building their own maps.</p>
                   <p>I led the team supporting the launch. We gathered feedback from players, worked with Product to get it in front of the right people, and invited content creators to try the feature before release and tell us what worked and what needed attention. My role was to bring those perspectives together, help the teams agree on what to act on, and give my team the support it needed to run the launch campaign.</p>
                   <p>The release was a success for player engagement and retention.</p>
-                  <iframe class="games-video" src="https://www.youtube-nocookie.com/embed/H-QvE6oMU20?start=2" title="Stumble Guys Workshop video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  <iframe class="games-video" src="https://www.youtube-nocookie.com/embed/H-QvE6oMU20?start=2" title="Watch the Workshop video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                   <ul class="case-src"><li><a href="https://www.youtube.com/watch?v=H-QvE6oMU20&amp;t=2s" target="_blank" rel="noopener">Watch the Workshop video</a></li></ul>
                 </div>
               </details>

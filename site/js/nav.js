@@ -3,7 +3,7 @@
      closed by the same button, Esc (focus back on the button), a click outside, or following a link inside.
    - Let's connect is a link to its sheet in the HTML (the no-JS fallback, CSS :target); here it becomes the sheet's button.
    - Copy: the email goes to the clipboard ("Copied"); if that's refused, the address is selected instead ("Selected").
-   - Language group: the forest pill slides to the pressed language (FR / ES / CA stay disabled until translated).
+   - Language group: links to this page in each language (Sprint 8); the forest pill sits under the current one.
    - Current section: the link whose section top is above 35% of the window gets aria-current. On a case page (Sprint 7) there are
      no sections: 'Selected work' is marked current in the HTML, and the work card and menu row of this page get aria-current=page.
    - Partially sticky bar: hides while scrolling down, back on any scroll up, near the top, on focus; stays while a panel is open.
@@ -75,28 +75,22 @@
       sel.addRange(r);
     }
     copy.classList.toggle('is-done', ok);
-    said.textContent = ok ? 'Copied' : 'Selected';
+    said.textContent = ok ? said.dataset.copied : said.dataset.selected;   // the words are in the HTML (translated pages)
     said.classList.add('is-on');
     clearTimeout(timer);
     timer = setTimeout(() => { copy.classList.remove('is-done'); said.classList.remove('is-on'); said.textContent = ''; }, 1600);
   });
 
-  /* ---------- languages: the pill slides to the pressed button ---------- */
+  /* ---------- languages: the pill sits under the current language's link ---------- */
   const groups = [...nav.querySelectorAll('.nav__langs')];
   function slide() {
     groups.forEach(g => {
-      const b = g.querySelector('[aria-pressed="true"]'), pill = g.querySelector('.nav__langs-pill');
+      const b = g.querySelector('[aria-current="true"]'), pill = g.querySelector('.nav__langs-pill');
       if (!b || !pill || !b.offsetWidth) return;
       pill.style.width = b.offsetWidth + 'px';
       pill.style.transform = 'translateX(' + b.offsetLeft + 'px)';
     });
   }
-  nav.addEventListener('click', e => {
-    const l = e.target.closest('.nav__langs button');
-    if (!l || l.disabled) return;
-    nav.querySelectorAll('.nav__langs button').forEach(x => x.setAttribute('aria-pressed', String(x.lang === l.lang)));
-    slide();
-  });
   // the menu group is only measurable once displayed
   new ResizeObserver(slide).observe(nav);
   groups.forEach(g => new ResizeObserver(slide).observe(g));

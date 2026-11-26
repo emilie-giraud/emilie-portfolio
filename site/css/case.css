@@ -310,6 +310,13 @@ h2.wildlife__label, h2.experience__label { font-size: inherit; font-weight: 400;
 @media (max-width: 560px) {
   .case-head .games-title { font-size: clamp(34px, 10.5vw, 44px); }
   .games-title > span { white-space: normal; }
+  .case-head .games-title:not(:lang(en)) { font-size: clamp(28px, 8.4vw, 40px); }   /* Sprint 8: "Communication", "Comunicación" fit a phone */
+}
+/* Sprint 8: her translated title is 50–60% longer than "Comms & community" (FR 19.1em, ES 17.2em, CA 15.0em in Dela vs 12.2em):
+   kept on two lines it would shrink to ~35px, so it wraps naturally (balanced), a little smaller than the English one */
+@media (min-width: 561px) {
+  .case-head .games-title:not(:lang(en)) { font-size: clamp(34px, 3.7vw, 54px); }
+  .games-title:not(:lang(en)) > span { display: inline; white-space: normal; }
 }
 /* the four group bands: torn top and bottom, each 18px over the one above */
 .games-bands { padding-bottom: 20px; }
