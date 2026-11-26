@@ -348,6 +348,50 @@ img { display: block; }
 .term--cause .term__paper { background: var(--wildlife); color: var(--forest); }
 @media (hover: hover) { .term:hover { transform: translateY(-3px); } }
 
+/* ---------- How I can help (Sprint 5, content.md "Expertise"): head as the Trail's, three torn paper cards ----------
+   Each card spans four subgrid rows (word tag / title / text / skills), so the dashed rules line up across the cards. */
+.help { padding: clamp(40px, 4.4vw, 64px) 0 clamp(48px, 5vw, 76px); }
+.help__wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px); }
+.help__head { container-type: inline-size; }
+/* "What I’m good at." is 10.16em wide in Dela, so 9.4% of the column keeps it on one line at every width */
+.help__title {
+  margin: 22px 0 0; color: var(--forest); letter-spacing: -.01em; white-space: nowrap;
+  font: 400 clamp(40px, 9vw, 120px)/.95 "Dela Gothic One", Impact, sans-serif; font-size: min(120px, 9.4cqi);
+}
+.help__cards {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 2.6vw, 36px);
+  margin: clamp(56px, 6vw, 80px) 0 0; padding: 0; list-style: none;
+}
+.help__card { --shadow: var(--gaming); display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; filter: drop-shadow(6px 6px 0 var(--shadow)); }
+.help__card--forest { --shadow: var(--forest); }
+.help__card-paper {
+  grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; row-gap: 0; align-content: start;
+  padding: 30px 30px 34px; background-color: var(--paper); background-image: var(--grain); clip-path: var(--torn);
+}
+/* word tag: the Purpose banner's key-term tag, opened up */
+.help__word { justify-self: start; align-self: start; margin: 0; filter: drop-shadow(3px 3px 0 var(--gaming-ink)); }
+.help__word span {
+  display: block; padding: 5px 12px 7px; background: var(--gaming); color: var(--gaming-ink);
+  font: 700 20px/1.15 "Atkinson Hyperlegible", Verdana, sans-serif; clip-path: var(--torn);
+}
+.help__card-title { margin: 20px 0 12px; font: 400 clamp(22px, 2vw, 27px)/1.14 "Dela Gothic One", Impact, sans-serif; color: var(--forest); text-wrap: balance; }
+.help__text { margin: 0 0 24px; font: 400 17px/1.65 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
+/* skills: short sage tabs (one idea each) wrapping under a dashed rule */
+.help__skills { position: relative; align-self: start; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 10px 8px; margin: 0; padding: 22px 0 0; list-style: none; }
+.help__skills::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 3px dashed rgba(30, 58, 47, .35); }
+.help__skills li {
+  display: inline-flex; align-items: center; min-height: 30px; padding: 0 11px 1px;
+  background-color: var(--sage); background-image: var(--grain); box-shadow: 2px 2px 0 var(--forest);
+  font: 700 14px/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); white-space: nowrap;
+}
+@media (max-width: 860px) {
+  .help__cards { grid-template-columns: minmax(0, 1fr); }
+  .help__card + .help__card { margin-top: 32px; }
+}
+@media (max-width: 700px) {
+  .help__card-paper { padding: 24px 22px 28px; }
+}
+
 /* ---------- Experience: café picture with the "Gaming" tag, number strips on its bottom edge ---------- */
 /* #experience (1) sits under #wildlife (2), so the Trail's line and the bear slip under the Wildlife picture */
 .experience { position: relative; z-index: 1; }
@@ -411,8 +455,9 @@ img { display: block; }
 /* title block: label, then content.md's H2 in two sizes; its full stop is the trail's first marker */
 .experience__head { position: relative; z-index: 2; }
 .experience__head { container-type: inline-size; }
-.experience__label { display: inline-block; margin: 0; transform: rotate(-2deg); filter: drop-shadow(3px 3px 0 var(--gaming-ink)); }
-.experience__label span {
+/* the kicker tag and the title dot are shared by the Trail, How I can help and (in green) Wildlife */
+.experience__label, .help__label { display: inline-block; margin: 0; transform: rotate(-2deg); filter: drop-shadow(3px 3px 0 var(--gaming-ink)); }
+.experience__label span, .help__label span {
   display: block; padding: 7px 14px 8px; background: var(--gaming); color: var(--gaming-ink);
   font: 700 16px/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; clip-path: var(--torn);
 }
@@ -423,7 +468,7 @@ img { display: block; }
   display: block; margin-top: 6px; color: var(--forest); letter-spacing: -.01em; white-space: nowrap;
   font: 400 clamp(40px, 9vw, 140px)/.95 "Dela Gothic One", Impact, sans-serif; font-size: min(140px, 12.2cqi);
 }
-.experience__dot {
+.experience__dot, .help__dot {
   position: relative; display: inline-block; width: .2em; height: .2em; margin-left: .06em;
   border-radius: 50%; background: var(--gaming-deep); box-shadow: 3px 3px 0 var(--gaming-ink);
 }
