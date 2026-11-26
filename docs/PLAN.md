@@ -575,3 +575,40 @@ Built as planned (S5.1–S5.11) with Thomas's three answers: FR/ES/CA disabled, 
 - **Hero labels no longer scroll (Thomas, 26 Nov):** "Gaming?" / "Wildlife?" stay clickable but don't scroll to their section any more; `hero.js` is back to its pre-Sprint-5 behaviour (a click shows that side; a tap or keyboard press toggles it). Check 13 now confirms the side shows and the page stays at the top.
 - **Pass harness:** every Chrome call in `tools/shoot.mjs` now gives up after 60s (and the clipboard read after 2s), after a pass stalled overnight waiting on an unanswered call.
 - **Pass 1 (26 Nov), after fixing the harness:** no problems in any state. The harness fixes: a `#hash` URL on the same page no longer waits forever for a load event; Enter is sent with its character; the per-pill 4x crops use page coordinates; the seam row hides the bear and line (the bear walks behind the picture there by design); "bear hidden at the page bottom" checks it lies inside #wildlife, which stacks above #experience, instead of a hit test off-screen. The v8 comparison differs only where expected: scroll offset of the Wildlife shots, the shorter phone hero under the menu, and the mock's menu button shot under hover.
+
+
+# Sprint 6 — v9: Wildlife photos, Selected work, the shore, hero swipe
+
+Spec: `docs/SPRINT_6_SPEC.md` (S6.1–S6.9). Why: `docs/CHANGES-v9.md`. Mock: `reference/prototype-v9/` (its CSS under the "v9" comments). The mock's `#help` / `#gaming` are the build's `#what-i-do` / `#experience`; new ids `#work` and `#ft-c`.
+
+**Thomas's answers, 26 Nov:** (Q1) the wildlife photos come from the `image_old/` originals; (Q2) "Selected work ▾" keeps only opening its panel, and turns bold while `#work` is on screen; (Q3) the page bottom is one shared copy for every page; (Q4) keep the simple SVG turtle for now.
+
+## S6-1. Steps (one commit each)
+1. **S6.1** Wildlife cards: `eg-wallaby` (the mock's crop, y 215→1160 of the 630×1400 original, `50% 6%`) and `eg-cram-turtle` (`50% 50%`) fill the 4:3 picture area; the CRAM credit label on the turtle photo. The two Midjourney illustrations are deleted (nothing else used them).
+2. **S6.2** `#wildlife` body bottom padding `clamp(40px,4vw,60px)`.
+3. **S6.3** `section.work#work`: title + three `article.work__band` (beach, sea, night). Torn shapes read from the mock's rendered DOM (`--torn-band-*`, `--torn-sw-cta-*`, `--torn-call`).
+4. **S6.4** The shore, `footer.shore#ft-c`, in `site/partials/shore.html`, copied into pages by `tools/sync_partials.mjs`; `js/shore.js` for the turtle. Torn top `--torn-shore`.
+5. **S6.5** `hero.js`: seam drag, `setSide(s, force)`, `.hero__swipe` hint, the new phone prompt.
+6. **S6.6 + S6.9** Copy flags in `../content.md` ("TO CONFIRM WITH EMILIE"); new terms in `CONTEXT.md`.
+7. **S6.7 + S6.8** `tools/s6.mjs`: the 13 checks and the shots, run by `tools/shoot.mjs`.
+
+## S6-2. Decisions and small deviations
+- **Case-page addresses:** the band CTAs use the nav's planned addresses (approved in Sprint 5: `work/sea-turtle-on-the-beach/`, `work/back-to-the-sea/`, `work/communications-in-games/`), not the mock's `/work/sea-turtles/`. Check 3 compares each CTA with the nav's link. Real `href`s, so no `data-href`.
+- **Game night polaroids** (replaced by torn tiles in the follow-up): the mock's cluster kept the shared height and the `1/.95` ratio set its width; the build matched it pixel for pixel.
+- **Shared page bottom (Q3):** a marker pair `<!-- partial:shore -->…<!-- /partial:shore -->` in each page; `node tools/sync_partials.mjs` copies the partial in, `--check` lists stale pages (check 8 runs it). The partial has no relative paths (only LinkedIn, mailto and inline SVG), so it works at any folder depth; each page loads `js/shore.js` itself.
+- **Turtle path breakpoint:** the mock picks the phone path when the *beach* is narrower than 860px (so 861–935px windows got the phone path on a two-column layout). The build uses the CSS breakpoint `(max-width: 860px)`, as the spec says.
+- **Turtle at the very end:** the mock measures the direction from `l` to `l + 2`, which is zero at the path end, so its turtle turns sideways (90°) there. The build uses the last 2px instead, so it keeps facing the sea.
+- **Reduced motion in the mock:** its `.sea svg { animation: none }` loses to `.ft-c .sea svg`, so the mock's waves keep drifting. The build stops them (spec), which is the only difference in the shore shots.
+- **Hero drag:** drags may start on a label (the mock ignores those); the label's click is then swallowed. After a mouse drag, hover leaves the seam alone until the mouse moves on 60px, and a drag that ends outside the hero keeps its side (otherwise hovering would undo the drag at once). `user-select: none` and no image dragging on the hero, or a mouse drag starts a native image drag.
+- **Swipe hint on narrow phones:** at ≤400px the two labels leave less room than the pill needs (it touched "Gaming?" by 2px at 360px and 17px at 320px), so there it sits 10px above the labels, over her waist, instead of at the bottom centre.
+- **No JS:** the crawl layer and the hint are hidden; the shore's copy and buttons, the bands and the photos are all plain HTML.
+
+## S6-3. Verification
+`node tools/shoot.mjs sprint-6/pass-1 --shots` runs every earlier check, the 13 Sprint 6 checks, and writes `reference/screenshots/v9-*.png`. Between steps: `--s6` (only the Sprint 6 checks), `--peek` (draft shots next to the mock's, `mock9-*.png`), `--probe=<width> "<js>" "<js for the mock>"` (compare computed values), `SITE=<folder>` (test a snapshot of one commit while `site/` keeps changing).
+
+## Sprint 6 follow-up (two design changes, `docs/SPRINT_6_FOLLOWUP_PROMPT.md`)
+- **Handoff:** the v9 mock's latest `index.html` (`.sw-tag`, `.tiles3`) and the follow-up prompt, committed on their own. `SPRINT_6_SPEC.md` and `CHANGES-v9.md` in the repo are still the first Sprint 6 versions: the updated ones were lost (Claude reset them by mistake) and weren't saved again. The mock page was restored byte for byte from the v9 artifact's latest version; its pictures were already identical.
+- **Torn tiles:** game night's polaroids replaced by a two-column grid: the creator programme full width (16:9), Destiny and TMNT below (4:3), torn on every edge, hard brown shadow, captions as paper labels. Check 5 also requires that no tile overlaps another.
+- **Section tag:** the "Selected work." title replaced by a torn forest tag on the beach band's top edge; Wildlife bottom padding `clamp(72px,7vw,104px)`, beach band top padding `clamp(110px,10vw,150px)`. Check 2: the tag is #work's only h2 and overlaps the band's edge.
+- **Torn shapes:** the new tag shifts the mock's seeded random shapes, so every torn shape in `#work` was re-read from the mock.
+- **Pass 1 (26 Nov), `node tools/shoot.mjs sprint-6/pass-1 --shots`:** no problems in any state (earlier sprints, nav, Sprint 5, the 13 Sprint 6 checks). Shots in `reference/screenshots/v9-*.png`. Against the mock: the bands at 1440 are identical; the Wildlife → Selected work transition differs by 0.6% (1440) and 1.0% (390), game night by 0.0% (1440), 0.2% (1000) and 2.6% (390, sub-pixel offsets of the tears). The shore differs only where the mock's waves keep drifting under reduced motion (a mock bug). The phone hero is shorter than the mock's (Sprint 5 change).
