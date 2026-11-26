@@ -9,13 +9,18 @@ import { inflateSync } from 'node:zlib';
 import { join, extname, resolve, isAbsolute } from 'node:path';
 import { runS6, shootS6 } from './s6.mjs';
 import { runS7, shootS7 } from './s7.mjs';
+import { runS8, shootS8 } from './s8.mjs';
 import { tmpdir } from 'node:os';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const SPRINT = process.argv[2] || 'sprint-1/pass-1';
+// HOME_PAGE=fr/ (es/, ca/): run the homepage checks on a translated homepage (Sprint 8 size review); the mock comparisons stay English
+const HOME_PAGE = process.env.HOME_PAGE || '';
 // --s6: only the Sprint 6 checks (quick, between steps); --shots: also write the S6.8 shots to reference/screenshots/v9-*.png
 // --s7: only the Sprint 7 checks (the case pages); --s7-shots: also the S7.9 shots (build + prototype) into the pass folder
 const S7_ONLY = process.argv.includes('--s7') || process.argv.includes('--s7-shots'), S7_SHOTS = process.argv.includes('--s7-shots');
+// --s8: the Sprint 8 size review (every page in every language); --s8-shots: also full-page shots per language
+const S8_ONLY = process.argv.includes('--s8') || process.argv.includes('--s8-shots'), S8_SHOTS = process.argv.includes('--s8-shots');
 const S6_ONLY = process.argv.includes('--s6'), S6_PEEK = process.argv.includes('--peek'), S6_SHOTS = process.argv.includes('--shots') || S6_PEEK;   // --peek: the S6.8 shots into the pass folder (drafts)
 const OUT = join(ROOT, 'screenshots', SPRINT);
 // SITE=<folder>: test a snapshot of site/ (e.g. one commit, via git archive) while site/ keeps changing
@@ -423,9 +428,21 @@ const stampRows = [];
 /* ---------- run ---------- */
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
-const H6 = { open, evaluate, shot, S, ORIGIN, sleep, SITE };
+const H6 = { open, evaluate, shot, S, ORIGIN, sleep, SITE, HOME_PAGE };
 const s7report = (r, files) => ['## Sprint 7 (the three case pages)', '', r.issues.length ? '**Problems:** ' + r.issues.length : '**No problems.**', '', ...r.issues.map(i => '- ' + i), '', '### Checks (S7.8)', '', ...r.notes, '',
   ...(files.length ? ['Shots (S7.9, build and prototype side by side): ' + files.map(f => '`' + f.split(/[\\/]/).pop() + '`').join(', '), ''] : [])].join('\n');
+if (S8_ONLY) {
+  await mkdir(OUT, { recursive: true });
+  const r = await runS8(H6), files = S8_SHOTS ? await shootS8(H6, OUT) : [];
+  const md = [`# Sprint 8 size review — ${SPRINT}`, '', `Generated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} by \`node tools/shoot.mjs ${SPRINT} --s8\`.`, '',
+    r.issues.length ? `**Problems:** ${r.issues.length}` : '**No problems.**', '', ...r.issues.map(i => '- ' + i), '', '### Checks', '', ...r.notes, '',
+    '| Language | Page | Problems |', '|---|---|---|', ...r.table.map(x => `| ${x.l} | ${x.key} | ${x.n} |`), '',
+    ...(files.length ? ['Shots: ' + files.map(f => '`' + f.split(/[\\/]/).pop() + '`').join(', ')] : [])].join('\n');
+  await writeFile(join(OUT, 'REPORT.md'), md); console.log(md);
+  ws.close(); chrome.kill(); server.close(); await sleep(300);
+  await rm(profile, { recursive: true, force: true }).catch(() => {});
+  process.exit(r.issues.length ? 1 : 0);
+}
 if (S7_ONLY) {
   await mkdir(OUT, { recursive: true });
   const r = await runS7(H6), files = S7_SHOTS ? await shootS7(H6, OUT) : [];
@@ -445,7 +462,7 @@ const s6report = (r, files) => ['## Sprint 6 (Wildlife photos, Selected work, th
 const PROBE = process.argv.find(a => a.startsWith('--probe='));
 if (PROBE) {
   const w = +PROBE.split('=')[1], [jb, jm] = process.argv.slice(process.argv.indexOf(PROBE) + 1);
-  for (const [who, url, js] of [['build', `${ORIGIN}/`, jb], ['mock', `${ORIGIN}/mock9/`, jm || jb]]) {
+  for (const [who, url, js] of [['build', `${ORIGIN}/${HOME_PAGE}`, jb], ['mock', `${ORIGIN}/mock9/`, jm || jb]]) {
     await open(url, { w, h: 900, touch: w <= 700 });
     console.log(who, JSON.stringify(await evaluate(js), null, 1));
   }
@@ -463,7 +480,7 @@ const rows = [];
 const record = async (name, state) => { const r = await evaluate(CHECKS); rows.push({ name, state, ...r }); return r; };
 
 for (const [name, w, h, touch] of VIEWPORTS) {
-  await open(`${ORIGIN}/`, { w, h, touch });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h, touch });
   await shot(`${name}-1-neutral.png`); await record(name, 'neutral');
   expRows.push({ name, ...(await evaluate(EXP_CHECKS)) });
   for (const [i, s, label] of [[2, 'gaming', '.choice--gaming'], [3, 'wildlife', '.choice--wildlife']]) {
@@ -483,17 +500,17 @@ for (const [name, w, h, touch] of VIEWPORTS) {
 }
 
 // extra states
-await open(`${ORIGIN}/`, { w: 390, h: 844, touch: true });
+await open(`${ORIGIN}/${HOME_PAGE}`, { w: 390, h: 844, touch: true });
 await evaluate(`document.querySelector('.nav__menu').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })); true`); await sleep(200);   // a tap, not a keyboard press
 await shot('extra-phone-390-menu-open.png');
-await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false, calm: true });
+await open(`${ORIGIN}/${HOME_PAGE}`, { w: 1440, h: 900, touch: false, calm: true });
 { const b = await heroBox(); await mouse(1440 * .12, b.top + b.h * .35); await sleep(600); }
 await shot('extra-desktop-1440-reduced-motion-gaming.png'); await record('desktop-1440x900 reduced motion', 'gaming');
-await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false, noJs: true });
+await open(`${ORIGIN}/${HOME_PAGE}`, { w: 1440, h: 900, touch: false, noJs: true });
 await shot('extra-desktop-1440-no-js.png', true);
-await open(`${ORIGIN}/`, { w: 390, h: 844, touch: true, noJs: true });
+await open(`${ORIGIN}/${HOME_PAGE}`, { w: 390, h: 844, touch: true, noJs: true });
 await shot('extra-phone-390-no-js.png', true);
-await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false });
+await open(`${ORIGIN}/${HOME_PAGE}`, { w: 1440, h: 900, touch: false });
 await evaluate(`document.querySelector('.choice--gaming').focus(); true`);
 await S('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: String.fromCharCode(13) });
 await S('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
@@ -504,7 +521,7 @@ await shot('extra-desktop-1440-keyboard-gaming.png'); await record('desktop-1440
 const navRows = [], navIssues = [];
 for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['phone-390', 390, 844, true]]) {
   const ink = {};
-  for (const [who, url] of [['mock', `${ORIGIN}/mock8/`], ['build', `${ORIGIN}/`]]) {   // Sprint 5: the v8 nav
+  for (const [who, url] of [['mock', `${ORIGIN}/mock8/`], ['build', `${ORIGIN}/${HOME_PAGE}`]]) {   // Sprint 5: the v8 nav
     await open(url, { w, h, touch, dpr: 2 });
     if (who === 'mock') await evaluate(`document.querySelector('.tm-toggle')?.style.setProperty('display', 'none'); true`);
     const png = await shot(who === 'mock' ? `mock-${name}-nav-2x.png` : `extra-${name}-nav-2x.png`, false, { x: 0, y: 0, width: w, height: 64 });
@@ -518,14 +535,14 @@ for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['phone-3
     if (!m) navIssues.push(`${name} nav ${n}: not found in the mock`);
     else if (n === 'tag' ? Math.abs((b[0] + b[1]) / 2 - (m[0] + m[1]) / 2) > 1 : Math.abs(b[0] - m[0]) > 1 || Math.abs(b[1] - m[1]) > 1) navIssues.push(`${name} nav ${n}: ink ${f(b)} vs mock ${f(m)}`);
   }
-  await open(`${ORIGIN}/`, { w, h, touch });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h, touch });
   const p = await evaluate(`(() => { const r = document.querySelector('#purpose').getBoundingClientRect(); return { y: r.top + scrollY - 30, h: r.height + 60 }; })()`);
   await shot(`extra-${name}-purpose.png`, false, { x: 0, y: p.y, width: w, height: p.h });
 }
 // keyboard: Tab order through the nav and the hero
 const tabOrder = {};
 for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['phone-390', 390, 844, true]]) {
-  await open(`${ORIGIN}/`, { w, h, touch });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h, touch });
   const seen = [];
   for (let i = 0; i < 12; i++) {
     await S('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
@@ -557,7 +574,7 @@ for (const [name, w, h, touch] of [['mock-desktop-1440x900', 1440, 900, false], 
 // sprint 4: the Trail, build next to the v7 mock (compare with reference/screenshots/trail-*.png).
 // Reduced motion so the bear sits exactly where the scroll puts it (no smoothing lag in a still shot).
 const SEL = {
-  build: { url: `${ORIGIN}/`, head: '.experience__head', leg: '.experience__leg', end: '.experience__end', stop: '.experience__stop', card: '.experience__work', foot: '.experience__work-foot', sheet: '.experience__sheet', rails: '.experience__roles' },
+  build: { url: `${ORIGIN}/${HOME_PAGE}`, head: '.experience__head', leg: '.experience__leg', end: '.experience__end', stop: '.experience__stop', card: '.experience__work', foot: '.experience__work-foot', sheet: '.experience__sheet', rails: '.experience__roles' },
   mock: { url: `${ORIGIN}/mock7/`, head: '.v7 .head', leg: '.v7 .leg', end: '.v7 .end', stop: '.v7 .stop', card: '.v7 .gcard', foot: '.v7 .foot', sheet: '.v7 .tl', rails: '.v7 .steps' },
 };
 const loadAll = `(async () => { for (const i of document.querySelectorAll('img')) { i.loading = 'eager'; if (!i.complete) await new Promise(r => { i.onload = i.onerror = r; }); } return true; })()`;
@@ -594,20 +611,20 @@ for (const who of ['build', 'mock']) {
   await evaluate(loadAll);
   for (let i = 0; i < 2; i++) await shot(`${pre}-trail-card-foot-390-${i + 1}-2x.png`, false, await box(s.foot, i, 0));
 }
-await open(`${ORIGIN}/`, { w: 390, h: 844, touch: true });
+await open(`${ORIGIN}/${HOME_PAGE}`, { w: 390, h: 844, touch: true });
 await shot('extra-hero-390-neutral-prompt.png');
-await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false, dpr: 2 });
+await open(`${ORIGIN}/${HOME_PAGE}`, { w: 1440, h: 900, touch: false, dpr: 2 });
 await scrollAt(top('.experience__roles', 2) + ' - 300');
 await shot('extra-desktop-1440-scopely-rail-2x.png', false, await box('.experience__stop', 2, 12));
 
 // sprint 4 checks 4, 5, 7, 8: walk the trail (reduced motion) at 1440 and 1024, and on the phone rail at 390
 for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['laptop-1024', 1024, 768, false], ['phone-390', 390, 844, true]]) {
-  await open(`${ORIGIN}/`, { w, h, touch, calm: true });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h, touch, calm: true });
   walkRows.push({ name, ...(await evaluate(TRAIL_WALK)) });
 }
 // the same end check with the normal (smoothed) motion: the bear settles on the end dot
 {
-  await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w: 1440, h: 900, touch: false });
   await evaluate(`(async () => { for (let y = 0; y < document.scrollingElement.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } scrollTo(0, document.scrollingElement.scrollHeight); await new Promise(r => setTimeout(r, 1500)); return true; })()`);
   const e = await evaluate(`(() => { const bear = document.querySelector('.experience__bear'); return { hidden: (() => { const b = bear.getBoundingClientRect(), w = document.getElementById('wildlife').getBoundingClientRect(), z = id => +getComputedStyle(document.getElementById(id)).zIndex || 0; return b.top >= w.top && b.bottom <= w.bottom && b.left >= w.left && b.right <= w.right && z('wildlife') > z('experience'); })() }; })()`);
   const issues = [];
@@ -616,7 +633,7 @@ for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['laptop-
 }
 // check 6: stamps
 for (const w of [1440, 1280, 1100, 960, 861, 700, 390]) {
-  await open(`${ORIGIN}/`, { w, h: 900, touch: w <= 700 });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h: 900, touch: w <= 700 });
   stampRows.push({ w, ...(await evaluate(STAMP_CHECK)) });
 }
 // no JS: no line, rings, bear or paws; title, stops and cards laid out exactly the same, nothing overlapping
@@ -625,9 +642,9 @@ for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['phone-3
   // positions relative to the kraft sheet (without JS the hero shows both paragraphs, which pushes the whole section down)
   const geo = `(() => { const s = document.querySelector('.experience__sheet').getBoundingClientRect();
     return [...document.querySelectorAll('.experience__head, .experience__stop, .experience__work, .experience__end')].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left - s.left), Math.round(r.top - s.top), Math.round(r.width), Math.round(r.height)].join(','); }); })()`;
-  await open(`${ORIGIN}/`, { w, h, touch });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h, touch });
   const withJs = await evaluate(geo);
-  await open(`${ORIGIN}/`, { w, h, touch, noJs: true });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h, touch, noJs: true });
   const r = await evaluate(`(() => ({ line: !!document.querySelector('.experience__line, .experience__bear'), paws: [...document.querySelectorAll('.experience__paw')].filter(p => +getComputedStyle(p).opacity > 0).length,
     overlap: [...document.querySelectorAll('.experience__leg')].some(l => { const a = l.querySelector('.experience__stop').getBoundingClientRect(), b = l.querySelector('.experience__work').getBoundingClientRect(); return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }) }))()`);
   const without = await evaluate(geo);
@@ -641,13 +658,13 @@ for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['phone-3
 }
 // reduced motion: no transitions on the paw, the rings and the button
 {
-  await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false, calm: true });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w: 1440, h: 900, touch: false, calm: true });
   const t = await evaluate(`[...document.querySelectorAll('.experience__paw, .experience__ring, .experience__cta')].filter(e => getComputedStyle(e).transitionDuration.split(',').some(d => parseFloat(d) > 0)).length`);
   if (t) navIssues.push(`reduced motion: ${t} Trail element(s) still animate`);
 }
 // keyboard: the four buttons in order, with the site's focus ring
 const ctaFocus = await (async () => {
-  await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w: 1440, h: 900, touch: false });
   await evaluate(`document.querySelector('.choice--wildlife').focus(); true`);
   const seen = [];
   for (let i = 0; i < 4; i++) {
@@ -663,7 +680,7 @@ ctaFocus.forEach((s, i) => { if (!s.startsWith('See Case Studies: ' + titles[i])
 // keyboard: the nav's Experience link lands on the section with the tag clear of the sticky nav
 const anchor = {};
 for (const [name, w, h, touch] of [['desktop-1440', 1440, 900, false], ['phone-390', 390, 844, true]]) {
-  await open(`${ORIGIN}/`, { w, h, touch });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h, touch });
   anchor[name] = await evaluate(`(async () => { location.hash = '#experience'; await new Promise(r => setTimeout(r, 600));
     const nav = document.querySelector('header').getBoundingClientRect().bottom, t = document.querySelector('.experience__tag-paper').getBoundingClientRect().top,
       foc = [...document.querySelectorAll('#experience a, #experience button, #experience [tabindex]')].filter(e => !e.classList.contains('experience__cta')).length;
@@ -684,7 +701,7 @@ const scrollToSel = async (sel, off = 64) => evaluate(`(async () => { document.d
 
 // 2: one-line titles (box height < 1.3 × font size), at several widths
 for (const w of [360, 390, 700, 1024, 1440, 2560]) {
-  await open(`${ORIGIN}/`, { w, h: 900, touch: w <= 1024 });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h: 900, touch: w <= 1024 });
   const r = await evaluate(`(() => ['.help__title', '.wildlife__title-lead', '.wildlife__title-big', '.nav__connect-title', '.nav__work-heading'].map(s => {
     const e = document.querySelector(s), b = e.getBoundingClientRect(), fs = parseFloat(getComputedStyle(e).fontSize);
     return [s, b.height ? +(b.height / fs).toFixed(2) : null, Math.round(fs), Math.round(b.right), innerWidth]; }))()`);
@@ -698,7 +715,7 @@ for (const w of [360, 390, 700, 1024, 1440, 2560]) {
 
 // 3 + 4: subgrids (help cards >860px; work panel on desktop)
 for (const w of [1440, 1100, 900]) {
-  await open(`${ORIGIN}/`, { w, h: 900, touch: false });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h: 900, touch: false });
   const r = await evaluate(`(() => {
     const tops = s => [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect().top);
     const spread = a => +(Math.max(...a) - Math.min(...a)).toFixed(2);
@@ -710,7 +727,7 @@ for (const w of [1440, 1100, 900]) {
 
 // 5: pill centring at 4× DPR: the text's cap centre (first capital) and the dot's centre vs the pill's inner centre
 {
-  await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false, dpr: 4 });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w: 1440, h: 900, touch: false, dpr: 4 });
   await evaluate(loadAll);
   await scrollToSel('.wildlife__pills', 300);
   const pills = await evaluate(`[...document.querySelectorAll('.wildlife__pills li')].map(li => { const r = li.getBoundingClientRect(), rg = document.createRange(), t = li.firstChild; rg.setStart(t, 0); rg.setEnd(t, 1); const c = rg.getBoundingClientRect();
@@ -734,26 +751,21 @@ for (const w of [1440, 1100, 900]) {
   await shotSel('s5-1440-pills-4x.png', '.wildlife__pills', 8);
 }
 
-// 6: language pill matches the pressed button once settled (EN; FR with its disabled attribute removed in the test only)
+// 6: the language pill sits under the current language's link (Sprint 8: the group is links, so nothing is clicked)
 for (const [w, touch, panel] of [[1440, false, null], [390, true, 'menu']]) {
-  await open(`${ORIGIN}/`, { w, h: 900, touch });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h: 900, touch });
   if (panel) { await evaluate(`document.querySelector('[data-panel="${panel}"]').click(); true`); await settle(600); }
-  const r = await evaluate(`(async () => {
-    const g = [...document.querySelectorAll('.nav__langs')].find(x => x.offsetWidth), pill = g.querySelector('.nav__langs-pill');
-    const cmp = b => { const p = pill.getBoundingClientRect(), q = b.getBoundingClientRect(); return +Math.max(Math.abs(p.left - q.left), Math.abs(p.right - q.right)).toFixed(2); };
-    const en = g.querySelector('[lang=en]'), fr = g.querySelector('[lang=fr]');
-    en.click(); await new Promise(r => setTimeout(r, 600)); const a = cmp(en);
-    const fr2 = [...document.querySelectorAll('.nav__langs [lang=fr]')]; fr2.forEach(b => b.disabled = false);
-    fr.click(); await new Promise(r => setTimeout(r, 600)); const b = cmp(fr), pressed = fr.getAttribute('aria-pressed');
-    en.click(); await new Promise(r => setTimeout(r, 600)); fr2.forEach(b => b.disabled = true);
-    return { en: a, fr: b, pressed }; })()`);
-  if (r.en > 1 || r.fr > 1 || r.pressed !== 'true') s5bad(`${w}px language pill off the pressed button (EN ${r.en}px, FR ${r.fr}px, FR pressed ${r.pressed})`);
-  s5.notes.push(`- ${w}px language pill vs pressed button: EN ${r.en}px, FR ${r.fr}px`);
+  const r = await evaluate(`(() => {
+    const g = [...document.querySelectorAll('.nav__langs')].find(x => x.offsetWidth), pill = g.querySelector('.nav__langs-pill'), cur = g.querySelector('[aria-current="true"]');
+    const p = pill.getBoundingClientRect(), q = cur.getBoundingClientRect();
+    return { lang: cur.lang, off: +Math.max(Math.abs(p.left - q.left), Math.abs(p.right - q.right)).toFixed(2), page: document.documentElement.lang }; })()`);
+  if (r.off > 1 || r.lang !== r.page) s5bad(`${w}px language pill off the current language (${r.lang} on a ${r.page} page, ${r.off}px)`);
+  s5.notes.push(`- ${w}px language pill under the current language (${r.lang}): ${r.off}px`);
 }
 
 // 7: panels: button, Esc (focus back), outside click, links inside, one at a time, aria-expanded
 for (const [w, touch, names] of [[1440, false, ['connect', 'work']], [390, true, ['connect', 'menu']], [1024, true, ['connect', 'menu']]]) {
-  await open(`${ORIGIN}/`, { w, h: 900, touch });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h: 900, touch });
   const r = await evaluate(`(async () => {
     const out = [], wait = ms => new Promise(r => setTimeout(r, ms));
     const btn = n => document.querySelector('#nav button[data-panel="' + n + '"]'), sh = n => document.getElementById('nav-' + n);
@@ -780,7 +792,7 @@ for (const [w, touch, names] of [[1440, false, ['connect', 'work']], [390, true,
 
 // 8: the bar hides on scroll down, comes back on scroll up, stays while a panel is open
 {
-  await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w: 1440, h: 900, touch: false });
   const r = await evaluate(`(async () => {
     const wait = ms => new Promise(r => setTimeout(r, ms)), nav = document.getElementById('nav'), hid = () => nav.classList.contains('is-hidden');
     document.documentElement.style.scrollBehavior = 'auto';
@@ -796,12 +808,12 @@ for (const [w, touch, names] of [[1440, false, ['connect', 'work']], [390, true,
 
 // 9: current section
 for (const [w, touch] of [[1440, false], [390, true]]) {
-  await open(`${ORIGIN}/`, { w, h: 900, touch });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h: 900, touch });
   const r = await evaluate(`(async () => {
     const out = {}; document.documentElement.style.scrollBehavior = 'auto';
     for (const id of ['about', 'what-i-do', 'experience', 'wildlife', 'work']) {   // work: Sprint 6
       const s = document.getElementById(id); scrollTo(0, id === 'about' ? 0 : s.getBoundingClientRect().top + scrollY - 80); await new Promise(r => setTimeout(r, 300));
-      out[id] = [...document.querySelectorAll('#nav [aria-current]')].map(a => a.dataset.section).join(',');
+      out[id] = [...document.querySelectorAll('#nav [aria-current]:not(.nav__langs a)')].map(a => a.dataset.section).join(',');
     } return out; })()`);
   for (const [id, cur] of Object.entries(r)) if (!cur.split(',').every(c => c === id) || !cur) s5bad(`${w}px: at #${id} the current link is "${cur}"`);
   s5.notes.push(`- ${w}px current section: ` + Object.entries(r).map(([k, v]) => `${k} → ${v}`).join(', '));
@@ -809,7 +821,7 @@ for (const [w, touch] of [[1440, false], [390, true]]) {
 
 // 11: edges: the row just above the Wildlife picture's torn edge is kraft (no cream band); no stray line under the phone strips
 for (const [w, touch] of [[1440, false], [1024, true], [390, true]]) {
-  await open(`${ORIGIN}/`, { w, h: 900, touch });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h: 900, touch });
   await evaluate(loadAll);
   await scrollToSel('.wildlife__img', 300);
   // the bear walks down behind the picture as you scroll, so it can sit on this row: hide it and the line, this checks the paper only
@@ -836,7 +848,7 @@ for (const [w, touch] of [[1440, false], [1024, true], [390, true]]) {
 
 // 12: phone strips: each number + label group centred (±2px), no label wraps at ≤520px
 for (const w of [520, 430, 390, 360, 700]) {
-  await open(`${ORIGIN}/`, { w, h: 900, touch: true });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h: 900, touch: true });
   const r = await evaluate(`[...document.querySelectorAll('.experience__strip-paper')].map(p => { const b = p.getBoundingClientRect(), n = p.querySelector('strong').getBoundingClientRect(), s = p.querySelector('span');
     const sr = s.getBoundingClientRect(), lh = parseFloat(getComputedStyle(s).lineHeight); const l = Math.min(n.left, sr.left), r = Math.max(n.right, sr.right);
     return { off: +((l + r) / 2 - (b.left + b.width / 2)).toFixed(2), lines: Math.round(sr.height / lh), text: s.textContent }; })`);
@@ -850,7 +862,7 @@ for (const w of [520, 430, 390, 360, 700]) {
 // 13: hero labels: click / tap shows that side and the page does NOT scroll (Thomas, after Sprint 5: "clickable, but not scroll")
 for (const [w, touch] of [[1440, false], [390, true]]) {
   for (const [label, want] of [['.choice--gaming', 'gam'], ['.choice--wildlife', 'eco']]) {
-    await open(`${ORIGIN}/`, { w, h: 900, touch });
+    await open(`${ORIGIN}/${HOME_PAGE}`, { w, h: 900, touch });
     await evaluate(loadAll);
     await evaluate(`(async () => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); await new Promise(r => setTimeout(r, 200)); return 1; })()`);
     if (touch) await evaluate(`document.querySelector('${label}').click(); true`);
@@ -870,7 +882,7 @@ for (const [w, touch] of [[1440, false], [390, true]]) {
 
 // 14: copy the email: clipboard, "Copied", back after 1.6s
 {
-  await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w: 1440, h: 900, touch: false });
   await send('Browser.grantPermissions', { origin: ORIGIN, permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'] });
   await S('Emulation.setFocusEmulationEnabled', { enabled: true });
   const r = await evaluate(`(async () => {
@@ -889,7 +901,7 @@ for (const [w, touch] of [[1440, false], [390, true]]) {
 
 // keyboard: Tab order and the 3px focus ring on the connect tag, the menu button and the language buttons; skip link target
 for (const [w, touch] of [[1440, false], [390, true]]) {
-  await open(`${ORIGIN}/`, { w, h: 900, touch });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h: 900, touch });
   const seen = [];
   for (let i = 0; i < 4; i++) {
     await key('Tab', 'Tab', 9);
@@ -903,7 +915,7 @@ for (const [w, touch] of [[1440, false], [390, true]]) {
 }
 // keyboard on a panel: open connect with Enter, Tab goes into the sheet next, Esc returns
 {
-  await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w: 1440, h: 900, touch: false });
   await evaluate(`document.querySelector('[data-panel="connect"]').focus(); true`);
   await key('Enter', 'Enter', 13); await settle(500);
   await key('Tab', 'Tab', 9);
@@ -917,7 +929,7 @@ for (const [w, touch] of [[1440, false], [390, true]]) {
 
 // reduced motion: no nav transitions
 {
-  await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false, calm: true });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w: 1440, h: 900, touch: false, calm: true });
   const t = await evaluate(`[...document.querySelectorAll('#nav, #nav *')].filter(e => getComputedStyle(e).transitionDuration.split(',').some(d => parseFloat(d) > 0)).map(e => e.className.baseVal ?? e.className).slice(0, 6)`);
   if (t.length) s5bad(`reduced motion: nav element(s) still animate: ${t.join(', ')}`);
   s5.notes.push(`- Reduced motion: ${t.length ? t.join(', ') + ' still animate' : 'nothing in the nav animates'}`);
@@ -925,7 +937,7 @@ for (const [w, touch] of [[1440, false], [390, true]]) {
 
 // no JS: links in the bar, Selected work and the menu button hidden, Let's connect shows its sheet, new sections readable
 for (const [w, touch] of [[1440, false], [1024, false], [390, true]]) {
-  await open(`${ORIGIN}/#nav-connect`, { w, h: 900, touch, noJs: true });
+  await open(`${ORIGIN}/${HOME_PAGE}#nav-connect`, { w, h: 900, touch, noJs: true });
   const r = await evaluate(`(() => { const vis = s => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility === 'visible'; };
     const links = [...document.querySelectorAll('.nav__links > li > a')].filter(a => a.getClientRects().length).length;
     return { links, work: vis('.nav__work-btn'), menu: vis('.nav__menu'), sheet: vis('#nav-connect'), linkedin: vis('.nav__linkedin'), help: document.querySelectorAll('.help__card').length, wl: document.querySelectorAll('.wildlife__card').length,
@@ -940,7 +952,7 @@ for (const [w, touch] of [[1440, false], [1024, false], [390, true]]) {
 
 // shots (compare with reference/screenshots/v8-*.png)
 for (const [w, h, touch] of [[1440, 900, false], [1024, 768, true], [390, 844, true]]) {
-  await open(`${ORIGIN}/`, { w, h, touch });
+  await open(`${ORIGIN}/${HOME_PAGE}`, { w, h, touch });
   await evaluate(loadAll);
   await shot(`s5-${w}-top.png`);
   await scrollToSel('#what-i-do'); await shot(`s5-${w}-help.png`);
@@ -950,16 +962,16 @@ for (const [w, h, touch] of [[1440, 900, false], [1024, 768, true], [390, 844, t
   await scrollToSel('.wildlife__body', 64 + 40); await shot(`s5-${w}-wildlife.png`);
   await scrollToSel('.wildlife__group', 64 + 16); await shot(`s5-${w}-wildlife-cards.png`);
   for (const p of w > 1060 ? ['work', 'connect'] : ['menu', 'connect']) {
-    await open(`${ORIGIN}/`, { w, h, touch });
+    await open(`${ORIGIN}/${HOME_PAGE}`, { w, h, touch });
     await evaluate(loadAll);
     await evaluate(`document.querySelector('[data-panel="${p}"]').click(); true`); await settle(900);
     await shot(`s5-${w}-nav-${p}.png`);
   }
 }
-await open(`${ORIGIN}/`, { w: 390, h: 844, touch: true });
+await open(`${ORIGIN}/${HOME_PAGE}`, { w: 390, h: 844, touch: true });
 await evaluate(loadAll);
 await shotSel('s5-390-gaming-strips.png', '.experience__scene', 0);
-await open(`${ORIGIN}/`, { w: 1440, h: 900, touch: false, dpr: 2 });
+await open(`${ORIGIN}/${HOME_PAGE}`, { w: 1440, h: 900, touch: false, dpr: 2 });
 await evaluate(loadAll);
 await shot('s5-nav-bar-2x.png', false, { x: 0, y: 0, width: 1440, height: 64 });
 await scrollToSel('.help__card', 120); await shotSel('s5-help-card-2x.png', '.help__card', 12);

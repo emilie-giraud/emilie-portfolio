@@ -32,11 +32,11 @@ const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= .03928 ?
 const rgb = s => (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
 const contrast = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((p, q) => q - p); return (x + .05) / (y + .05); };
 
-export async function runS6({ open, evaluate, shot, S, ORIGIN, sleep }) {
+export async function runS6({ open, evaluate, shot, S, ORIGIN, sleep, HOME_PAGE = '' }) {
   const out = { issues: [], notes: [], pending: [] };
   const bad = m => out.issues.push(m), note = m => out.notes.push(m), todo = m => { if (!out.pending.includes(m)) out.pending.push(m); };
   const loadAll = `(async () => { for (const i of document.querySelectorAll('img')) { i.loading = 'eager'; if (!i.complete) await new Promise(r => { i.onload = i.onerror = r; }); } return true; })()`;
-  const go = async (w, h, touch, calm = false) => { await open(`${ORIGIN}/`, { w, h, touch, calm }); await evaluate(loadAll); await evaluate(GEO); await evaluate(`document.documentElement.style.scrollBehavior = 'auto'; true`); };
+  const go = async (w, h, touch, calm = false) => { await open(`${ORIGIN}/${HOME_PAGE}`, { w, h, touch, calm }); await evaluate(loadAll); await evaluate(GEO); await evaluate(`document.documentElement.style.scrollBehavior = 'auto'; true`); };
   const has = sel => evaluate(`!!document.querySelector('${sel}')`);
   const scrollTo = async (js, wait = 400) => { await evaluate(`(() => { scrollTo(0, ${js}); return true; })()`); await sleep(wait); };
   const top = sel => `(document.querySelector('${sel}').getBoundingClientRect().top + scrollY)`;
@@ -286,7 +286,7 @@ export async function runS6({ open, evaluate, shot, S, ORIGIN, sleep }) {
 }
 
 // S6.8 shots: reference/screenshots/v9-*.png (real fonts), plus the mock at the same spots for comparison (screenshots/<pass>/mock9-*.png)
-export async function shootS6({ open, evaluate, shot, S, ORIGIN, sleep }, refDir) {
+export async function shootS6({ open, evaluate, shot, S, ORIGIN, sleep, HOME_PAGE = '' }, refDir) {
   const files = [];
   const ids = { build: { wl: '.wildlife__group', work: '#work', beach: '.work__band--beach', sea: '.work__band--sea', night: '.work__band--night', ft: '#ft-c', stage: '.hero' },
                 mock: { wl: '#wildlife .grp', work: '#work', beach: '.band.beach', sea: '.band.open', night: '.band.night', ft: '#ft-c', stage: '#stage' } };
@@ -296,7 +296,7 @@ export async function shootS6({ open, evaluate, shot, S, ORIGIN, sleep }, refDir
   const region = async sel => { await evaluate(`(() => { const n = document.querySelector('header.nav, nav.nav'); if (n) n.style.visibility = 'hidden'; return 1; })()`);
     return evaluate(`(() => { const r = document.querySelector('${sel}').getBoundingClientRect(); return { x: 0, y: r.top + scrollY, width: innerWidth, height: r.height }; })()`); };
   for (const who of ['build', 'mock']) {
-    const url = who === 'build' ? `${ORIGIN}/` : `${ORIGIN}/mock9/`, I = ids[who], save = (n, ...a) => { const f = who === 'build' ? join(refDir, `v9-${n}.png`) : `mock9-${n}.png`; files.push(f); return shot(f, ...a); };
+    const url = who === 'build' ? `${ORIGIN}/${HOME_PAGE}` : `${ORIGIN}/mock9/`, I = ids[who], save = (n, ...a) => { const f = who === 'build' ? join(refDir, `v9-${n}.png`) : `mock9-${n}.png`; files.push(f); return shot(f, ...a); };
     for (const [w, h, touch] of [[1440, 900, false], [390, 844, true]]) {
       await open(url, { w, h, touch, calm: true }); await evaluate(loadAll);
       await at(I.wl, 80); await save(`${w}-wildlife-cards`);

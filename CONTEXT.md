@@ -28,7 +28,9 @@ A portfolio site for **Emilie Giraud**, a communications & community professiona
 - **Menu button / menu sheet** (v8, Sprint 5): at ≤1060px a plain round outline button with three bars (→ X) opens the **menu sheet**, a kraft sheet with a torn bottom: the places in Dela, the work rows, then the language group. It replaces the plain menu panel.
 - **Work panel**: on desktop, "Selected work ▾" in the bar opens a paper sheet headed "Selected work." (with the orange dot) holding the three **work highlights** (Sea turtle on the beach?, Back to the Sea, Community in games) as cards.
 - **Partially sticky bar**: the nav hides while you scroll down and slides back as soon as you scroll up.
-- **Language switcher / language group**: EN · FR · ES · CA, as on her current site. From v8 it's one rounded outline group at the right end of the bar (in the menu sheet on phones), with a forest **pill** that slides to the chosen language. English only for now: FR, ES and CA are greyed out until every line is translated (Thomas, 26 Nov; reconfirmed for Sprint 5). Her current site already has her own translations for most of her copy.
+- **Language switcher / language group**: EN · FR · ES · CA, as on her current site. From v8 it's one rounded outline group at the right end of the bar (in the menu sheet on phones), with a forest **pill** under the current language. From Sprint 8 the four are links to the same page in each language (her addresses: `fr/`, `work/<page>/fr/`…); before that FR, ES and CA were greyed out.
+- **Localized pages** (Sprint 8): the FR / ES / CA pages, generated from the English ones by `tools/localize.mjs` with `i18n/<lang>.json`. Never edited by hand.
+- **Her translations / drafted translations**: in `i18n/<lang>.json`, "hers" are Emilie's own translations read from her live site; "drafted" are lines her site has no translation for (new or reworded English), to confirm with her.
 - **Nav links**: only links to sections that exist, in page order. From Sprint 5: About · What I do · Experience · Wildlife · Selected work ▾ (the work panel; in Sprint 6 it still only opens the panel, it doesn't scroll to `#work`, Thomas). Purpose is left out (Thomas, 26 Nov). The **current section** is bold in the bar.
 - **Experience section**: the section after the Purpose banner, i.e. the gaming side of her story. Sprint 3 built the picture, the number strips and the kraft sheet; Sprint 4 turns the kraft sheet into the **trail**.
 - **Gaming tag**: the orange torn tag "Gaming" (no question mark) on the café picture; it's the Experience section's heading.
@@ -76,6 +78,7 @@ A portfolio site for **Emilie Giraud**, a communications & community professiona
 - ADR 0002: **papercut** for both worlds, with different palettes; images must contain **no text**.
 - ADR 0003: copy is used **verbatim** from content.md; anything new is flagged for Emilie.
 - ADR 0004: **plain static site** (HTML/CSS/vanilla JS, self-hosted fonts, no build step).
+- ADR 0005: the **FR / ES / CA pages** are generated from the English ones (`tools/localize.mjs`, `i18n/<lang>.json`), at her live addresses.
 
 ## Out of scope for now
-Beyond the desk, real translations, CMS. (Selected work and the page bottom, the shore, came in Sprint 6; the case pages in Sprint 7.) These come in later conversations.
+Beyond the desk, CMS. (Selected work and the page bottom, the shore, came in Sprint 6; the case pages in Sprint 7; the FR / ES / CA pages in Sprint 8.) These come in later conversations.
