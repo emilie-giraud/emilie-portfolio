@@ -24,6 +24,7 @@
   --gaming-deep: #C9552A;
   --gaming-ink: #4A1E0D;
   --gaming-paper: #FFF6EA;
+  --og-hover: #B84A22;   /* hover orange (Sprint 7, Thomas Q1): --gaming-paper on it is 4.86:1; on --gaming-deep it was 4.07:1 */
   --wildlife: #9BC062;
   --sage: #DCE6CF;        /* Experience: category tabs on the work cards */
   /* paper grain (Sprint 4, approved by Thomas): kraft sheet, stop blocks, work cards, tabs */
@@ -166,7 +167,7 @@ img { display: block; }
   transition: background-color .2s, color .2s;
 }
 .nav__cta:hover, .nav__cta[aria-expanded="true"] { transform: translateY(-1.5px) rotate(-3deg) scale(1.05); }
-.nav__cta:hover .nav__cta-paper, .nav__cta[aria-expanded="true"] .nav__cta-paper { background: var(--gaming-deep); color: var(--gaming-paper); }
+.nav__cta:hover .nav__cta-paper, .nav__cta[aria-expanded="true"] .nav__cta-paper { background: var(--og-hover); color: var(--gaming-paper); }
 
 /* places + Selected work ▾ */
 .nav__links { display: flex; align-items: center; gap: 22px; margin: 0 0 0 auto; padding: 0; list-style: none; }
@@ -748,7 +749,7 @@ img { display: block; }
 }
 .experience__cta svg { width: 9px; height: 14px; flex: none; transition: translate .2s; }
 .experience__cta:hover { transform: translateY(-2px); }
-.experience__cta:hover span { background: var(--gaming-deep); color: var(--gaming-paper); }
+.experience__cta:hover span { background: var(--og-hover); color: var(--gaming-paper); }
 .experience__cta:hover svg { translate: 2px 0; }
 .experience__cta:active { transform: translateY(1px); }
 /* company stamps: double ring, pressed orange ink, fixed small tilts. They stay on the button's row:
@@ -1044,7 +1045,7 @@ img { display: block; }
   font: 700 16px/1 "Atkinson Hyperlegible", Verdana, sans-serif; white-space: nowrap; clip-path: var(--torn); transition: background-color .2s, color .2s;
 }
 .shore__cta:hover { transform: translateY(-2px); }
-.shore__cta:hover span { background: var(--gaming-deep); color: var(--gaming-paper); }
+.shore__cta:hover span { background: var(--og-hover); color: var(--gaming-paper); }
 .shore__cta:active { transform: translateY(1px); }
 .shore__cta--green { filter: drop-shadow(3px 3px 0 var(--forest)); }
 .shore__cta--green span { background: var(--wildlife); color: var(--forest); }
