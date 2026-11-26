@@ -804,7 +804,7 @@ img { display: block; }
   display: block; padding: 16px 30px 19px; background: var(--wildlife); color: var(--forest);
   font: 400 clamp(26px, 2.7vw, 38px)/1 "Dela Gothic One", Impact, sans-serif; clip-path: var(--torn-wl-tag);
 }
-.wildlife__body { padding: clamp(40px, 4vw, 60px) 0 clamp(80px, 9vw, 130px); }
+.wildlife__body { padding: clamp(40px, 4vw, 60px) 0; }   /* Sprint 6: the bottom was clamp(80px, 9vw, 130px); Selected work follows with no top padding of its own */
 .wildlife__wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px); }
 .wildlife__head { container-type: inline-size; }
 .wildlife__title { margin: 0; font-weight: 400; color: var(--forest); }

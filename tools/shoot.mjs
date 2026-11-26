@@ -15,6 +15,8 @@ const SPRINT = process.argv[2] || 'sprint-1/pass-1';
 // --s6: only the Sprint 6 checks (quick, between steps); --shots: also write the S6.8 shots to reference/screenshots/v9-*.png
 const S6_ONLY = process.argv.includes('--s6'), S6_SHOTS = process.argv.includes('--shots');
 const OUT = join(ROOT, 'screenshots', SPRINT);
+// SITE=<folder>: test a snapshot of site/ (e.g. one commit, via git archive) while site/ keeps changing
+const SITE = process.env.SITE ? resolve(process.env.SITE) : join(ROOT, 'site');
 const CHROME = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
@@ -48,7 +50,7 @@ const server = createServer(async (req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   // /mock/ = the hero/nav mock (v4), /mock7/ = the approved Trail mock (v7, line through the stops), /mock8/ = the approved v8 mock (nav, help, wildlife)
   // /mock9/ = the v9 mock (Sprint 6: Wildlife photos, Selected work, the shore, hero swipe)
-  const base = p.startsWith('/mock/') ? join(ROOT, 'reference', 'prototype') : p.startsWith('/mock7/') ? join(ROOT, 'reference', 'prototype-v7') : p.startsWith('/mock8/') ? join(ROOT, 'reference', 'prototype-v8') : p.startsWith('/mock9/') ? join(ROOT, 'reference', 'prototype-v9') : join(ROOT, 'site');
+  const base = p.startsWith('/mock/') ? join(ROOT, 'reference', 'prototype') : p.startsWith('/mock7/') ? join(ROOT, 'reference', 'prototype-v7') : p.startsWith('/mock8/') ? join(ROOT, 'reference', 'prototype-v8') : p.startsWith('/mock9/') ? join(ROOT, 'reference', 'prototype-v9') : SITE;
   if (p.startsWith('/mock/')) p = p.slice(5);
   else if (p.startsWith('/mock7/') || p.startsWith('/mock8/') || p.startsWith('/mock9/')) p = p.slice(6);
   if (p.endsWith('/')) p += 'index.html';
