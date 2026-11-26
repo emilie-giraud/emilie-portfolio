@@ -72,13 +72,14 @@ export async function runS6({ open, evaluate, shot, S, ORIGIN, sleep }) {
   if (!(await has('#work'))) for (const n of [2, 3, 4, 5, 6, 7]) todo(`${n} (Selected work)`);
   else {
     const r = await evaluate(`(() => { const w = document.querySelector('#work'), h2 = w.querySelector('h2');
-      return { after: document.querySelector('#wildlife').nextElementSibling === w, h2: h2 && h2.textContent.trim(), kicker: !!w.querySelector('.work__head > :not(h2)'), headKids: w.querySelector('.work__head').children.length,
+      const tr = h2.getBoundingClientRect(), br = w.querySelector('.work__band--beach').getBoundingClientRect();
+      return { after: document.querySelector('#wildlife').nextElementSibling === w, h2: h2 && h2.textContent.trim(), tag: h2.classList.contains('work__tag'), onEdge: tr.top < br.top && tr.bottom > br.top, h2s: w.querySelectorAll('h2').length, tagTop: Math.round(tr.top - br.top),
         bands: [...w.querySelectorAll('.work__band')].map(b => ({ cls: b.className, tabs: [...b.querySelectorAll('.work__tab')].map(t => t.textContent), title: b.querySelector('.work__big')?.textContent,
           dela: getComputedStyle(b.querySelector('.work__big')).fontFamily.includes('Dela'), text: !!b.querySelector('.work__text')?.textContent.trim(), href: b.querySelector('a.work__cta')?.getAttribute('href'), cta: b.querySelector('a.work__cta')?.textContent.trim() })),
         navHrefs: [...document.querySelectorAll('.nav__work')].map(a => a.getAttribute('href')) }; })()`);
     if (!r.after) bad('2 · #work is not right after #wildlife');
-    if (r.h2 !== 'Selected work.') bad(`2 · #work h2 reads "${r.h2}"`);
-    if (r.kicker || r.headKids !== 1) bad('2 · #work has something above its title (kicker)');
+    if (r.h2 !== 'Selected work' || !r.tag || r.h2s !== 1) bad(`2 · #work's h2 is not the torn "Selected work" tag ("${r.h2}", ${r.h2s} h2)`);
+    if (!r.onEdge) bad(`2 · the "Selected work" tag doesn't overlap the beach band's top edge (top ${r.tagTop}px from it)`);
     const want = [['beach', 'Sea turtle on the beach?', ['Catalan coast', 'Self-initiated campaign']], ['sea', 'Back to the Sea', ['Self-initiated portfolio project']], ['night', 'Comms & community in games', ['Professional case study']]];
     want.forEach(([k, title, tabs], i) => {
       const b = r.bands[i];
@@ -88,7 +89,7 @@ export async function runS6({ open, evaluate, shot, S, ORIGIN, sleep }) {
       if (!b.text) bad(`3 · ${k} band has no text`);
       if (b.href !== r.navHrefs[i]) bad(`3 · ${k} band CTA goes to ${b.href}, the nav's case page is ${r.navHrefs[i]}`);
     });
-    note(`- 2–3 · #work after #wildlife: ${r.after}; title "${r.h2}"; bands ${r.bands.map(b => `${b.title} → ${b.href}`).join(' · ')}`);
+    note(`- 2–3 · #work after #wildlife: ${r.after}; tag "${r.h2}" ${r.tagTop}px above the beach band's top edge, overlapping it: ${r.onEdge}; bands ${r.bands.map(b => `${b.title} → ${b.href}`).join(' · ')}`);
     // 4: the Call 112 tag has no white box
     const c = await evaluate(`(() => { const c = document.querySelector('.work__call'), s = getComputedStyle(c); return { bg: s.backgroundColor, pad: s.padding, sh: s.boxShadow, text: c.textContent.trim() }; })()`);
     if (c.bg !== 'rgba(0, 0, 0, 0)' || c.pad !== '0px' || c.sh !== 'none') bad(`4 · "Call 112" sits in a box (${JSON.stringify(c)})`);
@@ -291,13 +292,15 @@ export async function shootS6({ open, evaluate, shot, S, ORIGIN, sleep }, refDir
                 mock: { wl: '#wildlife .grp', work: '#work', beach: '.band.beach', sea: '.band.open', night: '.band.night', ft: '#ft-c', stage: '#stage' } };
   const loadAll = `(async () => { for (const i of document.querySelectorAll('img')) { i.loading = 'eager'; if (!i.complete) await new Promise(r => { i.onload = i.onerror = r; }); } document.documentElement.style.scrollBehavior = 'auto'; return true; })()`;
   const at = async (sel, off) => { await evaluate(`(() => { scrollTo(0, document.querySelector('${sel}').getBoundingClientRect().top + scrollY - ${off}); return 1; })()`); await sleep(500); };
-  const region = sel => evaluate(`(() => { const r = document.querySelector('${sel}').getBoundingClientRect(); return { x: 0, y: r.top + scrollY, width: innerWidth, height: r.height }; })()`);
+  // band-only shots: the sticky nav bar is hidden, or it lands inside the capture wherever the page happens to be scrolled
+  const region = async sel => { await evaluate(`(() => { const n = document.querySelector('header.nav, nav.nav'); if (n) n.style.visibility = 'hidden'; return 1; })()`);
+    return evaluate(`(() => { const r = document.querySelector('${sel}').getBoundingClientRect(); return { x: 0, y: r.top + scrollY, width: innerWidth, height: r.height }; })()`); };
   for (const who of ['build', 'mock']) {
     const url = who === 'build' ? `${ORIGIN}/` : `${ORIGIN}/mock9/`, I = ids[who], save = (n, ...a) => { const f = who === 'build' ? join(refDir, `v9-${n}.png`) : `mock9-${n}.png`; files.push(f); return shot(f, ...a); };
     for (const [w, h, touch] of [[1440, 900, false], [390, 844, true]]) {
       await open(url, { w, h, touch, calm: true }); await evaluate(loadAll);
       await at(I.wl, 80); await save(`${w}-wildlife-cards`);
-      await save(`${w}-work-title`, false, await region(I.work).then(r => ({ ...r, height: Math.min(r.height, 360) })));
+      await at(I.work, Math.round(h * .45)); await save(`${w}-wildlife-to-work`);   // the Wildlife cards' end, the tag, the beach band's top
       for (const b of ['beach', 'sea', 'night']) await save(`${w}-work-${b}`, false, await region(I[b]));
       // the shore: turtle at the start, halfway, at the end (reduced motion, so the turtle sits where the scroll puts it)
       if (await evaluate(`!document.querySelector('${I.ft}')`)) continue;

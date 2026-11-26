@@ -655,7 +655,7 @@ img { display: block; }
   display: block; margin-top: 6px; color: var(--forest); letter-spacing: -.01em; white-space: nowrap;
   font: 400 clamp(40px, 9vw, 140px)/.95 "Dela Gothic One", Impact, sans-serif; font-size: min(140px, 12.2cqi);
 }
-.experience__dot, .help__dot, .wildlife__dot, .work__dot {
+.experience__dot, .help__dot, .wildlife__dot {
   position: relative; display: inline-block; width: .2em; height: .2em; margin-left: .06em;
   border-radius: 50%; background: var(--gaming-deep); box-shadow: 3px 3px 0 var(--gaming-ink);
 }
@@ -842,7 +842,7 @@ img { display: block; }
   display: block; padding: 16px 30px 19px; background: var(--wildlife); color: var(--forest);
   font: 400 clamp(26px, 2.7vw, 38px)/1 "Dela Gothic One", Impact, sans-serif; clip-path: var(--torn-wl-tag);
 }
-.wildlife__body { padding: clamp(40px, 4vw, 60px) 0; }   /* Sprint 6: the bottom was clamp(80px, 9vw, 130px); Selected work follows with no top padding of its own */
+.wildlife__body { padding: clamp(40px, 4vw, 60px) 0 clamp(72px, 7vw, 104px); }   /* Sprint 6 follow-up: air before the Selected work tag (was clamp(80px, 9vw, 130px), then 40–60px) */
 .wildlife__wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px); }
 .wildlife__head { container-type: inline-size; }
 .wildlife__title { margin: 0; font-weight: 400; color: var(--forest); }
@@ -916,17 +916,19 @@ img { display: block; }
 /* the title, then three full-width bands torn top and bottom (roughTB(16), read from the mock), each 18px over the one above */
 .work { position: relative; z-index: 2; }
 .work__wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px); }
-.work__head { container-type: inline-size; }
-.work__title {
-  margin: 6px 0 0; color: var(--forest); letter-spacing: -.01em; white-space: nowrap;   /* 6px: the mock title span's top margin */
-  font: 400 clamp(40px, 9vw, 130px)/.95 "Dela Gothic One", Impact, sans-serif; font-size: min(130px, 11cqi);
+/* the section tag (follow-up): the Gaming/Wildlife tag in forest, on the beach band's torn top edge */
+.work__top { position: relative; z-index: 3; height: 0; }
+.work__tag { position: absolute; left: max(4vw, 16px); top: -18px; margin: 0; transform: rotate(-3deg); filter: drop-shadow(5px 4px 0 var(--wildlife)); }
+.work__tag span {
+  display: block; padding: 16px 30px 19px; background: var(--forest); color: var(--paper);
+  font: 400 clamp(26px, 2.7vw, 38px)/1 "Dela Gothic One", Impact, sans-serif; white-space: nowrap; clip-path: var(--torn-sw-tag);
 }
-.work__bands { margin-top: clamp(48px, 5vw, 72px); }
 .work__band {
   --bc: #EAD9B5; --ink: var(--forest);
   position: relative; margin-top: -18px; padding: clamp(84px, 8vw, 124px) 0; overflow: hidden;
   background-color: var(--bc); background-image: var(--grain); clip-path: var(--torn);
 }
+.work__band.work__band--beach { padding-top: clamp(110px, 10vw, 150px); }   /* room under the tag, at every width */
 .work__band--sea { --bc: #1E5F5C; --ink: var(--paper); }
 .work__band--night { --bc: var(--gaming); --ink: var(--gaming-ink); }
 .work__in {
