@@ -6,11 +6,14 @@ import { spawn } from 'node:child_process';
 import { readFile, mkdir, writeFile, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
-import { join, extname, resolve } from 'node:path';
+import { join, extname, resolve, isAbsolute } from 'node:path';
+import { runS6, shootS6 } from './s6.mjs';
 import { tmpdir } from 'node:os';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const SPRINT = process.argv[2] || 'sprint-1/pass-1';
+// --s6: only the Sprint 6 checks (quick, between steps); --shots: also write the S6.8 shots to reference/screenshots/v9-*.png
+const S6_ONLY = process.argv.includes('--s6'), S6_SHOTS = process.argv.includes('--shots');
 const OUT = join(ROOT, 'screenshots', SPRINT);
 const CHROME = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -44,9 +47,10 @@ const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
 const server = createServer(async (req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   // /mock/ = the hero/nav mock (v4), /mock7/ = the approved Trail mock (v7, line through the stops), /mock8/ = the approved v8 mock (nav, help, wildlife)
-  const base = p.startsWith('/mock/') ? join(ROOT, 'reference', 'prototype') : p.startsWith('/mock7/') ? join(ROOT, 'reference', 'prototype-v7') : p.startsWith('/mock8/') ? join(ROOT, 'reference', 'prototype-v8') : join(ROOT, 'site');
+  // /mock9/ = the v9 mock (Sprint 6: Wildlife photos, Selected work, the shore, hero swipe)
+  const base = p.startsWith('/mock/') ? join(ROOT, 'reference', 'prototype') : p.startsWith('/mock7/') ? join(ROOT, 'reference', 'prototype-v7') : p.startsWith('/mock8/') ? join(ROOT, 'reference', 'prototype-v8') : p.startsWith('/mock9/') ? join(ROOT, 'reference', 'prototype-v9') : join(ROOT, 'site');
   if (p.startsWith('/mock/')) p = p.slice(5);
-  else if (p.startsWith('/mock7/') || p.startsWith('/mock8/')) p = p.slice(6);
+  else if (p.startsWith('/mock7/') || p.startsWith('/mock8/') || p.startsWith('/mock9/')) p = p.slice(6);
   if (p.endsWith('/')) p += 'index.html';
   try {
     const body = await readFile(join(base, p));
@@ -116,7 +120,7 @@ async function shot(file, full = false, clip = null) {
   }
   const { data } = await S('Page.captureScreenshot', opts);
   const buf = Buffer.from(data, 'base64');
-  await writeFile(join(OUT, file), buf);
+  await writeFile(isAbsolute(file) ? file : join(OUT, file), buf);
   return buf;
 }
 
@@ -412,6 +416,21 @@ const stampRows = [];
 /* ---------- run ---------- */
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
+const H6 = { open, evaluate, shot, S, ORIGIN, sleep };
+const rel = f => f.replace(/\\/g, '/').replace(/^.*\/(reference\/)/, '$1');
+const s6report = (r, files) => ['## Sprint 6 (Wildlife photos, Selected work, the shore, hero swipe)', '',
+  r.issues.length ? '**Sprint 6 problems:** ' + r.issues.join('; ') : '**Sprint 6:** no problems.', '',
+  ...(r.pending.length ? ['Not built yet: ' + r.pending.join(', '), ''] : []),
+  '### Checks (S6.7)', '', ...r.notes, '',
+  ...(files.length ? ['Shots: ' + files.map(f => '`' + rel(f) + '`').join(', '), ''] : [])].join('\n');
+if (S6_ONLY) {
+  const r = await runS6(H6), files = S6_SHOTS ? await shootS6(H6, join(ROOT, 'reference', 'screenshots')) : [];
+  const md = `# Sprint 6 checks — ${SPRINT}\n\nGenerated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} by \`node tools/shoot.mjs ${SPRINT} --s6\`.\n\n` + s6report(r, files);
+  await writeFile(join(OUT, 'REPORT.md'), md); console.log(md);
+  ws.close(); chrome.kill(); server.close(); await sleep(300);
+  await rm(profile, { recursive: true, force: true }).catch(() => {});
+  process.exit(r.issues.length ? 1 : 0);
+}
 const rows = [];
 const record = async (name, state) => { const r = await evaluate(CHECKS); rows.push({ name, state, ...r }); return r; };
 
@@ -917,8 +936,12 @@ await evaluate(loadAll);
 await shot('s5-nav-bar-2x.png', false, { x: 0, y: 0, width: 1440, height: 64 });
 await scrollToSel('.help__card', 120); await shotSel('s5-help-card-2x.png', '.help__card', 12);
 
+/* ---------- Sprint 6 ---------- */
+const s6 = await runS6(H6), s6files = S6_SHOTS ? await shootS6(H6, join(ROOT, 'reference', 'screenshots')) : [];
+
 /* ---------- report ---------- */
 const bad = rows.filter(r => r.issues.length);
+bad.push(...s6.issues);
 bad.push(...s5.issues);
 if (navIssues.length) bad.push(...navIssues);
 const expBad = expRows.filter(r => r.issues.length);
@@ -977,6 +1000,7 @@ const md = [
   'Sprint 5 shots: `s5-<width>-{top,help,seam,wildlife,wildlife-cards,nav-*}.png` next to `reference/screenshots/v8-*.png`; `s5-390-gaming-strips.png`; `s5-nav-bar-2x.png`, `s5-help-card-2x.png`, `s5-1440-pills-4x.png`; `s5-*-no-js-connect.png`.', '',
   ...Object.entries(anchor).map(([n, a]) => `- ${n}, after the "Experience" link: nav bottom ${a.navBottom}px, tag top ${a.tagTop}px, focusable items in the section: ${a.focusables}`),
   '',
+  s6report(s6, s6files), '',
 ].join('\n');
 await writeFile(join(OUT, 'REPORT.md'), md);
 console.log(md);
