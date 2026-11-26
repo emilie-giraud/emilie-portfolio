@@ -17,6 +17,7 @@
 <script src="js/nav.js" defer></script>
 <script src="js/hero.js" defer></script>
 <script src="js/trail.js" defer></script>
+<script src="js/shore.js" defer></script>
 </head>
 <body>
 <!-- NEEDS EMILIE APPROVAL: "Skip to content" -->
@@ -404,5 +405,37 @@
     </div>
   </section>
 </main>
+
+<!-- shared with every page: written once in partials/shore.html, copied here by tools/sync_partials.mjs -->
+<!-- partial:shore -->
+<!-- The shore (Sprint 6, v9 "back to the sea"): the page bottom on every page. Sand band with a torn top, Emilie's contact copy,
+     three drifting torn-paper waves, and a paper loggerhead that crawls from the dune into the sea as you scroll (js/shore.js).
+     No copyright, location or caption line (removed on purpose). The turtle is a simple drawn SVG for now (Thomas, 26 Nov).
+     NEEDS EMILIE APPROVAL: "Let’s do work that matters.", the contact sentence ending in "!", "Email me" -->
+<footer class="shore" id="ft-c">
+  <div class="shore__wrap">
+    <div class="shore__beach">
+      <div class="shore__crawl" aria-hidden="true">
+        <svg class="shore__tracks"><path class="shore__trk2"/><path class="shore__trk"/></svg>
+        <span class="shore__turtle"><svg viewBox="0 0 100 120"><g class="shore__flipper" style="transform-origin: 28px 40px"><path d="M30 42 6 22q-6 4-2 12l24 16z" fill="#9C7A45"/></g><g class="shore__flipper" style="transform-origin: 72px 40px; animation-direction: alternate-reverse"><path d="M70 42 94 22q6 4 2 12L72 50z" fill="#9C7A45"/></g><path d="M34 86 18 104q4 5 10 1l12-14z" fill="#9C7A45"/><path d="M66 86 82 104q-4 5-10 1L60 91z" fill="#9C7A45"/><ellipse cx="50" cy="16" rx="11" ry="13" fill="#B08B52"/><circle cx="45" cy="12" r="1.8" fill="#2a1a0b"/><circle cx="55" cy="12" r="1.8" fill="#2a1a0b"/><ellipse cx="50" cy="62" rx="30" ry="36" fill="#7A4A22"/><path d="M50 30l10 10-3 14H43l-3-14zM43 54h14l4 14-11 10-11-10zM39 79l11-1 11 1-4 13-7 3-7-3z" fill="#A9682F"/><path d="M26 44l14-4 3 14-17 6zM74 44l-14-4-3 14 17 6zM24 64l15-4 4 14-14 8zM76 64l-15-4-4 14 14 8z" fill="#94592A"/></svg></span>
+      </div>
+      <div class="shore__copy">
+        <p class="shore__label"><span>Let’s do work that matters.</span></p>
+        <h2 class="shore__title">Got something good in mind?</h2>
+        <p class="shore__text">If you’re working on something that brings people together or does some good for the planet, let’s talk about it!</p>
+        <div class="shore__acts">
+          <a class="shore__cta" href="https://www.linkedin.com/in/egiraud/" target="_blank" rel="noopener"><span style="--torn: var(--torn-shore-cta-1)">Find me on LinkedIn ↗</span></a>
+          <a class="shore__cta shore__cta--green" href="mailto:emilie.giraud.ww@gmail.com"><span style="--torn: var(--torn-shore-cta-2)">Email me</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="shore__sea" aria-hidden="true">
+    <svg class="shore__wave shore__wave--1" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 40q60-26 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V200H0z" fill="#8FCBC0"/><path d="M0 40q60-26 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0" fill="none" stroke="#FFFCF5" stroke-width="6" opacity=".8"/></svg>
+    <svg class="shore__wave shore__wave--2" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 80q80-30 160 0t160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0V200H0z" fill="#4FA39C"/></svg>
+    <svg class="shore__wave shore__wave--3" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 110q100-34 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0V200H0z" fill="#1E5F5C"/></svg>
+  </div>
+</footer>
+<!-- /partial:shore -->
 </body>
 </html>

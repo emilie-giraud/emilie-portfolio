@@ -988,6 +988,60 @@ img { display: block; }
   .work__cta span { padding: 0 14px 1px; }   /* as the Trail's buttons on phones */
 }
 
+/* ---------- the shore: the page bottom on every page (#ft-c, Sprint 6, v9 "back to the sea"; markup in partials/shore.html) ---------- */
+.shore { position: relative; margin-top: 10px; padding: clamp(88px, 8vw, 120px) 0 0; overflow: hidden; background-color: #EAD9B5; background-image: var(--grain); }
+/* torn top: the page shows through the tear */
+.shore::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: -1px; height: 24px; background: var(--page); clip-path: var(--torn-shore); }
+.shore__wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px); }
+.shore__beach { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px; min-height: clamp(380px, 34vw, 460px); }
+.shore__copy { position: relative; z-index: 2; grid-column: 2; padding-bottom: clamp(170px, 14vw, 210px); }
+.shore__label { display: inline-block; margin: 0; transform: rotate(-2deg); filter: drop-shadow(3px 3px 0 var(--forest)); }
+.shore__label span {
+  display: block; padding: 7px 14px 8px; background: var(--wildlife); color: var(--forest);
+  font: 700 16px/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; clip-path: var(--torn-shore-label);
+}
+.shore__title { margin: 20px 0 0; font: 400 clamp(32px, 3.6vw, 52px)/1.05 "Dela Gothic One", Impact, sans-serif; color: var(--forest); text-wrap: balance; }
+.shore__text { max-width: 46ch; margin: 14px 0 0; font: 400 18px/1.6 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
+.shore__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 26px; }
+.shore__cta { display: inline-flex; text-decoration: none; filter: drop-shadow(3px 3px 0 var(--gaming-ink)); transition: transform .2s; }
+.shore__cta span {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px 1px; background: var(--gaming); color: var(--gaming-ink);
+  font: 700 16px/1 "Atkinson Hyperlegible", Verdana, sans-serif; white-space: nowrap; clip-path: var(--torn); transition: background-color .2s, color .2s;
+}
+.shore__cta:hover { transform: translateY(-2px); }
+.shore__cta:hover span { background: var(--gaming-deep); color: var(--gaming-paper); }
+.shore__cta:active { transform: translateY(1px); }
+.shore__cta--green { filter: drop-shadow(3px 3px 0 var(--forest)); }
+.shore__cta--green span { background: var(--wildlife); color: var(--forest); }
+.shore__cta--green:hover span { background: var(--forest); color: var(--paper); }
+.shore__cta:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+/* the crawl: tracks only along the part already walked, the turtle on top, both under the waves */
+.shore__crawl { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.shore__tracks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.shore__trk { fill: none; stroke: rgba(74, 30, 13, .22); stroke-width: 26; stroke-dasharray: 4 7; }
+.shore__trk2 { fill: none; stroke: rgba(74, 30, 13, .16); stroke-width: 2; }
+.shore__turtle { position: absolute; left: 0; top: 0; width: clamp(74px, 7vw, 96px); filter: drop-shadow(4px 5px 0 rgba(74, 30, 13, .25)); }
+.shore__turtle svg { display: block; width: 100%; height: auto; }
+.shore__turtle.is-paddling .shore__flipper { animation: shore-paddle .5s ease-in-out infinite alternate; }
+@keyframes shore-paddle { to { transform: rotate(14deg); } }
+html:not(.js) .shore__crawl { display: none; }   /* without JS the turtle has nowhere to go */
+/* three torn-paper waves, each twice as wide as the page, drifting in loops */
+.shore__sea { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: clamp(150px, 13vw, 190px); pointer-events: none; }
+.shore__wave { position: absolute; left: 0; width: 200%; height: 100%; animation: shore-drift 18s linear infinite; }
+.shore__wave--1 { bottom: 0; animation-duration: 26s; }
+.shore__wave--2 { bottom: -18px; animation-duration: 19s; animation-direction: reverse; }
+.shore__wave--3 { bottom: -44px; animation-duration: 14s; }
+@keyframes shore-drift { to { transform: translateX(-50%); } }
+@media (max-width: 860px) {
+  .shore__beach { grid-template-columns: minmax(0, 1fr); }
+  .shore__copy { grid-column: 1; padding-bottom: clamp(300px, 80vw, 380px); }   /* sand for the crawl to happen on */
+  .shore__turtle { width: 62px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shore__wave, .shore__turtle .shore__flipper { animation: none !important; }
+  .shore__cta, .shore__cta span { transition: none !important; }
+}
+
 /* ---------- phone layout ---------- */
 @media (max-width: 700px) {
   .hero {

@@ -138,6 +138,9 @@ export async function runS6({ open, evaluate, shot, S, ORIGIN, sleep }) {
     if (/©|copyright|Barcelona|Spain|Back to the sea\./i.test(t)) bad(`8 · footer text has a copyright, location or caption: "${t}"`);
     if ((await evaluate(`document.querySelectorAll('footer').length`)) !== 1) bad('8 · more than one footer');
     note(`- 8 · footer text: "${t}"`);
+    // the shared copy: every page carries the current partials/shore.html
+    try { execFileSync(process.execPath, [join(import.meta.dirname, 'sync_partials.mjs'), '--check'], { stdio: 'pipe' }); note('- 8 · every page carries the current partials/shore.html'); }
+    catch (e) { bad('8 · page(s) out of date with partials/shore.html (run node tools/sync_partials.mjs): ' + String(e.stdout).trim()); }
     // 9: the turtle, with reduced motion so it sits exactly where the scroll puts it
     for (const [w, h, touch] of [[1440, 900, false], [390, 844, true]]) {
       await go(w, h, touch, true);
@@ -301,3 +304,4 @@ export async function shootS6({ open, evaluate, shot, S, ORIGIN, sleep }, refDir
   }
 }
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
