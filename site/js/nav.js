@@ -4,7 +4,8 @@
    - Let's connect is a link to its sheet in the HTML (the no-JS fallback, CSS :target); here it becomes the sheet's button.
    - Copy: the email goes to the clipboard ("Copied"); if that's refused, the address is selected instead ("Selected").
    - Language group: the forest pill slides to the pressed language (FR / ES / CA stay disabled until translated).
-   - Current section: the link whose section top is above 35% of the window gets aria-current.
+   - Current section: the link whose section top is above 35% of the window gets aria-current. On a case page (Sprint 7) there are
+     no sections: 'Selected work' is marked current in the HTML, and the work card and menu row of this page get aria-current=page.
    - Partially sticky bar: hides while scrolling down, back on any scroll up, near the top, on focus; stays while a panel is open.
    Layout and motion are CSS; without this file the bar shows the links and the page reads the same. */
 (() => {
@@ -106,7 +107,10 @@
   const sections = ids.map(id => document.getElementById(id)).filter(Boolean);
   const marked = [...nav.querySelectorAll('[data-section]')];
   let current = '';
+  const here = location.pathname.replace(/index.html$/, '');
+  nav.querySelectorAll('a.nav__work, a.nav__row').forEach(a => { if (new URL(a.href).pathname.replace(/index.html$/, '') === here) a.setAttribute('aria-current', 'page'); });
   function spy() {
+    if (!sections.length) return;   // a case page: the current section is set in the HTML
     const line = innerHeight * 0.35;
     let id = sections[0].id;
     sections.forEach(s => { if (s.getBoundingClientRect().top < line) id = s.id; });
