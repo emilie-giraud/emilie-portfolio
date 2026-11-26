@@ -366,9 +366,13 @@ img { display: block; }
   overflow: hidden;
   container-type: size;
   background: var(--page);
-  touch-action: manipulation;
+  touch-action: pan-y;   /* Sprint 6: sideways drags move the seam (hero.js); vertical ones still scroll the page */
+  user-select: none; -webkit-user-select: none;
   transition: --x .75s var(--ease);
 }
+.hero img { -webkit-user-drag: none; }
+/* while dragging, the seam follows the finger with no transition */
+.hero.is-drag { transition: none !important; cursor: grabbing; }
 
 .world { position: absolute; inset: 0; }
 .world--wildlife {
@@ -414,6 +418,24 @@ img { display: block; }
 }
 
 .hero__edge { position: absolute; left: 0; right: 0; bottom: 0; height: 11%; z-index: 3; pointer-events: none; background: linear-gradient(to bottom, rgba(246, 242, 234, 0), rgba(246, 242, 234, .7) 55%, var(--page)); }
+
+/* ---------- swipe hint (Sprint 6): touch devices only, bottom centre, gone after the first swipe or tag tap ---------- */
+.hero__swipe { position: absolute; z-index: 6; left: 50%; bottom: 16px; display: none; margin: 0; translate: -50% 0; pointer-events: none; transition: opacity .4s; }
+.hero__swipe span {
+  display: block; padding: 7px 14px 8px; border-radius: 999px; background: rgba(30, 58, 47, .85); color: var(--paper);
+  font: 700 13px/1 "Atkinson Hyperlegible", Verdana, sans-serif; letter-spacing: .02em; white-space: nowrap;
+}
+.hero__swipe.is-gone { opacity: 0; }
+@media (hover: none), (pointer: coarse) {
+  .js .hero__swipe { display: block; }
+  .hero__swipe span { animation: hero-nudge 2.4s ease-in-out infinite; }
+}
+@keyframes hero-nudge { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .hero__swipe span { animation: none; } }
+/* narrow phones: no room between the two labels, so the hint sits just above them (same top as the phone .choice rule) */
+@media (max-width: 400px) {
+  .hero__swipe { bottom: calc(100cqh - min(calc(100cqh - .13 * var(--fh) - 30px), calc(100cqh - var(--lf) - 28px - 26px)) + 10px); }
+}
 
 /* ---------- choice labels ---------- */
 .choice {
@@ -1024,7 +1046,7 @@ img { display: block; }
 .shore__turtle svg { display: block; width: 100%; height: auto; }
 .shore__turtle.is-paddling .shore__flipper { animation: shore-paddle .5s ease-in-out infinite alternate; }
 @keyframes shore-paddle { to { transform: rotate(14deg); } }
-html:not(.js) .shore__crawl { display: none; }   /* without JS the turtle has nowhere to go */
+.no-js .shore__crawl { display: none; }   /* without JS the turtle has nowhere to go */
 /* three torn-paper waves, each twice as wide as the page, drifting in loops */
 .shore__sea { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: clamp(150px, 13vw, 190px); pointer-events: none; }
 .shore__wave { position: absolute; left: 0; width: 200%; height: 100%; animation: shore-drift 18s linear infinite; }

@@ -218,12 +218,25 @@ export async function runS6({ open, evaluate, shot, S, ORIGIN, sleep }) {
       if (res.right !== 'gam') bad(`11 · ${w}px ${kind}: dragging right 30% left ${res.right}, not Gaming`);
       if (res.left !== 'eco') bad(`11 · ${w}px ${kind}: dragging left 30% left ${res.left}, not Wildlife`);
       if (res.short !== 'none') bad(`11 · ${w}px ${kind}: a 10% drag left ${res.short}, not the middle`);
-      // a drag that starts on a tag is a drag, not a click on the tag
+      // a drag that starts on a tag is a drag, not a click on the tag (inwards from the Wildlife tag, so it stays on screen)
       await evaluate(`__hero.set('none'); __clicks = 0; true`); await sleep(800);
-      const g = await evaluate(`(() => { const r = document.querySelector('.choice--gaming').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+      const g = await evaluate(`(() => { const r = document.querySelector('.choice--wildlife').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
       await drag(kind, g.x, g.y, -r.w * .3, 0); res.fromTag = await side(); res.clicks = await evaluate('__clicks');
       if (res.clicks) bad(`11 · ${w}px ${kind}: a drag fired ${res.clicks} tag click(s)`);
-      if (res.fromTag !== 'eco') bad(`11 · ${w}px ${kind}: a drag left from the Gaming tag ended on ${res.fromTag}`);
+      if (res.fromTag !== 'eco') bad(`11 · ${w}px ${kind}: a drag left from the Wildlife tag ended on ${res.fromTag}`);
+      // a plain tap (or click) on a label still picks that side
+      await evaluate(`__hero.set('none'); __clicks = 0; true`); await sleep(800);
+      const gt = await evaluate(`(() => { const r = document.querySelector('.choice--gaming').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+      if (kind === 'touch') { await S('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [gt] }); await S('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
+      else { for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await S('Input.dispatchMouseEvent', { type, x: gt.x, y: gt.y, button: 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount: 1, pointerType: 'mouse' }); }
+      await sleep(900); res.tap = await side() + ' (' + await evaluate('__clicks') + ' click)';
+      if (!res.tap.startsWith('gam (1')) bad(`11 · ${w}px ${kind}: a tap on "Gaming?" gave ${res.tap}`);
+      // a mouse drag that ends outside the hero keeps the side it chose
+      if (kind === 'mouse') {
+        await evaluate(`__hero.set('none'); true`); await sleep(800);
+        await drag(kind, r.l + r.w * .2, y0, -r.w * .4, 0); res.offEdge = await side();
+        if (res.offEdge !== 'eco') bad(`11 · ${w}px mouse: a drag off the left edge ended on ${res.offEdge}`);
+      }
       // a vertical touch scroll leaves the seam alone
       if (kind === 'touch') {
         await evaluate(`__hero.set('none'); true`); await sleep(800);
@@ -232,7 +245,7 @@ export async function runS6({ open, evaluate, shot, S, ORIGIN, sleep }) {
         const x2 = await evaluate(`getComputedStyle(document.querySelector('.hero')).getPropertyValue('--x')`);
         if (res.vertical !== 'none' || x1 !== x2) bad(`11 · ${w}px: a vertical swipe changed the seam (${x1} → ${x2}, ${res.vertical})`);
       }
-      note(`- 11 · ${w}px ${kind}: right → ${res.right}, left → ${res.left}, short → ${res.short}, from the tag → ${res.fromTag} (${res.clicks} clicks)${res.vertical ? ', vertical → ' + res.vertical : ''}`);
+      note(`- 11 · ${w}px ${kind}: right → ${res.right}, left → ${res.left}, short → ${res.short}, from the tag → ${res.fromTag} (${res.clicks} clicks)${res.vertical ? ', vertical → ' + res.vertical : ''}${res.offEdge ? ', off the edge → ' + res.offEdge : ''}, tap on Gaming? → ${res.tap}`);
     }
     // 12: the hint shows on coarse pointers only, and goes after the first swipe
     for (const [w, h, touch] of [[390, 844, true], [1440, 900, false]]) {
@@ -292,7 +305,7 @@ export async function shootS6({ open, evaluate, shot, S, ORIGIN, sleep }, refDir
         const r = await evaluate(`(() => { const r = document.querySelector('${I.stage}').getBoundingClientRect(); return { x: r.left + r.width * (.5 - ${dx} / 2), y: r.top + r.height * .25, w: r.width }; })()`);
         await swipe(r.x, r.y, r.w * dx);
       }
-      await save(`390-hero-${n}`, true);
+      await save(`390-hero-${n}`);   // the screen, not the whole page
     }
   }
   return files;

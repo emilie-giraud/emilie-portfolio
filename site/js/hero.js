@@ -137,8 +137,9 @@
   }
 
   /* ---------- state ---------- */
-  function setSide(s) {
-    if (s === side) return;
+  // force: re-apply even when s is already the side (after a drag the seam has to settle back)
+  function setSide(s, force = false) {
+    if (s === side && !force) return;
     side = s;
     wrap.dataset.side = s;
     btn.gam.setAttribute('aria-pressed', String(s === 'gam'));
@@ -152,6 +153,7 @@
   /* ---------- desktop pointer ---------- */
   wrap.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
+    if (drag?.on || hoverHold(e)) return;   // a drag (or the moment just after one) owns the seam
     const r = hero.getBoundingClientRect();
     aim((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1);
     if (e.target.closest('.story, .choice') || e.clientY > r.bottom) return;
@@ -167,14 +169,61 @@
   wrap.addEventListener('pointerleave', e => {
     if (e.pointerType !== 'mouse') return;
     aim(0, 0);
+    if (drag?.on || held) { held = null; return; }   // a drag that ends outside keeps the side it chose
     setSide('none');
   });
+
+  /* ---------- seam drag (Sprint 6): swipe or drag sideways; on release it settles on a side or the middle ---------- */
+  // A gesture becomes a drag after 10px sideways that beats the vertical movement; a touch that first moves
+  // more than 14px vertically is left to the page (touch-action: pan-y). Drags may start on a label: then the
+  // label's click is swallowed. The hint fades after the first swipe or tag tap.
+  const hint = hero.querySelector('.hero__swipe');
+  const DRAG_START = 10, SCROLL_FIRST = 14;
+  let drag = null, swallowClick = false, held = null;
+  const hideHint = () => hint && hint.classList.add('is-gone');
+  // after a mouse drag, hover leaves the seam alone until the mouse has moved on 60px (or left the hero)
+  const hoverHold = e => { if (!held) return false; if (Math.hypot(e.clientX - held.x, e.clientY - held.y) < 60) return true; held = null; return false; };
+  hero.addEventListener('pointerdown', e => {
+    if (e.button > 0 || e.target.closest('.story')) return;
+    drag = { id: e.pointerId, type: e.pointerType, x: e.clientX, y: e.clientY, s0: Math.max(-8, Math.min(108, seam)), on: false, x1: seam };
+  });
+  hero.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on) {
+      if (Math.abs(dx) < DRAG_START || Math.abs(dx) < Math.abs(dy)) {
+        if (Math.abs(dy) > SCROLL_FIRST && drag.type !== 'mouse') drag = null;   // a scroll, not a swipe
+        return;
+      }
+      drag.on = true;
+      hero.classList.add('is-drag');
+      try { hero.setPointerCapture(drag.id); } catch (_) { /* the pointer may be gone already */ }
+      hideHint();
+    }
+    drag.x1 = Math.max(-8, Math.min(108, drag.s0 + dx / hero.clientWidth * 120));
+    hero.style.setProperty('--x', drag.x1 + '%');
+  });
+  const endDrag = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag;
+    drag = null;
+    if (!d.on) return;
+    hero.classList.remove('is-drag');
+    swallowClick = true;
+    setTimeout(() => { swallowClick = false; }, 0);
+    if (d.type === 'mouse') held = { x: e.clientX, y: e.clientY };
+    setSide(d.x1 > 62 ? 'gam' : d.x1 < 38 ? 'eco' : 'none', true);
+  };
+  hero.addEventListener('pointerup', endDrag);
+  hero.addEventListener('pointercancel', endDrag);
+  hero.addEventListener('click', e => { if (swallowClick) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 
   /* ---------- labels: hover (mouse), tap and keyboard (toggle) ---------- */
   wrap.addEventListener('pointerdown', e => { lastPointer = e.pointerType; }, true);
   for (const s of ['gam', 'eco']) {
     btn[s].addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setSide(s); });
     btn[s].addEventListener('click', e => {
+      hideHint();
       const toggle = e.detail === 0 || lastPointer !== 'mouse';   // keyboard or touch
       setSide(toggle && side === s ? 'none' : s);
       lastPointer = 'mouse';
@@ -205,4 +254,7 @@
   if (document.fonts) document.fonts.ready.then(relayout);
   wrap.dataset.side = 'none';
   relayout();
+
+  // read by tools/s6.mjs (check 11): set a side as a tap would, read the current one
+  window.__hero = { set: s => setSide(s, true), get: () => side };
 })();
