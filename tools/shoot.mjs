@@ -662,10 +662,11 @@ for (const w of [1440, 1100, 900]) {
     return { x: r.left, y: r.top, w: r.width, h: r.height, cx0: c.left, cx1: c.right, text: li.textContent }; })`);
   const out = [];
   for (const [i, p] of pills.entries()) {
-    const clip = { x: p.x, y: p.y, width: p.w, height: p.h };
+    // 3px trimmed top and bottom so the forest border (2px + anti-aliasing) never counts as text ink
+    const clip = { x: p.x, y: p.y + 3, width: p.w, height: p.h - 6 };
     const img = decodePng(await shot(`s5-pill-${i + 1}-4x.png`, false, clip));
     const FOREST = [0x1E, 0x3A, 0x2F], GREEN = [0x9B, 0xC0, 0x62];
-    const inner = p.h / 2;   // 2px border top and bottom: the inner centre is the box centre
+    const inner = (p.h - 6) / 2;   // equal borders: the inner centre is the box centre
     const cap = inkSpan(img, p.cx0 - p.x + .5, p.cx1 - p.x - .5, c => dist(c, FOREST) < 120, 4);
     // the dot: 10px wide, 14px in from the pill's left edge (2px border + 12px padding)
     const dot = inkSpan(img, 15, 23, c => dist(c, GREEN) < 60, 4);
