@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- her live page title -->
+<title>Back to the Sea | Émilie</title>
+<meta name="description" content="Griselda-Pepita spent a year in recovery. Then, with a satellite tag on her shell, she crossed from the Mediterranean into the Atlantic.">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/brand/favicon-kangaroo.png">
+<script>document.documentElement.className = 'js';</script>
+<link rel="preload" href="../../fonts/dela-gothic-one-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/main.css">
+<link rel="stylesheet" href="../../css/case.css">
+<script src="../../js/nav.js" defer></script>
+<script src="../../js/shore.js" defer></script>
+<script src="../../js/case.js" defer></script>
+</head>
+<body>
+<!-- NEEDS EMILIE APPROVAL: "Skip to content" -->
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- partial:nav-work -->
+<!-- Nav for the case pages (Sprint 7, partials/nav-work.html, copied by tools/sync_partials.mjs): the homepage nav v8 (Sprint 5): logo + Let's connect on the left; places, Selected work ▾ and the language group on the right.
+     ≤1060px: logo + Let's connect + the round menu button (the menu sheet). The sheets sit right after their buttons,
+     so Tab goes from a button straight into its open sheet. On a case page "Selected work" is the current section (bold), and nav.js gives the
+     current page's work panel card and menu row aria-current="page". nav.js: panels, hiding bar, current section, languages, copy.
+     Without JS: Let's connect is a link that shows its sheet (:target); Selected work and the menu button are hidden,
+     and below 1060px the links and languages wrap onto a second row. -->
+<header class="nav" id="nav">
+  <nav class="nav__bar" aria-label="Main">
+    <a class="nav__logo" href="../../" aria-label="emilie."><img class="nav__sticker" src="../../assets/brand/sticker-bear.webp" alt="" width="240" height="238"><span class="nav__wordmark">emilie.</span></a>
+    <!-- "Let’s connect" without the ↗ (Thomas's styling choice). NEEDS EMILIE APPROVAL. nav.js turns this link into the sheet's button -->
+    <a class="nav__cta" href="#nav-connect" data-panel="connect"><span class="nav__cta-paper">Let’s connect</span></a>
+    <!-- NEEDS EMILIE APPROVAL: "Got something good in mind?", the sentence (her live contact section, ending in "!"), "Copied" / "Selected" -->
+    <div class="nav__sheet nav__sheet--connect" id="nav-connect" role="region" aria-label="Let’s connect">
+      <div class="nav__sheet-paper">
+        <h4 class="nav__connect-title">Got something good in mind?</h4>
+        <p class="nav__connect-text">If you’re working on something that brings people together or does some good for the planet, let’s talk about it!</p>
+        <a class="nav__linkedin" href="https://www.linkedin.com/in/egiraud/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#1E3A2F"/><path d="M7 10v7M7 7v.01M11 17v-7m0 3.2c0-2 1.2-3.3 2.9-3.3S16.5 11 16.5 13v4" stroke="#F7F1E3" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>Find me on LinkedIn ↗</a>
+        <div class="nav__email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E3A2F" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><span class="nav__email-address">emilie.giraud.ww@gmail.com</span><button class="nav__copy" type="button" aria-label="Copy email address" title="Copy email address"><svg class="nav__copy-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="nav__copy-ok" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span class="nav__copied" role="status"></span></div>
+      </div>
+    </div>
+    <ul class="nav__links">
+      <li><a href="../../#about" data-section="about">About</a></li><li><a href="../../#what-i-do" data-section="what-i-do">What I do</a></li><li><a href="../../#experience" data-section="experience">Experience</a></li><li><a href="../../#wildlife" data-section="wildlife">Wildlife</a></li>
+      <li class="nav__work-item">
+        <button class="nav__work-btn" type="button" data-panel="work" data-section="work" aria-current="true" aria-expanded="false" aria-controls="nav-work">Selected work<svg class="nav__chevron" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <!-- NEEDS EMILIE APPROVAL: "Selected work.", the kickers and link lines, "Community in games" (for "Communications & community in games").
+             Addresses as on her live site (Sprint 7: work/sea-turtles/, work/back-to-the-sea/, work/communications-in-games/) -->
+        <div class="nav__sheet nav__sheet--work" id="nav-work" role="region" aria-label="Selected work">
+          <div class="nav__sheet-paper">
+            <div class="nav__work-head"><p class="nav__work-heading">Selected work<span class="nav__work-dot"><span class="visually-hidden">.</span></span></p></div>
+            <ul class="nav__works">
+          <li><a class="nav__work nav__work--wild" href="../../work/sea-turtles/"><img src="../../assets/work/eg-loggerhead-beach.webp" width="512" height="640" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Catalan coast</p><p class="nav__work-title">Sea turtle on the beach?</p><span class="nav__work-go">Explore the campaign ›</span></a></li>
+          <li><a class="nav__work nav__work--wild" href="../../work/back-to-the-sea/"><img src="../../assets/work/eg-loggerhead-at-sea.webp" width="640" height="427" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Self-initiated portfolio project</p><p class="nav__work-title">Back to the Sea</p><span class="nav__work-go">Explore the story ›</span></a></li>
+          <li><a class="nav__work nav__work--games" href="../../work/communications-in-games/"><img src="../../assets/work/eg-console-mobile.webp" width="640" height="572" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Professional case study</p><p class="nav__work-title">Community in games</p><span class="nav__work-go">Explore the case studies ›</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <!-- Languages as on her current site. English only for now: FR / ES / CA switch on once every line is translated
+         (Thomas, 26 Nov, reconfirmed for Sprint 5). NEEDS EMILIE APPROVAL: the "coming soon" tooltips -->
+    <div class="nav__langs nav__langs--bar" role="group" aria-label="Website language"><span class="nav__langs-pill" aria-hidden="true"></span><button type="button" lang="en" aria-pressed="true" aria-label="English">EN</button><button type="button" lang="fr" aria-pressed="false" aria-label="Français" title="Français: coming soon" disabled>FR</button><button type="button" lang="es" aria-pressed="false" aria-label="Español" title="Español: coming soon" disabled>ES</button><button type="button" lang="ca" aria-pressed="false" aria-label="Català" title="Català: coming soon" disabled>CA</button></div>
+    <button class="nav__menu" type="button" data-panel="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span class="nav__menu-bars" aria-hidden="true"></span></button>
+    <!-- NEEDS EMILIE APPROVAL: "Language" -->
+    <div class="nav__sheet nav__sheet--menu" id="nav-menu" role="region" aria-label="Menu">
+      <div class="nav__sheet-paper">
+        <ul class="nav__places"><li><a href="../../#about" data-section="about">About</a></li><li><a href="../../#what-i-do" data-section="what-i-do">What I do</a></li><li><a href="../../#experience" data-section="experience">Experience</a></li><li><a href="../../#wildlife" data-section="wildlife">Wildlife</a></li></ul>
+        <p class="nav__menu-head">Selected work</p>
+        <ul class="nav__rows">
+        <li><a class="nav__row" href="../../work/sea-turtles/"><img src="../../assets/work/eg-loggerhead-beach.webp" width="512" height="640" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Sea turtle on the beach?</span><span class="nav__row-kicker">Catalan coast</span></span></a></li>
+        <li><a class="nav__row" href="../../work/back-to-the-sea/"><img src="../../assets/work/eg-loggerhead-at-sea.webp" width="640" height="427" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Back to the Sea</span><span class="nav__row-kicker">Self-initiated portfolio project</span></span></a></li>
+        <li><a class="nav__row" href="../../work/communications-in-games/"><img src="../../assets/work/eg-console-mobile.webp" width="640" height="572" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Community in games</span><span class="nav__row-kicker">Professional case study</span></span></a></li>
+        </ul>
+        <div class="nav__menu-lang">
+          <p class="nav__menu-head">Language</p>
+          <div class="nav__langs nav__langs--menu" role="group" aria-label="Website language"><span class="nav__langs-pill" aria-hidden="true"></span><button type="button" lang="en" aria-pressed="true" aria-label="English">EN</button><button type="button" lang="fr" aria-pressed="false" aria-label="Français" title="Français: coming soon" disabled>FR</button><button type="button" lang="es" aria-pressed="false" aria-label="Español" title="Español: coming soon" disabled>ES</button><button type="button" lang="ca" aria-pressed="false" aria-label="Català" title="Català: coming soon" disabled>CA</button></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<!-- /partial:nav-work -->
+
+<!-- Back to the Sea (Sprint 7, S7.5, C · Brief in the margin): the story as the page CRAM would publish, her concept brief
+     pinned as sage notes in the margin. Copy: content.md "CASE STUDY: Back to the Sea" -->
+<main class="case case--sea" id="main">
+  <div class="case-wrap"><a class="case-back" href="../../#work"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><!-- NEEDS EMILIE APPROVAL: "Back to main page" (hers, kept per page) -->Back to main page</a></div>
+
+  <header class="case-wrap case-head">
+    <div>
+      <p class="case-head__tag"><span class="wildlife__label"><span style="--torn: var(--torn-case-tag-1)">Self-initiated portfolio project</span></span></p>
+      <!-- NEEDS EMILIE APPROVAL: the decorative green title dot -->
+      <h1 class="case-head__title">Back to the Sea<span class="wildlife__dot"><span class="visually-hidden">.</span></span></h1>
+      <p class="case-lead">Griselda-Pepita spent a year in recovery. Then, with a satellite tag on her shell, she crossed from the Mediterranean into the Atlantic.</p>
+      <!-- NEEDS EMILIE APPROVAL: "Follow her story" removed from the header (Thomas: it only scrolled to the next block);
+           the skill tags (her own skill names from "What I'm good at", newly used here). Skills, not links. -->
+      <ul class="case-chips" aria-label="Skills"><li><span class="case-chip case-chip--skill">Visual storytelling</span></li><li><span class="case-chip case-chip--skill">Websites</span></li><li><span class="case-chip case-chip--skill">Content</span></li><li><span class="case-chip case-chip--skill">Campaigns</span></li></ul>
+    </div>
+    <figure class="case-head__art"><img src="../../assets/work/eg-loggerhead-at-sea.webp" width="640" height="427" alt="Illustration of a loggerhead swimming with a small satellite tag and antenna"></figure>
+  </header>
+
+  <section class="sea-desk" aria-label="The concept page">
+    <div class="case-wrap sea-grid">
+      <div class="sea-row">
+        <section class="sea-page" id="story" aria-labelledby="story-h">
+          <p><span class="work__tab">Adult female loggerhead · <i>Caretta caretta</i></span></p>
+          <h2 class="case-h2" id="story-h">Griselda-Pepita’s story</h2>
+          <p class="case-lead">When a fishing crew brought her in, she weighed <strong>43 kg</strong> and could barely move her hind flippers. A year later she was back at sea. The care in between made that journey possible.</p>
+          <ol class="sea-steps">
+            <li><p class="sea-when"><time datetime="2024-09-20">20 September 2024</time></p><h3 class="case-h3">A fishing crew calls for help</h3><p class="case-text">The <i>San José I</i> crew caught her accidentally off the Catalan coast. At CRAM, X-rays and a CT scan showed an old shell fracture reaching her spine and affecting her spinal cord.</p></li>
+            <li><p class="sea-when">One year in care</p><h3 class="case-h3">Healing a broken shell</h3><p class="case-text">CRAM’s team cleaned and dressed the wound to support healing and keep water out. In intensive care she received regular wound care, daily food and a clean tank. She began eating again on her third day.</p></li>
+            <li><p class="sea-when"><time datetime="2025-09-22">22 September 2025</time></p><h3 class="case-h3">Released with a satellite tag</h3><p class="case-text">After a year of rehabilitation, she returned to the sea. El Prat de Llobregat City Council supported the tag that lets CRAM follow her movements after release.</p></li>
+          </ol>
+          <figure class="case-print sea-release"><img src="../../assets/work/back-to-the-sea/release-illustration-1200.webp" srcset="../../assets/work/back-to-the-sea/release-illustration-700.webp 700w, ../../assets/work/back-to-the-sea/release-illustration-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 760px" width="1200" height="800" loading="lazy" decoding="async" alt="Illustrated reconstruction of an adult loggerhead with a satellite tag crawling into the surf"><figcaption>Illustrated reconstruction of the release. Griselda-Pepita returned to the sea on 22 September 2025.</figcaption></figure>
+        </section>
+        <div class="sea-notes">
+          <aside class="sea-note sea-note--brief" id="impact" aria-labelledby="impact-h"><div class="case-card" style="--torn: var(--torn-case-card-1)">
+            <p class="wildlife__label"><span style="--torn: var(--torn-case-tag-2)">Portfolio concept</span></p>
+            <h2 class="sea-note__title" id="impact-h">Awareness and donations</h2>
+            <p class="case-text"><a href="https://cram.org/seguimiento-tortugas-satelite/" target="_blank" rel="noopener">CRAM’s <em>Satellite tracking</em> page</a> already lets visitors explore the real maps and see who supported each tag. Griselda-Pepita’s rescue and recovery are told in separate updates. This concept gives her a featured story on that same page and brings visitors back to the original tracker.</p>
+          </div></aside>
+          <aside class="sea-note" aria-labelledby="live-h"><div class="case-card" style="--torn: var(--torn-case-card-2)">
+            <h3 class="sea-note__title" id="live-h">Where it would live</h3>
+            <p class="case-text">On CRAM’s existing <strong>Research and Conservation → Satellite tracking</strong> page, above the list of tracked turtles. Release news, social posts and council updates could link directly to her story.</p>
+          </div></aside>
+        </div>
+      </div>
+
+      <div class="sea-row">
+        <section class="sea-page" id="tracking" aria-labelledby="tracking-h">
+          <h2 class="case-h2" id="tracking-h">From the Mediterranean to the Azores</h2>
+          <p class="case-lead">CRAM reported her in the Gulf of Cádiz after she crossed Gibraltar, about two months after release. By <strong>25 February 2026</strong>, El Prat City Council reported that she had reached the Azores, roughly five months after her release. The update gives no exact arrival date.</p>
+          <figure class="case-print sea-map"><a href="https://cram.org/seguimiento-tortugas-satelite/" target="_blank" rel="noopener" aria-label="Open Griselda-Pepita’s original satellite tracking map on CRAM’s website"><img src="../../assets/work/back-to-the-sea/cram-tracker-1175.webp" srcset="../../assets/work/back-to-the-sea/cram-tracker-700.webp 700w, ../../assets/work/back-to-the-sea/cram-tracker-1175.webp 1175w" sizes="(max-width: 860px) 92vw, 760px" width="1175" height="632" loading="lazy" decoding="async" alt="Screenshot of CRAM’s tracking page showing Griselda-Pepita’s track from the Catalan coast through Gibraltar and into the Atlantic"></a><figcaption>Original map preview from CRAM · satellite data Argos / CLS · map © OpenStreetMap contributors</figcaption></figure>
+          <p class="sea-tracker"><a class="work__cta work__cta--green" href="https://cram.org/seguimiento-tortugas-satelite/" target="_blank" rel="noopener"><span style="--torn: var(--torn-case-tag-3)">Open CRAM’s interactive tracker<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>
+          <div class="quiz" role="group" aria-labelledby="quiz-h"><div class="case-card" style="--torn: var(--torn-case-card-3)">
+            <p class="quiz__tab"><span class="work__tab work__tab--place">Quick quiz</span></p>
+            <h3 class="case-h3" id="quiz-h">Roughly how far did Griselda-Pepita travel along the route shown?</h3>
+            <p class="quiz__hint">Pick a distance to check your guess.</p>
+            <div class="quiz__choices"><button type="button" aria-pressed="false">1,500 km</button><button type="button" aria-pressed="false">2,500 km</button><button type="button" aria-pressed="false" data-correct>About 4,000 km</button></div>
+            <p class="quiz__result" role="status" aria-atomic="true" data-retry="Not quite. Try another distance!" data-success="You got it!" data-answer="About 4,000 km, estimated from the route and the map scale."></p>
+          </div></div>
+          <!-- #support is new (her section had no id) -->
+          <div class="sea-support" id="support">
+            <h2 class="case-h2">Help more turtles get back to sea</h2>
+            <p class="case-lead">Before Griselda-Pepita could cross an ocean, she spent a year in the care of people who helped her swim again. Your donation helps them do it all over again.</p>
+            <a class="work__cta work__cta--orange" href="https://cram.org/ayuda/donacion/" target="_blank" rel="noopener"><span style="--torn: var(--torn-case-tag-4)">Donate to Fundació CRAM<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </section>
+        <div class="sea-notes">
+          <aside class="sea-note sea-note--left" aria-labelledby="goals-h"><div class="case-card" style="--torn: var(--torn-case-card-4)">
+            <h3 class="sea-note__title" id="goals-h">Campaign objectives</h3>
+            <p class="case-text"><strong>Awareness:</strong> help visitors understand what goes into sea turtle rescue and rehabilitation, and what tagging reveals after release. <strong>Donations:</strong> give people who connect with Griselda-Pepita’s story a direct way to support care for more turtles.</p>
+          </div></aside>
+          <aside class="sea-note" aria-labelledby="measure-h"><div class="case-card" style="--torn: var(--torn-case-card-5)">
+            <h3 class="sea-note__title" id="measure-h">How to measure it</h3>
+            <p class="case-text">For awareness, track story completion and tracker opens, then check understanding in a short visitor test. For donations, track clicks to CRAM’s donation page and, if CRAM can share aggregate figures, completed gifts attributed to the case-study link. Compare rates with the existing page where comparable data exists.</p>
+          </div></aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="case-wrap sea-foot" aria-label="Sources">
+    <p>An independent concept inspired by Fundació CRAM. The turtle images are illustrations.</p>
+    <ul class="case-src">
+      <li><a href="https://cram.org/ca/senyora-pepita-fractura-closca/" target="_blank" rel="noopener">CRAM’s intake and treatment story</a></li>
+      <li><a href="https://cram.org/ca/griselda-vuelve-a-casa/" target="_blank" rel="noopener">CRAM’s release story</a></li>
+      <li><a href="https://cram.org/mapa-griselda-cruzado-estrecho/" target="_blank" rel="noopener">CRAM’s Gibraltar update</a></li>
+      <li><a href="https://www.elprat.cat/node/688899" target="_blank" rel="noopener">El Prat City Council’s Azores update</a></li>
+    </ul>
+  </aside>
+</main>
+
+<!-- partial:shore -->
+<!-- The shore (Sprint 6, v9 "back to the sea"): the page bottom on every page. Sand band with a torn top, Emilie's contact copy,
+     three drifting torn-paper waves, and a paper loggerhead that crawls from the dune into the sea as you scroll (js/shore.js).
+     No copyright, location or caption line (removed on purpose). The turtle is a simple drawn SVG for now (Thomas, 26 Nov).
+     NEEDS EMILIE APPROVAL: "Let’s do work that matters.", the contact sentence ending in "!", "Email me" -->
+<footer class="shore" id="ft-c">
+  <div class="shore__wrap">
+    <div class="shore__beach">
+      <div class="shore__crawl" aria-hidden="true">
+        <svg class="shore__tracks"><path class="shore__trk2"/><path class="shore__trk"/></svg>
+        <span class="shore__turtle"><svg viewBox="0 0 100 120"><g class="shore__flipper" style="transform-origin: 28px 40px"><path d="M30 42 6 22q-6 4-2 12l24 16z" fill="#9C7A45"/></g><g class="shore__flipper" style="transform-origin: 72px 40px; animation-direction: alternate-reverse"><path d="M70 42 94 22q6 4 2 12L72 50z" fill="#9C7A45"/></g><path d="M34 86 18 104q4 5 10 1l12-14z" fill="#9C7A45"/><path d="M66 86 82 104q-4 5-10 1L60 91z" fill="#9C7A45"/><ellipse cx="50" cy="16" rx="11" ry="13" fill="#B08B52"/><circle cx="45" cy="12" r="1.8" fill="#2a1a0b"/><circle cx="55" cy="12" r="1.8" fill="#2a1a0b"/><ellipse cx="50" cy="62" rx="30" ry="36" fill="#7A4A22"/><path d="M50 30l10 10-3 14H43l-3-14zM43 54h14l4 14-11 10-11-10zM39 79l11-1 11 1-4 13-7 3-7-3z" fill="#A9682F"/><path d="M26 44l14-4 3 14-17 6zM74 44l-14-4-3 14 17 6zM24 64l15-4 4 14-14 8zM76 64l-15-4-4 14 14 8z" fill="#94592A"/></svg></span>
+      </div>
+      <div class="shore__copy">
+        <p class="shore__label"><span>Let’s do work that matters.</span></p>
+        <h2 class="shore__title">Got something good in mind?</h2>
+        <p class="shore__text">If you’re working on something that brings people together or does some good for the planet, let’s talk about it!</p>
+        <div class="shore__acts">
+          <a class="shore__cta" href="https://www.linkedin.com/in/egiraud/" target="_blank" rel="noopener"><span style="--torn: var(--torn-shore-cta-1)">Find me on LinkedIn ↗</span></a>
+          <a class="shore__cta shore__cta--green" href="mailto:emilie.giraud.ww@gmail.com"><span style="--torn: var(--torn-shore-cta-2)">Email me</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="shore__sea" aria-hidden="true">
+    <svg class="shore__wave shore__wave--1" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 40q60-26 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V200H0z" fill="#8FCBC0"/><path d="M0 40q60-26 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0" fill="none" stroke="#FFFCF5" stroke-width="6" opacity=".8"/></svg>
+    <svg class="shore__wave shore__wave--2" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 80q80-30 160 0t160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0V200H0z" fill="#4FA39C"/></svg>
+    <svg class="shore__wave shore__wave--3" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 110q100-34 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0V200H0z" fill="#1E5F5C"/></svg>
+  </div>
+</footer>
+<!-- /partial:shore -->
+</body>
+</html>
