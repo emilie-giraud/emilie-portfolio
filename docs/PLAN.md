@@ -427,3 +427,138 @@ Implemented as planned (S4.1–S4.9), with the buttons on the planned addresses 
 - **Language switcher** EN · FR · ES · CA after Let's connect, as on her current site; in the Menu panel on phones. English only for now: FR, ES and CA are disabled buttons with a "coming soon" tooltip (flagged for Emilie). Her site (`?lang=fr` etc.) has her own translations for about 100 strings; the lines we added (tagline, Gaming?/Wildlife?, phone prompt, label, roles, alt texts) have none yet.
 - The switcher is in the markup twice (bar and Menu panel) and only one is displayed at a time, so Tab follows what you see: About → Experience → Let's connect → EN.
 - Review: `node tools/shoot.mjs sprint-4/pass-2`, no problems in any state; nav ink still within 1px of the mock.
+
+# Sprint 5 — nav v8, How I can help, Wildlife, the Gaming hand-off
+
+Spec (scope and exact values): `docs/SPRINT_5_SPEC.md` (S5.1–S5.11). Why, and what was rejected: `docs/CHANGES-v8.md`. Mock: `reference/prototype-v8/`: `<nav id="nav">` + its last `<script>`, `#help`, `#gaming`, `#wildlife`. The mock was built from patches, so every value is read from **computed styles** in headless Chrome, not from the first matching rule. Stack unchanged (ADR 0004). The mock's ids map to ours: `#stage` → `#about`, `#help` → `#what-i-do`, `#gaming` → `#experience`, `#wildlife` stays.
+
+**Thomas's OK, 26 Nov: plan approved; (1) A, FR/ES/CA stay disabled; (2) A, the planned addresses; (3) the `:target` connect sheet and today's menu fallback.**
+
+## Questions for Thomas (needed before the tasks that use them)
+**(1) FR / ES / CA in the new language group (task 5).**
+- **A (recommended): keep them disabled until her translations are in.** They show in the group in the muted colour with the "coming soon" tooltip; only EN can hold the forest pill, so the pill doesn't slide for now. The slide is built and tested, and starts working the day a language is switched on.
+- B: make them pressable now, so the pill slides, but the page stays in English. Visitors would think the switch is broken.
+
+**(2) The three Selected work links (task 6).** The pages don't exist yet. As with Sprint 4's buttons, I propose the planned addresses (relative, so they also work from a sub-folder); until the pages arrive a click shows "page not found":
+- Sea turtle on the beach? → `work/sea-turtle-on-the-beach/`
+- Back to the Sea → `work/back-to-the-sea/`
+- Community in games → `work/communications-in-games/` (the page Sprint 4's "See Case Studies" buttons already point to)
+- **A (recommended): these addresses.** B: other names you give me. C: hide the three until the pages exist (the panel and the menu then have nothing under "Selected work").
+
+**(3) What the connect and menu buttons do without JavaScript (task 7).** The spec suggests linking "Let's connect" to `#contact`, but there's no Contact section yet, so that link goes nowhere. My proposal:
+- **Let's connect: a link to the connect sheet itself** (`href="#nav-connect"`). Without JS, CSS shows the sheet when it's the page's target (`:target`), so visitors still get LinkedIn and the email (as plain text they can select; the copy icon is hidden without JS). It closes when they follow any link. With JS, the link is swapped for the real button. Nothing new to design.
+- **Menu button (≤1060px): keep today's fallback.** Without JS the round button is hidden and the four links and the language group wrap onto a second row of the bar, as now. Proven, and nothing to close. (The menu sheet could use the same `:target` trick, but the three bars can't turn into an X without JS, so there'd be no obvious way to close it.)
+- "Selected work ▾" is hidden without JS (spec).
+
+## S5-1. What changes, file by file
+| File | Change |
+|---|---|
+| `tools/prepare_assets.py` | Wildlife step: `../wildlife-{wallaby,turtle}-*.png` 2048² → 1200² Lanczos, WebP q84 → `site/assets/wildlife/wl-{wallaby,turtle}.webp`. Work step: `../image_old/eg-{loggerhead-beach,loggerhead-at-sea,console-mobile}.webp` → longest side 640px, WebP q82 → `site/assets/work/`. Prints sizes; earlier outputs regenerate byte-identical. |
+| `site/index.html` | Nav rebuilt (S5-2). New `section.help#what-i-do` after Purpose; new `section.wildlife#wildlife` after Experience. Experience: the café picture's fades replaced by two edge strips; `.experience__end` removed. Skip link → `#what-i-do`. |
+| `site/css/main.css` | Nav rewritten (bar, connect tag as button, links, language group + pill, round menu button, three sheets, motion, hide on scroll, current section). New blocks `.help`, `.wildlife`, shared `.edge` (torn picture edges) and `.pill`. Experience: fades, end dot and TEMPORARY landing margin removed; phone strips; kraft padding after the last card; layers. Reduced-motion and no-JS rules. New torn properties (S5-3). |
+| `site/js/nav.js` | Rewritten: panels (one at a time; button / Esc / outside click / link inside), focus return, connect link → button upgrade, copy email + "Copied" / "Selected", language pill, current section, bar hide/show. |
+| `site/js/trail.js` | New ending: end point under the Wildlife picture (container centre or rail x; sheet bottom + 110px); last turn at the midpoint of the last leg's bottom and the sheet's bottom; end-dot anchor and rest styling removed. |
+| `site/js/hero.js` | "Gaming?" / "Wildlife?" click: set the side, then scroll to `#experience` / `#wildlife` after 160ms (desktop) / 420ms (phones); instant under reduced motion. Hover unchanged. |
+| `tools/shoot.mjs` | Drop Sprint 4 check 7 (end dot) and any café fade check; add the 14 checks and the shots (S5-5). |
+| `docs/PLAN.md`, `CONTEXT.md`, `../content.md` | Build notes. CONTEXT is already updated by the design track; I'll align the language line with your answer to (1). content.md: "Find the story and tell it well", the split skills, "And then, I am passionate about the wildlife." (each marked for Emilie). |
+
+## S5-2. Markup (BEM, like the rest of the build)
+```
+a.skip → #what-i-do
+header.nav (.is-hidden while scrolled away)
+  nav.nav__bar [aria-label=Main]
+    a.nav__logo (as now)
+    a.nav__cta [href=#nav-connect]  → JS swaps in button[aria-expanded aria-controls=nav-connect]
+      > span.nav__cta-paper "Let’s connect"
+    ul.nav__links > li > a[data-section] ×4 (About, What I do, Experience, Wildlife)
+                  + li > button.nav__work-btn [aria-expanded aria-controls=nav-work] "Selected work" + chevron (hidden without JS)
+    div.nav__langs.nav__langs--bar [role=group] > span.nav__langs-pill (aria-hidden) + button ×4
+    button.nav__menu [aria-label=Menu aria-expanded aria-controls=nav-menu] > span.nav__menu-bars (hidden without JS)
+  div.nav__sheet.nav__sheet--connect#nav-connect [role=region aria-label="Let’s connect"]
+    div.nav__sheet-paper > h4, p, a.nav__linkedin, div.nav__email (icon, span, button.nav__copy, span.nav__copied[role=status])
+  div.nav__sheet.nav__sheet--work#nav-work > div.nav__sheet-paper
+    p.nav__work-head "Selected work" + title dot; ul.nav__works > li > a.nav__work (img, kicker, title, link line) ×3
+  div.nav__sheet.nav__sheet--menu#nav-menu > div.nav__sheet-paper
+    ul.nav__places > li > a[data-section] ×4; p "Selected work"; ul.nav__rows > li > a.nav__row ×3; p "Language"; div.nav__langs.nav__langs--menu
+section.help#what-i-do
+  div.help__wrap > div.help__head (p.help__label > span; h2.help__title + dot)
+  ol.help__cards > li.help__card ×3 > p.help__word > span; h3; p.help__text; ul.help__skills > li
+section.wildlife#wildlife
+  div.wildlife__scene > span.edge.edge--top.edge--kraft, span.edge.edge--bottom (aria-hidden), img, h2.wildlife__tag > span
+  div.wildlife__body > div.wildlife__wrap
+    h3.wildlife__title > span.wildlife__title-lead, span.wildlife__title-big + green dot
+    p.wildlife__intro
+    div.wildlife__group > p.wildlife__label > span
+    ul.wildlife__cards > li > article.wildlife__card--green|--forest
+      div.wildlife__pic > img; div.wildlife__card-body > p.wildlife__tabs (place, activity); h4; p.wildlife__sub; p ×2; ul.wildlife__pills > li.pill
+```
+- Panels stay in the DOM with `visibility: hidden` + opacity/transform, so they animate out and their links aren't tabbable while closed.
+- The work-panel cards and the help cards are **subgrids** (`grid-row: span 4; grid-template-rows: subgrid`), so their rows line up.
+- The pill behind the languages is decorative; the pressed state stays on `aria-pressed`.
+- Every pill and tab sets `line-height` **after** any `font:` shorthand (the spec's trap).
+
+## S5-3. Torn shapes
+As in Sprints 3–4: load `reference/prototype-v8/` in headless Chrome, read the clip-paths from the rendered DOM, paste them as custom properties:
+- `--torn-help-1…3` (7px, 24×8), `--torn-help-word-1…3` (2.5px, 16×4);
+- `--torn-wl-card-1…2` (7px, 24×8), `--torn-wl-tag` (5px, 28×9), `--torn-wl-label` (2.5px, 16×4);
+- `--torn-sheet-connect`, `--torn-sheet-work` (6px, 28×9, the nav script's seed 11, read after it runs), `--torn-sheet-menu` (bottom edge, 12px, 40 points);
+- `--edge-top` / `--edge-bottom`, each for desktop (n=56, read at 1440) and phones (n=16, read at 390), switched by media query, so no JS.
+
+## S5-4. Decisions and small deviations
+- **Section ids** follow the build (`#about`, `#what-i-do`, `#experience`, `#wildlife`), not the mock's.
+- **The sheets live inside `header.nav`**, so they move with the bar and "click outside" is one `closest('.nav')` test.
+- **Bar hide** is a `transform` on the header. Focus inside the bar always brings it back.
+- **Wildlife picture** reuses the hero's wildlife background already in the build (no new file).
+
+## S5-5. Verification (`node tools/shoot.mjs sprint-5/pass-1`)
+Existing checks keep running, minus Sprint 4 check 7 (end dot) and any café fade check. New (the spec's list):
+1. No horizontal scroll at 360–2560.
+2. One-line titles: "What I’m good at.", "And then, I am passionate about", "the wildlife.", "Got something good in mind?", "Selected work." (box height < 1.3 × font size).
+3. Help subgrid: the three dashed rules on the same y (±1px) at >860px.
+4. Work panel subgrid: kicker, title and link tops aligned across the three cards (±1px).
+5. **Pill centring at 4× DPR:** text cap-centre and dot centre within 0.5px of the pill's inner centre. I'll report the numbers too, since Windows draws text ≈0.5px lower than headless Chrome.
+6. Language pill: after a click, the pill matches the pressed button ±1px once settled (on EN, and on FR with `disabled` removed inside the test only, if you pick A in (1)).
+7. Panels: open/close by button, Esc, outside click; one at a time; `aria-expanded` right; focus back on the button after Esc.
+8. Bar: down 600px → hidden; up 40px → shown; with a panel open → stays.
+9. Current section: each section scrolled into place → its link has `aria-current`.
+10. Trail ending at 1440, 1024, 390: last vertical x = container centre ±1px (desktop); last turn y = midpoint ±2px; at the page bottom `elementFromPoint(bear centre)` is inside `#wildlife`.
+11. Edges: the pixel row just above the Wildlife picture's torn edge is kraft; no stray line under the phone strips.
+12. Phone strips at 390 and 360: each group centred ±2px; no label wraps at ≤520px.
+13. Hero labels: click → section top within 4px of `scroll-padding-top` (desktop click, 390 tap).
+14. Copy button: clipboard holds the email (permission granted in the test), "Copied" shows, both revert after 1.6s.
+
+**Shots:** 1440/1024/390: top with nav, How I can help, Trail→Wildlife seam, Wildlife head, Wildlife cards; 1440 work panel and connect open; 1024/390 menu and connect open; 390 Gaming strips; 2× nav bar, a help card, the pills. Compared with `reference/screenshots/v8-*.png`.
+
+**Then:** keyboard (Tab follows what's visible, Esc returns focus, skip link, 3px focus ring on the torn tags, menu button and language buttons), reduced motion (no nav motion, instant scrolls), no-JS (new sections readable; connect and menu as chosen in (3)), and every visible word against `../content.md` plus the Emilie list.
+
+## S5-6. Tasks (one commit each)
+0. Commit the Sprint 5 handoff files (spec, prompt, CHANGES-v8, CONTEXT, v8 mock, reference shots) on their own.
+1. Assets: wildlife illustrations and work highlights in `prepare_assets.py`; run it; commit the outputs.
+2. Torn shapes and edge strips from the v8 mock → custom properties.
+3. Experience: torn picture edges (no fades), phone strips, kraft padding, layers; remove the end dot and the landing margin.
+4. How I can help (`#what-i-do`), subgrid cards; content.md title and skills.
+5. Nav bar: connect, links, language group + pill, round menu button, skip link (answer (1)).
+6. Nav sheets: connect, work panel (answer (2)), menu sheet; motion and stagger.
+7. `nav.js`: panels, Esc / outside / focus, copy, pill, current section, bar hide; no-JS fallback (answer (3)).
+8. Wildlife (`#wildlife`): picture with the kraft-torn top, tag, title, intro, group head, cards, pills; content.md title.
+9. `trail.js` new ending; `hero.js` scroll on click.
+10. `shoot.mjs` checks and shots; run `sprint-5/pass-1`; fix what it finds; build notes, CONTEXT, report.
+
+## S5-7. Copy not in content.md, or changed (for Emilie)
+- "And then, I am passionate about the wildlife." (replaces "And then there’s the wildlife.").
+- The Wildlife kicker now heads the cards; "hands-on" (content.md) vs "hands on" (her live site).
+- "Find the story and tell it well" (live site) vs "Tell stories that stick" (content.md).
+- The split skill labels.
+- "Community in games" for "Communications & community in games" (nav only).
+- Nav: "Selected work.", "Got something good in mind?", the contact sentence ending in "!", "Copied", "Selected", "Skip to content", "Language", the "coming soon" tooltips.
+- Work-highlight kickers and link lines ("Catalan coast", "Explore the campaign ›" etc.).
+- The Wildlife highlights (picked by Claude).
+- Place/activity tabs split from "01 / Australia · Wildlife rescue & rehabilitation" (numbers dropped).
+- The wildlife illustrations replace her photos; the CRAM credit is gone.
+- Still open from earlier sprints: tagline, phone prompt, "Where I’ve left my mark", "See Case Studies", roles/years, alt texts.
+
+## S5-8. Open risks
+- **Pill centring on Windows:** headless Chrome draws text ≈0.5px higher than Chrome on Windows. The check passes on measured numbers; the final say is your eyes on Windows.
+- **The Trail's ending depends on the layout below it** (picture height, fonts). The path rebuilds on fonts ready, load and resize, as now.
+- **The `:target` connect sheet without JS** (if you pick it) may make the page jump a little when opened. I'll check it in the no-JS pass.
+- **Hero label scroll + hiding bar:** the bar hides during that scroll; `scroll-padding-top` stays 64px so a returning bar never covers the section's top.
