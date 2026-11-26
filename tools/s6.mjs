@@ -124,9 +124,18 @@ export async function runS6({ open, evaluate, shot, S, ORIGIN, sleep }) {
               if (__hit(__q(cap, 'caption'), __q(g))) res.push('print ' + (j + 1) + ' covers the caption of print ' + (i + 1) + ' (' + cap.textContent + ')'); }); });
           if (call) figs.forEach((f, i) => { if (__hit(__q(call), __q(f, 'top60'))) res.push('"Call 112" covers the text of slide ' + (i + 1)); });
           if (cl.getBoundingClientRect().right > innerWidth + .5) res.push('cluster runs off the screen');
-        } return res; })()`);
+        }
+        // game night torn tiles (follow-up): no tile overlaps another, each caption inside its own picture
+        const tiles = [...document.querySelectorAll('.work__tile')], R = e => e.getBoundingClientRect();
+        if (tiles.length !== 3) res.push(tiles.length + ' torn tiles, not 3');
+        tiles.forEach((t, i) => { const a = R(t.firstElementChild), c = R(t.querySelector('figcaption'));
+          if (c.left < a.left || c.right > a.right || c.bottom > a.bottom) res.push('caption ' + (i + 1) + ' leaves its picture');
+          tiles.forEach((u, j) => { if (j <= i) return; const b = R(u.firstElementChild);
+            if (a.left < b.right - .5 && b.left < a.right - .5 && a.top < b.bottom - .5 && b.top < a.bottom - .5) res.push('tile ' + (i + 1) + ' overlaps tile ' + (j + 1)); }); });
+        if (tiles.some(t => R(t).right > innerWidth + .5)) res.push('tiles run off the screen');
+        return res; })()`);
       for (const m of r) bad(`5 · ${w}px: ${m}`);
-      note(`- 5 · ${w}px prints: ${r.length ? r.join('; ') : 'no caption or slide text covered'}`);
+      note(`- 5 · ${w}px prints: ${r.length ? r.join('; ') : 'no caption or slide text covered, no tiles overlapping'}`);
     }
   }
 
