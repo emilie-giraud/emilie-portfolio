@@ -17,6 +17,11 @@ And into --exp-out (default ./site/assets/experience):
                                      the four work-card pictures, cropped from the 2x2 grid at native size
   stamp-{playstation,gameloft,scopely,bluetile}.webp
                                      card stamp marks from ../stamps, copied losslessly
+And into --wl-out (default ./site/assets/wildlife):
+  wl-{wallaby,turtle}.webp           the two wildlife card illustrations, 1200x1200 (Lanczos), q84
+And into --work-out (default ./site/assets/work):
+  eg-{loggerhead-beach,loggerhead-at-sea,console-mobile}.webp
+                                     the nav's work highlights, longest side 640px, q82
 
 These are the same treatments used in the approved prototype (reference/prototype). Emilie's face
 is never redrawn: only a light colour shift towards the scene, a light wrap on her edge, and a
@@ -48,7 +53,12 @@ p.add_argument("--cafe", default=ROOT / "backgrounds" / "v5 - Cozy Paper-Craft G
 p.add_argument("--exp-out", default=Path(__file__).resolve().parents[1] / "site" / "assets" / "experience")
 p.add_argument("--cards", default=ROOT / "card_chatgpt_rework.png")
 p.add_argument("--stamps", default=ROOT / "stamps")
+p.add_argument("--wl-out", default=Path(__file__).resolve().parents[1] / "site" / "assets" / "wildlife")
+p.add_argument("--work-out", default=Path(__file__).resolve().parents[1] / "site" / "assets" / "work")
 args = p.parse_args()
+
+WILDLIFE_ART = {"wallaby": "wildlife-wallaby-9ce4bb64.png", "turtle": "wildlife-turtle-882621d0.png"}
+WORK_HIGHLIGHTS = ("eg-loggerhead-beach", "eg-loggerhead-at-sea", "eg-console-mobile")
 
 CARDS_GRID = 1254                  # width of the grid the crop boxes were measured on
 WORK_CARDS = {                     # (x0, y0, x1, y1) on that grid
@@ -191,6 +201,25 @@ for name, box in WORK_CARDS.items():
 for src in sorted(Path(args.stamps).glob("stamp-*.webp")):
     shutil.copyfile(src, exp / src.name)
     print(f"Stamp {src.name}: {'x'.join(map(str, Image.open(src).size))}")
+
+# Wildlife cards: the two papercut illustrations, 1200x1200
+wl = Path(args.wl_out)
+wl.mkdir(parents=True, exist_ok=True)
+for name, src in WILDLIFE_ART.items():
+    img = Image.open(ROOT / src).convert("RGB").resize((1200, 1200), Image.LANCZOS)
+    img.save(wl / f"wl-{name}.webp", "WEBP", quality=84)
+    print(f"Wildlife wl-{name}.webp: {img.width}x{img.height}, {(wl / f'wl-{name}.webp').stat().st_size // 1024} KB")
+
+# Nav work highlights: longest side 640px (never upscaled)
+work = Path(args.work_out)
+work.mkdir(parents=True, exist_ok=True)
+for name in WORK_HIGHLIGHTS:
+    img = Image.open(ROOT / "image_old" / f"{name}.webp").convert("RGB")
+    k = min(1, 640 / max(img.size))
+    if k < 1:
+        img = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
+    img.save(work / f"{name}.webp", "WEBP", quality=82)
+    print(f"Work highlight {name}.webp: {img.width}x{img.height}, {(work / f'{name}.webp').stat().st_size // 1024} KB")
 
 print("Wrote", *sorted(x.name for x in out.glob("*.webp")))
 print(f"Figure: {fg.width}x{fg.height} -> CSS --fig-ratio: {fg.width / fg.height:.4f}  (width / height)")
