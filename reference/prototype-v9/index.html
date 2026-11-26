@@ -556,9 +556,10 @@ p.t strong{font-weight:700;background:linear-gradient(transparent 58%,var(--a2,v
 @keyframes nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){.swipe span{animation:none}}
 
+
 /* --- Selected work: shared --- */
 .sw{position:relative;z-index:2;padding:0}
-#wildlife .body{padding-bottom:clamp(40px,4vw,60px)}
+#wildlife .body{padding-bottom:clamp(72px,7vw,104px)}
 .sw .wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
 .sw .ttl{margin-top:0}
 .sw .ttl .k{color:var(--forest)}
@@ -573,7 +574,12 @@ p.t strong{font-weight:700;background:linear-gradient(transparent 58%,var(--a2,v
 .sw .cta.g:hover span{background:var(--forest);color:var(--paper)}
 
 /* Selected work (1B, chosen 26 Nov): one full-width papercut world per project — the beach, the open sea, game night */
-.tw{margin-top:clamp(48px,5vw,72px)}
+.tw{margin-top:0}
+/* section opener: a big torn tag like the Gaming and Wildlife tags, sitting on the beach band's torn top edge */
+.sw-top{position:relative;z-index:3;height:0}
+.sw-tag{position:absolute;left:max(4vw,16px);top:-18px;margin:0;transform:rotate(-3deg);filter:drop-shadow(5px 4px 0 var(--gr))}
+.sw-tag span{display:block;background:var(--forest);color:var(--paper);font:400 clamp(26px,2.7vw,38px)/1 var(--f-d);padding:16px 30px 19px}
+.band.beach{padding-top:clamp(110px,10vw,150px)}
 .band{position:relative;margin-top:-18px;padding:clamp(84px,8vw,124px) 0;background-color:var(--bc);background-image:var(--grain);overflow:hidden}
 .band .in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
 .band.beach{--bc:#EAD9B5}.band.open{--bc:#1E5F5C}.band.night{--bc:#E58A5C}
@@ -591,9 +597,6 @@ p.t strong{font-weight:700;background:linear-gradient(transparent 58%,var(--a2,v
 .band .cluster>.call{background:none;padding:0;box-shadow:none}
 .call{position:absolute;z-index:3;right:6%;bottom:2%;rotate:-6deg;filter:drop-shadow(4px 4px 0 var(--brown))}
 .call span{display:block;background:var(--og);color:var(--brown);font:400 clamp(30px,3.4vw,48px)/1 var(--f-d);padding:14px 24px 16px}
-.c-night{height:auto;aspect-ratio:1/.95}
-/* captions stay readable: no print overlaps another print's caption strip */
-.c-night .a{width:50%;left:0;top:2%;rotate:-3deg;z-index:1}.c-night .b{width:45%;right:0;top:9%;rotate:4deg;z-index:2}.c-night .c{width:56%;left:20%;bottom:0;rotate:-1.5deg;z-index:3}
 /* game night CTA: paper button, inverts to brown on hover (orange would vanish on the orange band) */
 .band.night .cta.p span{background:var(--paper);color:var(--brown)}
 .band.night .cta.p:hover span{background:var(--brown);color:var(--paper)}
@@ -623,18 +626,27 @@ p.t strong{font-weight:700;background:linear-gradient(transparent 58%,var(--a2,v
 @media (max-width:860px){
   .band{padding:72px 0 64px}
   .band .in{gap:40px}
-  .band .cluster,.c-night{height:auto;aspect-ratio:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:18px 14px;padding:4px 4px 10px}
+  .band .cluster{height:auto;aspect-ratio:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:18px 14px;padding:4px 4px 10px}
   .band .cluster>*{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important}
   .c-beach .a,.c-beach .b{width:calc(50% - 7px)}
   .c-beach .a{rotate:-3deg}.c-beach .b{rotate:3deg;margin-top:22px}
   .band .cluster>.call{width:auto;margin-top:-34px;rotate:-4deg;z-index:3}
   .call span{font-size:28px;padding:12px 20px 14px}
   .band.open .cluster .a{width:min(88%,420px);rotate:2deg}
-  .c-night .a,.c-night .b{width:calc(50% - 7px)}.c-night .a{rotate:-3deg}.c-night .b{rotate:3deg;margin-top:16px}
-  .c-night .c{width:min(64%,340px);rotate:-1.5deg}
-  .band .cluster figcaption{font-size:11.5px}
+    .band .cluster figcaption{font-size:11.5px}
   .band .cluster{max-width:520px;width:100%;margin-inline:auto}
 }
+
+/* Game night pictures: torn tiles (chosen 26 Nov) — the creator programme as the key image, Destiny and TMNT below; captions as paper labels */
+.tiles3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tiles3 figure{margin:0;position:relative;filter:drop-shadow(5px 5px 0 var(--brown))}
+.tiles3 .t1{grid-column:1/-1}
+.tiles3 .t>span{display:block;aspect-ratio:16/9;overflow:hidden}
+.tiles3 .t2>span,.tiles3 .t3>span{aspect-ratio:4/3}
+.tiles3 img{width:100%;height:100%;object-fit:cover;display:block}
+.tiles3 figcaption{position:absolute;left:10px;bottom:10px;padding:5px 9px 6px;background:rgba(247,241,227,.94);font:700 12.5px/1.2 var(--f-b);color:var(--brown)}
+@media (max-width:860px){.tiles3{max-width:520px;width:100%;margin-inline:auto;gap:14px}}
+@media (max-width:420px){.tiles3 figcaption{font-size:11.5px;left:8px;bottom:8px}}
 /* C · Back to the sea: the page ends on a beach; a paper loggerhead crawls down to the water when you arrive, leaving tracks */
 .ft-c{position:relative;margin-top:10px;background-color:#EAD9B5;background-image:var(--grain);padding:clamp(88px,8vw,120px) 0 0;overflow:hidden}
 .ft-c::before{content:"";position:absolute;left:0;right:0;top:-1px;height:24px;background:var(--bg);clip-path:var(--rip);z-index:1}
@@ -716,8 +728,7 @@ p.t strong{font-weight:700;background:linear-gradient(transparent 58%,var(--a2,v
 
 
 <!-- ===== v9 · Selected work: three worlds (1B, chosen 26 Nov) — the beach, the open sea, game night ===== -->
-<section class="v7 sw" id="work" aria-labelledby="sw-h"><div class="wrap">
- <div class="head"><h2 class="ttl" id="sw-h"><span class="h" style="font-size:min(130px,11cqi)">Selected work<span class="dot"><span class="vh">.</span></span></span></h2></div></div>
+<section class="v7 sw" id="work" aria-labelledby="sw-h"><div class="wrap sw-top"><h2 class="sw-tag" id="sw-h"><span class="rough">Selected work</span></h2></div>
  <div class="tw">
   <div class="band beach rough-b">
    <svg class="tracks" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M560 -20C620 160 700 300 780 420S900 560 960 640"/></svg>
@@ -730,7 +741,7 @@ p.t strong{font-weight:700;background:linear-gradient(transparent 58%,var(--a2,v
   </div>
   <div class="band night rough-b">
    <div class="in"><div><span class="wtab o">Professional case study</span><h3 class="big">Comms &amp; community in games</h3><p class="wd">From PlayStation to mobile games.</p><a class="cta p" href="#" data-href="/work/communications-in-games/"><span class="rt">Explore the case studies<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-    <div class="cluster c-night" aria-hidden="true"><figure class="a"><img src="work/destiny-launch.webp" alt=""><figcaption>Destiny · PlayStation</figcaption></figure><figure class="b"><img src="work/tmnt-pizza-party.webp" alt=""><figcaption>Stumble Guys × TMNT</figcaption></figure><figure class="c"><img src="work/stumble-creator-program.webp" alt=""><figcaption>Creator programme · Scopely</figcaption></figure></div></div>
+    <div class="tiles3" aria-hidden="true"><figure class="t t1"><span class="rough-k"><img src="work/stumble-creator-program.webp" alt=""></span><figcaption>Creator programme · Scopely</figcaption></figure><figure class="t t2"><span class="rough-k"><img src="work/destiny-launch.webp" alt=""></span><figcaption>Destiny · PlayStation</figcaption></figure><figure class="t t3"><span class="rough-k"><img src="work/tmnt-pizza-party.webp" alt=""></span><figcaption>Stumble Guys × TMNT</figcaption></figure></div></div>
   </div>
  </div>
 </section>
@@ -749,6 +760,7 @@ p.t strong{font-weight:700;background:linear-gradient(transparent 58%,var(--a2,v
   <svg class="w3" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 110q100-34 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0V200H0z" fill="#1E5F5C"/></svg>
  </div>
 </footer>
+
 
 
 
@@ -981,6 +993,7 @@ spy();
 let sd=97;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
 document.querySelectorAll('.ft-c').forEach(el=>{const P=['0 0','100% 0'];for(let i=60;i>=0;i--)P.push(`${(i/60*100).toFixed(2)}% ${(6+rn()*14).toFixed(1)}px`);el.style.setProperty('--rip',`polygon(${P.join(',')})`)});
 const still=matchMedia('(prefers-reduced-motion:reduce)');
+
 
 /* Hero drag/swipe: dragging right reveals Gaming, left reveals Wildlife; release snaps to a side (or back to the middle) */
 {const st=document.getElementById('stage'),H=window.__hero,hint=st.querySelector('.swipe');let d=null;
