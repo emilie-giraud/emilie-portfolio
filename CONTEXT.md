@@ -61,6 +61,14 @@ A portfolio site for **Emilie Giraud**, a communications & community professiona
 - **Tracks**: the rung-shaped turtle tracks, behind the beach band's prints (hidden ≤860px) and behind the shore turtle (only along the part it has walked).
 - **Swipe hint**: the "‹ Swipe ›" pill on the hero, touch devices only. It nudges sideways (not under reduced motion) and fades after the first swipe or tag tap. On phones up to 400px it sits just above the choice labels, which leave no room between them.
 - **Seam drag**: dragging or swiping the hero sideways to move the seam. The seam follows the finger; on release it settles on Gaming (past 62%), Wildlife (under 38%) or the middle. Vertical swipes still scroll the page.
+- **Case page** (Sprint 7): one of the three pages under `site/work/` (`sea-turtles/`, `back-to-the-sea/`, `communications-in-games/`, her live addresses). Each has the homepage nav (written once in `partials/nav-work.html`, with "Selected work" as the current section) and the shore.
+- **Page header**: back link, page tag, H1, text, tag row, print picture. The same on every case page.
+- **Tag row**: the rounded chips under a case page's text. Links to sections on the Sea turtle and games pages; skills (not links) on Back to the Sea.
+- **Rollout trail**: the turtle-track trail on the Sea turtle page: her plan's Rollout on a sand band, a node per step, the shore turtle walking it on the reading line.
+- **The desk / margin notes**: Back to the Sea's kraft sheet, holding the page sheets (the story as CRAM would publish it) with her concept brief beside them as sage notes.
+- **Group bands**: the four torn bands of the games page, one per case-study group (her ids: international, communities, leadership, ai-operations).
+- **Case details**: the torn button that opens a case on a paper sheet (a native details element); a URL hash naming a case opens it.
+- **Hover orange** (`--og-hover`, #B84A22, Sprint 7): the hover of every orange button, so its light text stays at 4.5:1 or more (homepage too, Thomas).
 - **content.md**: `../content.md`, every word of Emilie's copy. The single source of truth for text.
 
 ## Decisions (see docs/adr)
@@ -70,4 +78,4 @@ A portfolio site for **Emilie Giraud**, a communications & community professiona
 - ADR 0004: **plain static site** (HTML/CSS/vanilla JS, self-hosted fonts, no build step).
 
 ## Out of scope for now
-The case-study pages, Beyond the desk, real translations, CMS. (Selected work and the page bottom, the shore, came in Sprint 6.) These come in later conversations.
+Beyond the desk, real translations, CMS. (Selected work and the page bottom, the shore, came in Sprint 6; the case pages in Sprint 7.) These come in later conversations.

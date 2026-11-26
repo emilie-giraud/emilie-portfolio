@@ -1,6 +1,6 @@
 # Emilie Giraud — website
 
-Clean rebuild of Emilie's portfolio. So far: the nav and the homepage hero.
+Clean rebuild of Emilie's portfolio: the homepage and the three case pages (`site/work/`).
 
 ## See it locally
 Double-click `site/index.html`, or for a proper local server:
@@ -17,5 +17,7 @@ Push this folder to a GitHub repository, then on GitHub: Settings > Pages > Sour
 - `site/` — the website itself (this is what gets published)
 - `tools/prepare_assets.py` — rebuilds the hero images from the originals in `..` (`python tools/prepare_assets.py`)
 - `tools/shoot.mjs` — takes the review screenshots into `screenshots/sprint-N/pass-N/` (`node tools/shoot.mjs sprint-1/pass-4`)
+- `tools/s7.mjs` — the case-page checks (`node tools/shoot.mjs sprint-7/checks --s7`; `--s7-shots` adds build/prototype shots)
+- `tools/sync_partials.mjs` — copies `site/partials/*.html` (nav-work, shore) into the pages (`--check` only reports)
 - `CONTEXT.md`, `docs/` — shared language, spec, plan, decisions (ADRs)
 - `reference/` — the approved mock and its screenshots (reference only, not published)
