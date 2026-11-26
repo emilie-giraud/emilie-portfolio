@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comms & community in games · Emilie</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+
+/* ===== Communications & community in games ===== */
+.g-head{align-items:center}
+.g-sub{margin:14px 0 0;font:700 clamp(19px,1.6vw,22px)/1.35 var(--f-b);color:var(--brown)}
+.g-hc .lead{margin-top:10px}
+.g-hc{container-type:inline-size}
+/* two lines, broken after "community": the size follows the column ("Comms & community" is 12.4em wide in Dela) */
+.phead .g-h1{font-size:min(62px,7.8cqi)}
+.g-h1 span{display:block;white-space:nowrap}
+@media (max-width:560px){.phead .g-h1{font-size:clamp(34px,10.5vw,44px)}.g-h1 span{white-space:normal}}
+.g-head .phead-art{width:min(100%,480px)}
+.g-intro{padding:clamp(14px,1.6vw,22px) max(4vw,16px) clamp(64px,6vw,96px)}
+.g-intro .lead{max-width:64ch}
+.cotab{margin:0}
+.case .src a{color:var(--forest)}
+
+
+/* A · The Trail, continued: one stop per group (her four homepage cards), two cases beside it; the bear walks on */
+.g-sheet{padding:clamp(80px,7vw,110px) 0 clamp(90px,8vw,130px)}
+.g-leg{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,32px);align-items:start}
+.g-leg+.g-leg{margin-top:clamp(110px,9vw,140px)}
+.g-stop{position:relative;grid-row:1;z-index:2}
+.g-leg.l .g-stop{grid-column:1/5}.g-leg.l .g-pair{grid-column:5/13}
+.g-leg.r .g-stop{grid-column:9/13}.g-leg.r .g-pair{grid-column:1/9;grid-row:1}
+.g-stop .nd{position:absolute;left:calc(50% - 13px);top:-13px;z-index:3}
+.g-tile{background-color:var(--paper);background-image:var(--grain);padding:12px 12px 20px;filter:none}
+.g-stop{filter:drop-shadow(5px 5px 0 var(--forest))}
+.g-tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.g-tile h2{margin:16px 8px 0;font-size:clamp(20px,1.8vw,25px)}
+.g-pair{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,32px);align-items:start}
+.g-end{margin:clamp(80px,7vw,110px) auto 0}
+.g-sheet .sprite{width:70px;height:70px}
+@media (max-width:1060px){.g-leg.l .g-stop,.g-leg.r .g-stop{grid-column:1/-1;grid-row:1;max-width:360px}.g-leg.r .g-stop{justify-self:end}.g-leg .g-pair{grid-column:1/-1!important;grid-row:2!important;margin-top:40px}}
+@media (max-width:860px){
+  .g-leg{display:block;padding-left:44px}
+  .g-stop{position:static;max-width:none}
+  .g-stop .nd{left:0;top:-2px}
+  .g-leg.r .g-stop{justify-self:auto}
+  .g-tile{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:14px;padding:10px 14px 10px 10px}
+  .g-tile img{aspect-ratio:1}
+  .g-tile h2{margin:0}
+  .g-pair{grid-template-columns:minmax(0,1fr);margin-top:32px}
+  .g-end{margin:80px 0 0 12px}
+  .g-sheet .sprite{width:44px;height:44px}
+}
+
+/* B · Four bands: each group a torn papercut band, like the homepage's Selected work; details open on a paper sheet */
+.b-band{margin-top:-18px;padding:clamp(96px,9vw,130px) 0 clamp(100px,9vw,130px)}
+.b-band.night{--bc:var(--og);--fg:var(--brown)}.b-band.forest{--bc:var(--forest);--fg:var(--paper)}.b-band.sand{--bc:#EAD9B5;--fg:var(--forest)}.b-band.cocoa{--bc:var(--brown);--fg:var(--paper)}
+.b-big{margin:0;font:400 clamp(34px,4.4vw,64px)/1.02 var(--f-d);color:var(--fg);text-wrap:balance;max-width:18ch}
+.b-cases{list-style:none;margin:clamp(40px,4vw,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,64px);align-items:start}
+.b-pr{rotate:-2deg}.b-case:nth-child(2) .b-pr{rotate:2deg}
+.b-pr img{aspect-ratio:16/9;object-fit:cover;object-position:50% var(--fy,50%)}
+.b-cb{margin-top:26px}
+.b-cb h3{margin:12px 0 0;color:var(--fg)}
+.b-cb h3 em{font-style:normal}
+.b-cb details{margin-top:18px}
+.b-cb summary{list-style:none;display:inline-flex;cursor:pointer;filter:drop-shadow(3px 3px 0 var(--sb,var(--brown)));transition:transform .2s}
+.b-cb summary::-webkit-details-marker{display:none}
+.b-cb summary span{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px 1px;background:var(--b1,var(--og));color:var(--b2,var(--brown));font:700 16px/1 var(--f-b)}
+.b-cb summary:hover{transform:translateY(-2px)}.b-cb summary:hover span{background:var(--b3,var(--og-hover));color:var(--b4,var(--og-ink))}
+.b-cb summary i{position:relative;width:12px;height:12px}.b-cb summary i::before,.b-cb summary i::after{content:"";position:absolute;left:0;top:5px;width:12px;height:2.4px;border-radius:2px;background:currentColor;transition:rotate .25s}
+.b-cb summary i::after{rotate:90deg}.b-cb details[open] summary i::after{rotate:0deg}
+/* buttons stay legible on every band: paper on orange (brown hover), paper on forest (green hover), orange on sand, paper on cocoa (orange hover) */
+.b-band.night{--b1:var(--paper);--b2:var(--brown);--b3:var(--brown);--b4:var(--paper)}
+.b-band.forest{--b1:var(--paper);--b2:var(--forest);--b3:var(--gr);--b4:var(--forest);--sb:var(--gr)}
+.b-band.cocoa{--b1:var(--paper);--b2:var(--brown);--b3:var(--og);--b4:var(--brown);--sb:var(--og)}
+.b-band .co{background-color:var(--paper)}
+.b-band.forest .co,.b-band.cocoa .co{box-shadow:2px 2px 0 var(--gr);color:var(--forest)}
+.b-dt{margin-top:18px;background-color:var(--paper);background-image:var(--grain);padding:22px 24px 26px}
+.b-dt p{margin:0;font:400 16.5px/1.65 var(--f-b);color:var(--forest)}.b-dt p+p{margin-top:12px}
+.b-dt .src a{color:var(--forest)}
+.b-bands{padding-bottom:20px}
+@media (max-width:860px){.b-cases{grid-template-columns:minmax(0,1fr)}.b-pr{max-width:520px}}
+
+/* C · Case index: every case open, read like a long-form page; the index stays beside you */
+.c-lay{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start;padding-bottom:clamp(80px,8vw,120px)}
+.c-idx{position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto;padding:20px 20px 22px;background-color:var(--kraft);background-image:var(--grain);box-shadow:4px 4px 0 var(--forest)}
+.c-idx ol{list-style:none;margin:0;padding:0}
+.c-idx>ol>li+li{margin-top:16px;padding-top:14px;border-top:3px dashed var(--line)}
+.c-ig{display:block;font:400 17px/1.2 var(--f-d);color:var(--forest);text-decoration:none}
+.c-idx ol ol{margin-top:8px;display:grid;gap:6px}
+.c-idx ol ol a{display:block;font:400 14.5px/1.35 var(--f-b);color:var(--mute2);text-decoration:none}
+.c-idx a:hover{color:var(--og2);text-decoration:underline;text-underline-offset:3px}
+.c-idx em{font-style:normal}
+.c-grp+.c-grp{margin-top:clamp(80px,7vw,110px)}
+.c-case{margin-top:clamp(36px,4vw,52px)}
+.c-case+.c-case{padding-top:clamp(36px,4vw,52px);border-top:3px dashed var(--line)}
+.c-cov{position:relative;aspect-ratio:21/8;overflow:hidden;box-shadow:none;filter:none}
+.c-cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--fy,50%)}
+.c-cb{display:grid;grid-template-columns:minmax(0,1fr);margin-top:26px;max-width:760px}
+.c-ch{display:flex;align-items:center;gap:18px}
+.c-st{margin:0;--a:64px}
+.v7 .c-st li{--s:64px}
+.c-t{font-size:clamp(24px,2.4vw,34px)}
+.c-t em{font-style:normal}
+.c-dt{margin-top:16px}
+.c-dt p{margin:0;font:400 17px/1.7 var(--f-b);color:var(--forest)}.c-dt p+p{margin-top:12px}
+@media (max-width:1060px){.c-lay{grid-template-columns:minmax(0,1fr)}.c-idx{display:none}}
+@media (max-width:860px){.c-cov{aspect-ratio:16/9}.v7 .c-st li{--s:52px}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="logo" href="#" data-href="../../" aria-label="emilie., home"><img src="img/sticker-bear.webp" alt=""><span class="wm">emilie.</span></a>
+  <button class="connect" type="button" data-p="con" aria-expanded="false" aria-controls="p-con"><span class="rough">Let’s connect</span></button>
+  <div class="links"><a href="#" data-href="../../#about" data-s="stage">About</a><a href="#" data-href="../../#what-i-do" data-s="help">What I do</a><a href="#" data-href="../../#experience" data-s="gaming">Experience</a><a href="#" data-href="../../#wildlife" data-s="wildlife">Wildlife</a><button class="tb" type="button" data-p="work" aria-expanded="false" aria-controls="p-work">Selected work<svg class="cv" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="lang" role="group" aria-label="Website language"><span class="ind" aria-hidden="true"></span><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button><button type="button" data-lang="ca" lang="ca" aria-label="Català" aria-pressed="false">CA</button></div>
+  <button class="menu-btn" type="button" data-p="menu" aria-expanded="false" aria-controls="p-menu" aria-label="Menu"><i aria-hidden="true"></i></button>
+  <div class="pn pw o" id="p-con" role="region" aria-label="Let’s connect"><div class="psh rough-s"><div class="cs"><h4>Got something good in mind?</h4><p class="cx">If you’re working on something that brings people together or does some good for the planet, let’s talk about it!</p><a class="cl" href="https://www.linkedin.com/in/egiraud/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#1E3A2F"/><path d="M7 10v7M7 7v.01M11 17v-7m0 3.2c0-2 1.2-3.3 2.9-3.3S16.5 11 16.5 13v4" stroke="#F7F1E3" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>Find me on LinkedIn ↗</a><div class="em"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E3A2F" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><span>emilie.giraud.ww@gmail.com</span><button type="button" class="cp" aria-label="Copy email address" title="Copy email address"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span class="cpd" role="status" aria-live="polite"></span></div></div></div></div>
+  <div class="pn pw" id="p-work" role="region" aria-label="Selected work"><div class="psh rough-s"><div class="phd"><p class="hx">Selected work<span class="d"><span class="vh">.</span></span></p></div><div class="wks"><a class="wk w" href="index.html"><img src="img/work/eg-loggerhead-beach.webp" alt="" loading="lazy"><p class="k">Catalan coast</p><p class="ti">Sea turtle on the beach?</p><span class="go">Explore the campaign ›</span></a><a class="wk w" href="back-to-the-sea.html"><img src="img/work/eg-loggerhead-at-sea.webp" alt="" loading="lazy"><p class="k">Self-initiated portfolio project</p><p class="ti">Back to the Sea</p><span class="go">Explore the story ›</span></a><a class="wk o" href="comms-in-games.html" aria-current="page"><img src="img/work/eg-console-mobile.webp" alt="" loading="lazy"><p class="k">Professional case study</p><p class="ti">Community in games</p><span class="go">Explore the case studies ›</span></a></div></div></div>
+  <div class="pn" id="p-menu" role="region" aria-label="Menu"><div class="psh rip-b"><ul class="ml"><li><a href="#" data-href="../../#about" data-s="stage">About</a></li><li><a href="#" data-href="../../#what-i-do" data-s="help">What I do</a></li><li><a href="#" data-href="../../#experience" data-s="gaming">Experience</a></li><li><a href="#" data-href="../../#wildlife" data-s="wildlife">Wildlife</a></li></ul><p class="mh">Selected work</p><div class="wrs"><a class="wr" href="index.html"><img src="img/work/eg-loggerhead-beach.webp" alt="" loading="lazy"><div><b>Sea turtle on the beach?</b><span>Catalan coast</span></div></a><a class="wr" href="back-to-the-sea.html"><img src="img/work/eg-loggerhead-at-sea.webp" alt="" loading="lazy"><div><b>Back to the Sea</b><span>Self-initiated portfolio project</span></div></a><a class="wr" href="comms-in-games.html" aria-current="page"><img src="img/work/eg-console-mobile.webp" alt="" loading="lazy"><div><b>Community in games</b><span>Professional case study</span></div></a></div><div class="mg"><p class="mh">Language</p><div class="lang" role="group" aria-label="Website language"><span class="ind" aria-hidden="true"></span><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button><button type="button" data-lang="ca" lang="ca" aria-label="Català" aria-pressed="false">CA</button></div></div></div></div>
+</nav>
+
+<div id="top"></div>
+<main id="main" data-v="a" class="pg pg-games v7">
+<div class="wrap"><a class="back" href="#" data-href="../../#work"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Selected Work</a></div><header class="wrap phead g-head b-headx"><div class="g-hc"><div class="plab"><p class="lab"><span class="rt">Professional case study</span></p></div><h1 class="ph1 g-h1"><span>Comms &amp; community</span> <span>in games</span></h1><p class="g-sub">From PlayStation to mobile games.</p><p class="lead">Across PlayStation, Gameloft and Scopely, I set communications and community strategies, helped teams coordinate game launches across markets, and built ways for players to take part and shape what came next.</p><nav aria-label="Case study groups" style="margin-top:26px"><ul class="chips"><li><a class="chip o" href="#international">International communications</a></li><li><a class="chip o" href="#communities">Turning audiences into communities</a></li><li><a class="chip o" href="#leadership">Leadership &amp; project management</a></li><li><a class="chip o" href="#ai-operations">AI &amp; operations</a></li></ul></nav></div>
+<figure class="phead-art g-hi"><img src="img/work/eg-console-mobile.webp" alt=""></figure></header>
+<div class="b-bands"><section class="b-band band2 rough-b night" id="international" aria-labelledby="b-international-h"><div class="wrap"><h2 class="b-big" id="b-international-h">International communications</h2><ul class="b-cases"><li class="b-case" id="gameloft"><figure class="print b-pr" style="--fy:50%"><img src="g/gameloft-worlds.webp" alt="" loading="lazy"></figure>
+<div class="b-cb"><p class="cotab"><span class="co">Gameloft</span></p><h3 class="h3s">Building a global communications playbook for 12 studios</h3><details><summary><span class="rt">Case details<i aria-hidden="true"></i></span></summary><div class="dt b-dt rough-k"><p>At Gameloft, I helped 12 studios around the world coordinate how they communicated with players. The goal was to make it easier for teams to plan and share updates, cut down on duplicated work, and help more players hear about new games and releases.</p><p>I set up shared ways of working across YouTube, Instagram, Facebook, Discord and the blog, mentored teams, and helped launch the global Gameloft blog so stories from any studio could reach players beyond its own channels.</p><p>I also supported launches like <em>Disney Magic Kingdoms</em> and used newsletters to keep players up to date on releases across several games.</p><figure class="flow"><figcaption>How we coordinated communications</figcaption><ol>
+<li>Game releases and studio updates</li><li>Shared messaging and publishing practices</li>
+<li>12 international teams<ul><li>Social and community channels</li><li>Global Gameloft blog</li></ul></li><li>Newsletters supporting releases</li></ol></figure><ul class="src"><li><a href="https://www.gameloft.com/blog/players" target="_blank" rel="noopener">View the Gameloft blog</a></li><li><a href="https://www.disney-magic-kingdoms.com/news" target="_blank" rel="noopener">Disney Magic Kingdoms news</a></li></ul></div></details></div></li><li class="b-case" id="tmnt-launch"><figure class="print b-pr" style="--fy:40%"><img src="g/tmnt-pizza-party.webp" alt="" loading="lazy"></figure>
+<div class="b-cb"><p class="cotab"><span class="co">Scopely</span></p><h3 class="h3s"><em>Stumble Guys</em> × <em>Teenage Mutant Ninja Turtles</em> partnership campaign</h3><details><summary><span class="rt">Case details<i aria-hidden="true"></i></span></summary><div class="dt b-dt rough-k"><p>When the Teenage Mutant Ninja Turtles came to <em>Stumble Guys</em> through a partnership with Paramount, players got new characters and a new level called Turtle Tumble.</p><p>At Scopely, my team and I built the launch campaign across social media and our community channels. We worked with content creators and influencers to show players what was new, sent a newsletter for the release and organised giveaways so players could join in.</p><ul class="src"><li><a href="https://www.youtube.com/watch?v=Ixesz3taTr0" target="_blank" rel="noopener">Watch the official trailer</a></li><li><a href="https://www.scopely.com/en/news/cowabunga-teenage-mutant-ninja-turtles-join-forces-with-stumble-guys" target="_blank" rel="noopener">Read Scopely’s announcement</a></li></ul></div></details></div></li></ul></div></section><section class="b-band band2 rough-b forest" id="communities" aria-labelledby="b-communities-h"><div class="wrap"><h2 class="b-big" id="b-communities-h">Turning audiences into communities</h2><ul class="b-cases"><li class="b-case" id="destiny"><figure class="print b-pr" style="--fy:35%"><img src="g/destiny-launch.webp" alt="" loading="lazy"></figure>
+<div class="b-cb"><p class="cotab"><span class="co">PlayStation</span></p><h3 class="h3s">How we got players involved when <em>Destiny</em> launched</h3><details><summary><span class="rt">Case details<i aria-hidden="true"></i></span></summary><div class="dt b-dt rough-k"><p>At PlayStation, I led community engagement for France and supported communications for the worldwide launch of <em>Destiny</em>.</p><p>To engage players on our French community channels, we created how-to content and organised competitions and tournaments that gave players ways to take part.</p><ul class="src"><li><a href="https://www.youtube.com/watch?v=pp3-3oXiZyU" target="_blank" rel="noopener">Watch on YouTube</a></li><li><a href="https://blog.playstation.com/2014/09/07/the-drop-new-playstation-games-for-992014/" target="_blank" rel="noopener">PlayStation.Blog</a></li></ul></div></details></div></li><li class="b-case" id="stumble-guys-creator-program"><figure class="print b-pr" style="--fy:30%"><img src="g/stumble-creator-program.webp" alt="" loading="lazy"></figure>
+<div class="b-cb"><p class="cotab"><span class="co">Scopely</span></p><h3 class="h3s">How creators helped us spread the word about <em>Stumble Guys</em></h3><details><summary><span class="rt">Case details<i aria-hidden="true"></i></span></summary><div class="dt b-dt rough-k"><p>At Scopely, I led the team behind the <em>Stumble Guys</em> creator program. We worked with more than 400 creators and ambassadors with a clear goal: use creator videos to get more players trying new content in the game.</p><p>We gave eligible creators codes their fans could use in-game and created limited-time bundles for individual creators, which we sold in the in-game shop. For one campaign, we also ran Twitch Drops so players could earn in-game rewards by watching streams.</p><ul class="src"><li><a href="https://www.stumbleguys.com/creator-program" target="_blank" rel="noopener">Explore the official creator program</a></li></ul></div></details></div></li></ul></div></section><section class="b-band band2 rough-b sand" id="leadership" aria-labelledby="b-leadership-h"><div class="wrap"><h2 class="b-big" id="b-leadership-h">Leadership &amp; project management</h2><ul class="b-cases"><li class="b-case" id="player-experience"><figure class="print b-pr" style="--fy:50%"><img src="g/player-experience-office.webp" alt="" loading="lazy"></figure>
+<div class="b-cb"><p class="cotab"><span class="co">Scopely</span></p><h3 class="h3s">Building Scopely’s first Player Experience team</h3><details><summary><span class="rt">Case details<i aria-hidden="true"></i></span></summary><div class="dt b-dt rough-k"><p>At Scopely, I built the first Player Experience team from scratch, bringing together Community Managers, Customer Support Leads, and VIP Managers to support multiple live games.</p><p>I set up how we hired and onboarded people, then defined how we would work with each game team. We agreed on who owned what, how to stay aligned on priorities, and how player feedback would reach the people who could act on it.</p></div></details></div></li><li class="b-case" id="stumble-workshop"><figure class="print b-pr" style="--fy:30%"><img src="g/stumble-workshop-clean.webp" alt="" loading="lazy"></figure>
+<div class="b-cb"><p class="cotab"><span class="co">Scopely</span></p><h3 class="h3s">Bringing the <em>Stumble Guys</em> Workshop to players</h3><details><summary><span class="rt">Case details<i aria-hidden="true"></i></span></summary><div class="dt b-dt rough-k"><p>The goal of the Workshop was to give players a new way to spend time in <em>Stumble Guys</em> by building their own maps.</p><p>I led the team supporting the launch. We gathered feedback from players, worked with Product to get it in front of the right people, and invited content creators to try the feature before release and tell us what worked and what needed attention. My role was to bring those perspectives together, help the teams agree on what to act on, and give my team the support it needed to run the launch campaign.</p><p>The release was a success for player engagement and retention.</p><ul class="src"><li><a href="https://www.youtube.com/watch?v=H-QvE6oMU20&amp;t=2s" target="_blank" rel="noopener">Watch the Workshop video</a></li></ul></div></details></div></li></ul></div></section><section class="b-band band2 rough-b cocoa" id="ai-operations" aria-labelledby="b-ai-operations-h"><div class="wrap"><h2 class="b-big" id="b-ai-operations-h">AI &amp; operations</h2><ul class="b-cases"><li class="b-case" id="reputation-health-check"><figure class="print b-pr" style="--fy:50%"><img src="g/reputation-health-check-cover.webp" alt="" loading="lazy"></figure>
+<div class="b-cb"><h3 class="h3s">Turning player feedback into a weekly action plan</h3><details><summary><span class="rt">Case details<i aria-hidden="true"></i></span></summary><div class="dt b-dt rough-k"><p>I built an AI-assisted Reputation Health Check that brought app store ratings and reviews together with feedback from community channels. Each week, it showed how sentiment had changed, flagged recurring issues, and suggested actions. That gave teams a starting point for deciding what to tackle next.</p></div></details></div></li><li class="b-case" id="translation-agent"><figure class="print b-pr" style="--fy:50%"><img src="g/translation-agent-cover.webp" alt="" loading="lazy"></figure>
+<div class="b-cb"><h3 class="h3s">Helping support agents reply faster across languages</h3><details><summary><span class="rt">Case details<i aria-hidden="true"></i></span></summary><div class="dt b-dt rough-k"><p>I built an AI translation agent that drafted replies in the player’s language as requests came in. The drafts appeared in Zendesk, where support agents could review and edit them before replying. The goal was to reduce manual translation work and help agents respond faster and more accurately.</p></div></details></div></li></ul></div></section></div>
+
+</main>
+<footer class="ft ft-c" id="ft-c">
+ <div class="wrap"><div class="beach">
+  <div class="crawl" aria-hidden="true"><svg class="tr"><path class="trk2"/><path class="trk"/></svg>
+   <span class="turtle"><svg viewBox="0 0 100 120"><g class="fl" style="transform-origin:28px 40px"><path d="M30 42 6 22q-6 4-2 12l24 16z" fill="#9C7A45"/></g><g class="fl" style="transform-origin:72px 40px;animation-direction:alternate-reverse"><path d="M70 42 94 22q6 4 2 12L72 50z" fill="#9C7A45"/></g><path d="M34 86 18 104q4 5 10 1l12-14z" fill="#9C7A45"/><path d="M66 86 82 104q-4 5-10 1L60 91z" fill="#9C7A45"/><ellipse cx="50" cy="16" rx="11" ry="13" fill="#B08B52"/><circle cx="45" cy="12" r="1.8" fill="#2a1a0b"/><circle cx="55" cy="12" r="1.8" fill="#2a1a0b"/><ellipse cx="50" cy="62" rx="30" ry="36" fill="#7A4A22"/><path d="M50 30l10 10-3 14H43l-3-14zM43 54h14l4 14-11 10-11-10zM39 79l11-1 11 1-4 13-7 3-7-3z" fill="#A9682F"/><path d="M26 44l14-4 3 14-17 6zM74 44l-14-4-3 14 17 6zM24 64l15-4 4 14-14 8zM76 64l-15-4-4 14 14 8z" fill="#94592A"/></svg></span></div>
+  <div class="copy"><p class="lab"><span class="rt">Let’s do work that matters.</span></p><h2>Got something good in mind?</h2><p class="cx2">If you’re working on something that brings people together or does some good for the planet, let’s talk about it!</p>
+   <div class="acts"><a class="cta" href="https://www.linkedin.com/in/egiraud/" target="_blank" rel="noopener"><span class="rt">Find me on LinkedIn ↗</span></a><a class="cta g" href="mailto:emilie.giraud.ww@gmail.com"><span class="rt">Email me</span></a></div></div>
+ </div></div>
+ <div class="sea" aria-hidden="true">
+  <svg class="w1" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 40q60-26 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V200H0z" fill="#8FCBC0"/><path d="M0 40q60-26 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0" fill="none" stroke="#FFFCF5" stroke-width="6" opacity=".8"/></svg>
+  <svg class="w2" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 80q80-30 160 0t160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0V200H0z" fill="#4FA39C"/></svg>
+  <svg class="w3" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 110q100-34 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0V200H0z" fill="#1E5F5C"/></svg>
+ </div>
+</footer>
+
+<nav class="picker" aria-label="Case-study pages"><a href="index.html"><b>1</b><span>Sea turtle on the beach?</span></a><a href="back-to-the-sea.html"><b>2</b><span>Back to the Sea</span></a><a href="comms-in-games.html" aria-current="page"><b>3</b><span>Comms &amp; community in games</span></a></nav>
+<script src="base.js"></script>
+</body>
+</html>

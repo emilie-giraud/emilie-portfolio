@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Back to the Sea · Emilie</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+
+/* ===== Back to the Sea ===== */
+.pg-sea{--a2:#BFD99A;--sand:#EAD9B5;--sea1:#8FCBC0;--sea2:#4FA39C;--sea3:#1E5F5C}
+.pg-sea .lead a{color:var(--forest);font-weight:700;text-underline-offset:4px}
+.mapfig a{display:block}
+.mapfig{max-width:100%}
+/* quick quiz: a paper card; the choices are rounded paper pills, the right one turns green */
+.quiz{filter:drop-shadow(6px 6px 0 var(--og))}
+.qin{background-color:var(--paper);background-image:var(--grain);padding:24px 26px 26px}
+.qlab{margin:0 0 12px}
+.qhint{margin:8px 0 0;font:400 16px/1.5 var(--f-b);color:var(--mute2)}
+.qch{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.qch button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--forest);background:var(--bg);font:700 15px/1 var(--f-b);color:var(--forest);cursor:pointer;transition:background .2s,color .2s}
+.qch button:hover{background:#DCE6CF}
+.qch button.no{background:#F6D3BE;border-color:var(--brown);color:var(--brown)}
+.qch button.yes{background:var(--gr);color:var(--forest)}
+.qch button.done:not(.yes){opacity:.5}
+.qres{min-height:1.6em;margin:14px 0 0;font:700 16px/1.5 var(--f-b);color:var(--forest)}
+.sup{padding:clamp(72px,7vw,110px) 0 clamp(36px,4vw,56px)}
+.sup-in{max-width:880px;text-align:center}.sup-in .lead{margin-inline:auto}
+.fnote{padding-bottom:clamp(40px,4vw,64px)}
+.fnote>p{margin:0;padding-top:28px;font:400 15px/1.5 var(--f-b);color:var(--mute2)}
+.fnote .src{margin-top:8px}
+
+/* A · The journey */
+.a-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center;padding-bottom:clamp(48px,5vw,80px)}
+.a-hi{margin:40px 0 0;filter:drop-shadow(7px 7px 0 var(--forest))}
+.a-hi img{display:block;width:100%;height:auto;clip-path:polygon(1% 2%,99% 0,100% 97%,2% 100%)}
+.a-imp{padding-bottom:clamp(72px,7vw,110px)}
+.a-row{list-style:none;margin:clamp(32px,3.4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,2.6vw,36px)}
+.a-row .hc{filter:drop-shadow(6px 6px 0 var(--sh,var(--gr)))}.a-row .hc:nth-child(2){--sh:var(--forest)}
+.a-row .in{height:100%;background-color:var(--paper);background-image:var(--grain);padding:26px 28px 30px}
+.a-row .t{margin:16px 0 0;font:400 17px/1.65 var(--f-b);color:var(--forest)}
+.a-row .v8w span{background:var(--gr);color:var(--forest)}.a-row .v8w{filter:drop-shadow(3px 3px 0 var(--forest))}
+/* the band runs from the beach into the deep Atlantic as you read down */
+.a-sea{background-color:var(--sea3);background-image:var(--grain),linear-gradient(180deg,var(--sand) 0,var(--sand) 16%,var(--sea1) 30%,var(--sea2) 48%,var(--sea3) 66%,#163F3D 100%);padding:clamp(96px,9vw,130px) 0 clamp(120px,10vw,160px);--tline:rgba(247,241,227,.55);--tdone:var(--paper)}
+.a-sea .trail2{--col:56px}
+.a-top,.a-leg{display:grid;grid-template-columns:var(--col) minmax(0,1fr);column-gap:clamp(18px,3vw,44px);align-items:start}
+.a-top .nd{justify-self:center;margin-top:6px}
+.a-legs{list-style:none;margin:0;padding:0}
+.a-leg{margin-top:clamp(56px,6vw,90px)}
+.a-leg .nd{justify-self:center;margin-top:18px}
+.a-card{max-width:640px;filter:drop-shadow(6px 6px 0 var(--forest))}
+.a-leg>.a-card,.a-leg>.relfig{width:100%}
+.a-legs li:nth-child(even) .a-card{justify-self:end}
+.a-rel .relfig{justify-self:center}
+.a-card .in{background-color:var(--paper);background-image:var(--grain);padding:24px 28px 28px}
+.a-when{margin:0 0 12px}
+.a-card .t2{margin-top:10px}
+.a-rel .relfig{max-width:720px;rotate:-1.5deg}
+.a-tr{display:grid;gap:clamp(28px,3vw,40px)}
+.a-trh{max-width:720px;background-color:var(--paper);background-image:var(--grain);padding:26px 28px 30px}
+.a-tr{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}
+.a-trh{grid-column:1/-1}
+.a-mapq .mapfig{rotate:1deg}
+.a-mb{margin-top:24px}
+.a-track .quiz{max-width:720px}
+.a-end{margin:clamp(60px,6vw,90px) 0 0 27px}
+.a-sea .sprite{width:62px;height:74px}
+.a-sea .nd{border-color:var(--forest)}
+@media (max-width:860px){
+  .a-hero{grid-template-columns:minmax(0,1fr)}.a-hi{margin-top:8px}
+  .a-row{grid-template-columns:minmax(0,1fr)}
+  .a-sea .trail2{--col:26px}
+  .a-top,.a-leg{column-gap:16px}
+  .a-tr{grid-template-columns:minmax(0,1fr)}
+  .a-end{margin-left:12px}
+  .a-sea .sprite{width:44px;height:52px}
+}
+
+/* B · Map first */
+.b-hero{--bc:var(--sea3);padding:6px 0 clamp(96px,9vw,130px)}
+.b-hero .back{color:var(--paper)}
+.b-hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.b-l{color:var(--paper)}.b-hero .dot.g{box-shadow:3px 3px 0 var(--forest)}
+.b-hero .wtab{box-shadow:2px 2px 0 var(--gr)}
+.b-hi{rotate:3deg}
+.b-track{padding:clamp(72px,7vw,110px) max(4vw,16px)}
+.b-trg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:end}
+.b-map{margin-top:28px;rotate:-1deg}
+.b-story{padding:clamp(80px,7vw,110px) 0 clamp(72px,7vw,100px)}
+.b-ms{list-style:none;margin:clamp(36px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.6vw,36px);position:relative}
+.b-ms::before{content:"";position:absolute;left:4%;right:4%;top:38px;border-top:3px dashed var(--line)}
+.b-m{position:relative;height:100%;filter:drop-shadow(6px 6px 0 var(--gr))}.b-ms li:nth-child(2) .b-m{filter:drop-shadow(6px 6px 0 var(--forest))}
+.b-ms li{height:100%}
+.b-m .in{height:100%;background-color:var(--paper);background-image:var(--grain);padding:24px 26px 28px}
+.b-when{display:inline-flex;align-items:center;min-height:30px;margin:0 0 14px;padding:0 12px 1px;background:var(--forest);color:var(--paper);box-shadow:2px 2px 0 var(--gr);font:700 14px/1 var(--f-b)}
+.b-m .t2{margin-top:10px}
+.b-rel{max-width:760px;margin:clamp(48px,5vw,72px) auto 0}.b-rel .relfig{rotate:-1deg}
+.b-imp{padding-top:clamp(72px,7vw,110px)}
+.b-ig{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.b-dl{margin-top:6px}
+.b-sup .h2s{color:var(--forest)}
+@media (max-width:860px){
+  .b-hg,.b-trg,.b-ig{grid-template-columns:minmax(0,1fr)}
+  .b-hi{rotate:2deg;max-width:520px}
+  .b-ms{grid-template-columns:minmax(0,1fr)}.b-ms::before{left:28px;right:auto;top:0;bottom:0;border-top:0;border-left:3px dashed var(--line)}
+}
+
+/* C · The brief in the margin */
+.c-head{padding-bottom:clamp(40px,4vw,64px)}
+.c-hh{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:end;margin-top:22px}
+.c-hh .lead{margin:0}
+.c-desk{padding:clamp(72px,7vw,100px) 0 clamp(72px,7vw,100px)}
+.c-grid{display:grid;gap:clamp(36px,4vw,56px)}
+.c-row{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,3vw,44px);align-items:start}
+.c-pg{background-color:#FFFCF5;background-image:var(--grain);padding:clamp(28px,4vw,52px);box-shadow:6px 6px 0 rgba(74,30,13,.18)}
+.c-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px;align-items:center}
+.c-hero img{display:block;width:100%;height:auto;box-shadow:4px 4px 0 var(--forest)}
+.c-hero .ph1{font-size:clamp(36px,4.2vw,62px)}
+.chip.st{cursor:default}.chip.st:hover{background:var(--bg);color:var(--forest)}
+.c-notes{display:grid;gap:32px;align-content:start}
+.c-notes .c-note{position:relative;top:auto}
+.c-top{padding-bottom:20px}
+.c-brief .in{background-color:var(--paper)}
+.c-bh{margin-top:14px!important;font-size:24px!important}
+.c-brief .t2 a{color:var(--forest);font-weight:700;text-underline-offset:3px}
+.c-note{position:sticky;top:90px;rotate:1.5deg;filter:drop-shadow(5px 5px 0 var(--forest))}
+.c-note.n1{rotate:-1.5deg}
+.c-note .in{background-color:#DCE6CF;background-image:var(--grain);padding:22px 22px 24px}
+.c-nk{margin:0 0 10px;font:400 20px/1.15 var(--f-d);color:var(--forest)}
+.c-note .t2{font-size:16px}
+.c-ms{list-style:none;margin:28px 0 0;padding:0 0 0 26px;border-left:3px dashed var(--line);display:grid;gap:26px}
+.c-ms li{position:relative}
+.c-ms li::before{content:"";position:absolute;left:-36px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--og2);box-shadow:2px 2px 0 var(--brown)}
+.c-when{margin:0 0 6px;font:700 14px/1.2 var(--f-b);color:var(--mute2)}
+.c-ms .t2{margin-top:8px}
+.c-rel{margin-top:34px;rotate:-1deg}
+.c-map{margin-top:28px}
+.c-pg .quiz{margin-top:36px}
+.c-sup{margin-top:52px;padding-top:36px;border-top:3px dashed var(--line)}
+@media (max-width:1060px){.c-row{grid-template-columns:minmax(0,1fr) 250px}.c-hero{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){
+  .c-hh{grid-template-columns:minmax(0,1fr)}
+  .c-row{grid-template-columns:minmax(0,1fr)}
+  .c-note{position:relative;top:auto;rotate:0deg!important;margin:0 8px}
+  .c-pg{padding:24px 18px 28px}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="logo" href="#" data-href="../../" aria-label="emilie., home"><img src="img/sticker-bear.webp" alt=""><span class="wm">emilie.</span></a>
+  <button class="connect" type="button" data-p="con" aria-expanded="false" aria-controls="p-con"><span class="rough">Let’s connect</span></button>
+  <div class="links"><a href="#" data-href="../../#about" data-s="stage">About</a><a href="#" data-href="../../#what-i-do" data-s="help">What I do</a><a href="#" data-href="../../#experience" data-s="gaming">Experience</a><a href="#" data-href="../../#wildlife" data-s="wildlife">Wildlife</a><button class="tb" type="button" data-p="work" aria-expanded="false" aria-controls="p-work">Selected work<svg class="cv" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="lang" role="group" aria-label="Website language"><span class="ind" aria-hidden="true"></span><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button><button type="button" data-lang="ca" lang="ca" aria-label="Català" aria-pressed="false">CA</button></div>
+  <button class="menu-btn" type="button" data-p="menu" aria-expanded="false" aria-controls="p-menu" aria-label="Menu"><i aria-hidden="true"></i></button>
+  <div class="pn pw o" id="p-con" role="region" aria-label="Let’s connect"><div class="psh rough-s"><div class="cs"><h4>Got something good in mind?</h4><p class="cx">If you’re working on something that brings people together or does some good for the planet, let’s talk about it!</p><a class="cl" href="https://www.linkedin.com/in/egiraud/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#1E3A2F"/><path d="M7 10v7M7 7v.01M11 17v-7m0 3.2c0-2 1.2-3.3 2.9-3.3S16.5 11 16.5 13v4" stroke="#F7F1E3" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>Find me on LinkedIn ↗</a><div class="em"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E3A2F" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><span>emilie.giraud.ww@gmail.com</span><button type="button" class="cp" aria-label="Copy email address" title="Copy email address"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span class="cpd" role="status" aria-live="polite"></span></div></div></div></div>
+  <div class="pn pw" id="p-work" role="region" aria-label="Selected work"><div class="psh rough-s"><div class="phd"><p class="hx">Selected work<span class="d"><span class="vh">.</span></span></p></div><div class="wks"><a class="wk w" href="index.html"><img src="img/work/eg-loggerhead-beach.webp" alt="" loading="lazy"><p class="k">Catalan coast</p><p class="ti">Sea turtle on the beach?</p><span class="go">Explore the campaign ›</span></a><a class="wk w" href="back-to-the-sea.html" aria-current="page"><img src="img/work/eg-loggerhead-at-sea.webp" alt="" loading="lazy"><p class="k">Self-initiated portfolio project</p><p class="ti">Back to the Sea</p><span class="go">Explore the story ›</span></a><a class="wk o" href="comms-in-games.html"><img src="img/work/eg-console-mobile.webp" alt="" loading="lazy"><p class="k">Professional case study</p><p class="ti">Community in games</p><span class="go">Explore the case studies ›</span></a></div></div></div>
+  <div class="pn" id="p-menu" role="region" aria-label="Menu"><div class="psh rip-b"><ul class="ml"><li><a href="#" data-href="../../#about" data-s="stage">About</a></li><li><a href="#" data-href="../../#what-i-do" data-s="help">What I do</a></li><li><a href="#" data-href="../../#experience" data-s="gaming">Experience</a></li><li><a href="#" data-href="../../#wildlife" data-s="wildlife">Wildlife</a></li></ul><p class="mh">Selected work</p><div class="wrs"><a class="wr" href="index.html"><img src="img/work/eg-loggerhead-beach.webp" alt="" loading="lazy"><div><b>Sea turtle on the beach?</b><span>Catalan coast</span></div></a><a class="wr" href="back-to-the-sea.html" aria-current="page"><img src="img/work/eg-loggerhead-at-sea.webp" alt="" loading="lazy"><div><b>Back to the Sea</b><span>Self-initiated portfolio project</span></div></a><a class="wr" href="comms-in-games.html"><img src="img/work/eg-console-mobile.webp" alt="" loading="lazy"><div><b>Community in games</b><span>Professional case study</span></div></a></div><div class="mg"><p class="mh">Language</p><div class="lang" role="group" aria-label="Website language"><span class="ind" aria-hidden="true"></span><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button><button type="button" data-lang="ca" lang="ca" aria-label="Català" aria-pressed="false">CA</button></div></div></div></div>
+</nav>
+
+<div id="top"></div>
+<main id="main" data-v="a" class="pg pg-sea v7">
+
+<div class="wrap"><a class="back" href="#" data-href="../../#work"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to main page</a></div>
+<header class="wrap phead">
+ <div><div class="plab"><p class="lab g"><span class="rt">Self-initiated portfolio project</span></p></div><h1 class="ph1">Back to the Sea<span class="dot g"><span class="vh">.</span></span></h1><p class="lead">Griselda-Pepita spent a year in recovery. Then, with a satellite tag on her shell, she crossed from the Mediterranean into the Atlantic.</p><ul class="chips" aria-label="Skills" style="margin-top:26px"><li><span class="chip st">Visual storytelling</span></li><li><span class="chip st">Websites</span></li><li><span class="chip st">Content</span></li><li><span class="chip st">Campaigns</span></li></ul></div>
+ <figure class="phead-art"><img src="bs/loggerhead-at-sea.webp" width="1080" height="720" alt="Illustration of a loggerhead swimming with a small satellite tag and antenna"></figure>
+</header>
+<section class="c-desk kraft rip" aria-label="The concept page"><div class="wrap c-grid">
+ <div class="c-row"><section class="c-pg" id="story" aria-labelledby="c-st-h"><p><span class="wtab">Adult female loggerhead · <i>Caretta caretta</i></span></p><h2 class="h2s" id="c-st-h" style="margin-top:14px">Griselda-Pepita’s story</h2><p class="lead">When a fishing crew brought her in, she weighed <strong>43 kg</strong> and could barely move her hind flippers. A year later she was back at sea. The care in between made that journey possible.</p><ol class="c-ms"><li><p class="c-when"><time datetime="2024-09-20">20 September 2024</time></p><h3 class="h3s">A fishing crew calls for help</h3><p class="t2">The San José I crew caught her accidentally off the Catalan coast. At CRAM, X-rays and a CT scan showed an old shell fracture reaching her spine and affecting her spinal cord.</p></li><li><p class="c-when">One year in care</p><h3 class="h3s">Healing a broken shell</h3><p class="t2">CRAM’s team cleaned and dressed the wound to support healing and keep water out. In intensive care she received regular wound care, daily food and a clean tank. She began eating again on her third day.</p></li><li><p class="c-when"><time datetime="2025-09-22">22 September 2025</time></p><h3 class="h3s">Released with a satellite tag</h3><p class="t2">After a year of rehabilitation, she returned to the sea. El Prat de Llobregat City Council supported the tag that lets CRAM follow her movements after release.</p></li></ol><figure class="print relfig c-rel"><img src="bs/release-illustration.webp" width="1200" height="800" loading="lazy" alt="Illustrated reconstruction of an adult loggerhead with a satellite tag crawling into the surf"><figcaption>Illustrated reconstruction of the release. Griselda-Pepita returned to the sea on 22 September 2025.</figcaption></figure></section><div class="c-notes"><aside class="c-note c-brief" id="impact" aria-labelledby="c-imp-h"><div class="in rough-k"><p class="lab g"><span class="rt">Portfolio concept</span></p><h2 class="c-nk c-bh" id="c-imp-h">Awareness and donations</h2><p class="t2"><a href="https://cram.org/seguimiento-tortugas-satelite/" target="_blank" rel="noopener">CRAM’s <em>Satellite tracking</em> page</a> already lets visitors explore the real maps and see who supported each tag. Griselda-Pepita’s rescue and recovery are told in separate updates. This concept gives her a featured story on that same page and brings visitors back to the original tracker.</p></div></aside><aside class="c-note n0" aria-label="Where it would live"><div class="in rough-k"><p class="c-nk">Where it would live</p><p class="t2">On CRAM’s existing <strong>Research and Conservation → Satellite tracking</strong> page, above the list of tracked turtles. Release news, social posts and council updates could link directly to her story.</p></div></aside></div></div>
+ <div class="c-row"><section class="c-pg" id="tracking" aria-labelledby="c-tr-h"><h2 class="h2s" id="c-tr-h">From the Mediterranean to the Azores</h2><p class="lead">CRAM reported her in the Gulf of Cádiz after she crossed Gibraltar, about two months after release. By <strong>25 February 2026</strong>, El Prat City Council reported that she had reached the Azores, roughly five months after her release. The update gives no exact arrival date.</p><figure class="print mapfig c-map"><a href="https://cram.org/seguimiento-tortugas-satelite/" target="_blank" rel="noopener" aria-label="Open Griselda-Pepita’s original satellite tracking map on CRAM’s website"><img src="bs/cram-tracker.webp" width="1175" height="632" loading="lazy" alt="Screenshot of CRAM’s tracking page showing Griselda-Pepita’s track from the Catalan coast through Gibraltar and into the Atlantic"></a>
+<figcaption>Original map preview from CRAM · satellite data Argos / CLS · map © OpenStreetMap contributors</figcaption></figure><div style="margin-top:22px"><a class="cta g" href="https://cram.org/seguimiento-tortugas-satelite/" target="_blank" rel="noopener"><span class="rt">Open CRAM’s interactive tracker<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div><div class="quiz c" role="group" aria-labelledby="c-qq"><div class="qin rough-k">
+ <p class="qlab"><span class="wtab pl">Quick quiz</span></p>
+ <h3 class="h3s" id="c-qq">Roughly how far did Griselda-Pepita travel along the route shown?</h3>
+ <p class="qhint">Pick a distance to check your guess.</p>
+ <div class="qch"><button type="button" aria-pressed="false">1,500 km</button><button type="button" aria-pressed="false">2,500 km</button><button type="button" data-correct aria-pressed="false">About 4,000 km</button></div>
+ <p class="qres" role="status" aria-atomic="true" data-retry="Not quite. Try another distance!" data-success="You got it!" data-answer="About 4,000 km, estimated from the route and the map scale."></p>
+</div></div>
+   <div class="c-sup" id="support"><h2 class="h2s">Help more turtles get back to sea</h2><p class="lead">Before Griselda-Pepita could cross an ocean, she spent a year in the care of people who helped her swim again. Your donation helps them do it all over again.</p><div style="margin-top:24px"><a class="cta " href="https://cram.org/ayuda/donacion/" target="_blank" rel="noopener"><span class="rt">Donate to Fundació CRAM<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div></section><div class="c-notes"><aside class="c-note n1" aria-label="Campaign objectives"><div class="in rough-k"><p class="c-nk">Campaign objectives</p><p class="t2"><strong>Awareness:</strong> help visitors understand what goes into sea turtle rescue and rehabilitation, and what tagging reveals after release. <strong>Donations:</strong> give people who connect with Griselda-Pepita’s story a direct way to support care for more turtles.</p></div></aside><aside class="c-note n2" aria-label="How to measure it"><div class="in rough-k"><p class="c-nk">How to measure it</p><p class="t2">For awareness, track story completion and tracker opens, then check understanding in a short visitor test. For donations, track clicks to CRAM’s donation page and, if CRAM can share aggregate figures, completed gifts attributed to the case-study link. Compare rates with the existing page where comparable data exists.</p></div></aside></div></div>
+</div></section>
+<aside class="wrap fnote"><p>An independent concept inspired by Fundació CRAM. The turtle images are illustrations.</p><nav aria-label="Original project sources"><ul class="src"><li><a href="https://cram.org/ca/senyora-pepita-fractura-closca/" target="_blank" rel="noopener">CRAM’s intake and treatment story</a></li><li><a href="https://cram.org/ca/griselda-vuelve-a-casa/" target="_blank" rel="noopener">CRAM’s release story</a></li><li><a href="https://cram.org/mapa-griselda-cruzado-estrecho/" target="_blank" rel="noopener">CRAM’s Gibraltar update</a></li><li><a href="https://www.elprat.cat/node/688899" target="_blank" rel="noopener">El Prat City Council’s Azores update</a></li></ul></nav></aside>
+
+</main>
+<footer class="ft ft-c" id="ft-c">
+ <div class="wrap"><div class="beach">
+  <div class="crawl" aria-hidden="true"><svg class="tr"><path class="trk2"/><path class="trk"/></svg>
+   <span class="turtle"><svg viewBox="0 0 100 120"><g class="fl" style="transform-origin:28px 40px"><path d="M30 42 6 22q-6 4-2 12l24 16z" fill="#9C7A45"/></g><g class="fl" style="transform-origin:72px 40px;animation-direction:alternate-reverse"><path d="M70 42 94 22q6 4 2 12L72 50z" fill="#9C7A45"/></g><path d="M34 86 18 104q4 5 10 1l12-14z" fill="#9C7A45"/><path d="M66 86 82 104q-4 5-10 1L60 91z" fill="#9C7A45"/><ellipse cx="50" cy="16" rx="11" ry="13" fill="#B08B52"/><circle cx="45" cy="12" r="1.8" fill="#2a1a0b"/><circle cx="55" cy="12" r="1.8" fill="#2a1a0b"/><ellipse cx="50" cy="62" rx="30" ry="36" fill="#7A4A22"/><path d="M50 30l10 10-3 14H43l-3-14zM43 54h14l4 14-11 10-11-10zM39 79l11-1 11 1-4 13-7 3-7-3z" fill="#A9682F"/><path d="M26 44l14-4 3 14-17 6zM74 44l-14-4-3 14 17 6zM24 64l15-4 4 14-14 8zM76 64l-15-4-4 14 14 8z" fill="#94592A"/></svg></span></div>
+  <div class="copy"><p class="lab"><span class="rt">Let’s do work that matters.</span></p><h2>Got something good in mind?</h2><p class="cx2">If you’re working on something that brings people together or does some good for the planet, let’s talk about it!</p>
+   <div class="acts"><a class="cta" href="https://www.linkedin.com/in/egiraud/" target="_blank" rel="noopener"><span class="rt">Find me on LinkedIn ↗</span></a><a class="cta g" href="mailto:emilie.giraud.ww@gmail.com"><span class="rt">Email me</span></a></div></div>
+ </div></div>
+ <div class="sea" aria-hidden="true">
+  <svg class="w1" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 40q60-26 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V200H0z" fill="#8FCBC0"/><path d="M0 40q60-26 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0" fill="none" stroke="#FFFCF5" stroke-width="6" opacity=".8"/></svg>
+  <svg class="w2" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 80q80-30 160 0t160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0V200H0z" fill="#4FA39C"/></svg>
+  <svg class="w3" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 110q100-34 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0V200H0z" fill="#1E5F5C"/></svg>
+ </div>
+</footer>
+
+<nav class="picker" aria-label="Case-study pages"><a href="index.html"><b>1</b><span>Sea turtle on the beach?</span></a><a href="back-to-the-sea.html" aria-current="page"><b>2</b><span>Back to the Sea</span></a><a href="comms-in-games.html"><b>3</b><span>Comms &amp; community in games</span></a></nav>
+<script src="base.js"></script>
+</body>
+</html>
