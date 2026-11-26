@@ -872,11 +872,13 @@ img { display: block; }
 /* ---------- phone layout ---------- */
 @media (max-width: 700px) {
   .hero {
-    --h: min(clamp(440px, 70svh, 600px), max(280px, 100svh - 64px));
+    /* Thomas, 26 Nov: no empty band above the tagline. The hero is as tall as she is (plus the tagline's room), not 70% of
+       the screen, and she is a little wider than the screen (106%): only her fingertips, under the labels, are cropped */
+    --h: min(calc(106vw / 1.1587 * .975 + 76px), max(280px, 100svh - 64px));
     --lf: clamp(18px, 5.2vw, 22px);
     --tf: 24px;
     /* room for the tagline above her head: 14px from the top, 4px of tilt, 46px tall, 12px gap */
-    --fh: min(80cqh, 96cqw / 1.1587, (100cqh - 76px) / .975);
+    --fh: min(106cqw / 1.1587, (100cqh - 76px) / .975);
   }
   .hero__hello { bottom: calc(var(--fh) * .975 + 12px); }
   .hero__hello-paper { padding: 10px 18px 12px; }
