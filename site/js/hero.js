@@ -21,7 +21,6 @@
 
   let side = 'none';
   let seam = 50;
-  let lastPointer = 'mouse';
 
   /* ---------- seam ---------- */
   function setSeam() {
@@ -170,14 +169,16 @@
     setSide('none');
   });
 
-  /* ---------- labels: hover (mouse), tap and keyboard (toggle) ---------- */
-  wrap.addEventListener('pointerdown', e => { lastPointer = e.pointerType; }, true);
+  /* ---------- labels: hover (mouse) previews; click, tap or keyboard shows that side, then goes to its section ----------
+     (Sprint 5, S5.10) the side shows for a moment, then the page scrolls to #experience / #wildlife: 160ms with a mouse,
+     420ms on touch screens, instantly under reduced motion. The scroll respects scroll-padding-top. */
+  const target = { gam: document.getElementById('experience'), eco: document.getElementById('wildlife') };
   for (const s of ['gam', 'eco']) {
     btn[s].addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setSide(s); });
-    btn[s].addEventListener('click', e => {
-      const toggle = e.detail === 0 || lastPointer !== 'mouse';   // keyboard or touch
-      setSide(toggle && side === s ? 'none' : s);
-      lastPointer = 'mouse';
+    btn[s].addEventListener('click', () => {
+      setSide(s);
+      const t = target[s];
+      if (t) setTimeout(() => t.scrollIntoView({ behavior: mqCalm.matches ? 'auto' : 'smooth', block: 'start' }), mqMouse.matches ? 160 : 420);
     });
   }
   wrap.addEventListener('keydown', e => { if (e.key === 'Escape') setSide('none'); });
