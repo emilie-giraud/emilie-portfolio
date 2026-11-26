@@ -24,12 +24,12 @@ A portfolio site for **Emilie Giraud**, a communications & community professiona
 - **Neutral state**: 50/50 split, no text sheet, both worlds at full colour.
 - **Papercut style**: layered cut-paper look shared by both worlds; the worlds differ by palette and subject, not by style.
 - **Phone layout**: screens up to 700px wide. The labels sit side by side at the top of the hero and the paragraph appears **under** the hero instead of on a text sheet.
-- **Neutral prompt**: the line shown under the hero on phones before anything is tapped ("Tap Gaming or Wildlife above to see that side of my story.", Sprint 4; it was "Gaming or wildlife? Pick one above."). Not Emilie's words yet, flagged for her approval.
+- **Neutral prompt**: the line shown under the hero on phones before anything is tapped ("Tap Gaming or Wildlife, or swipe the picture, to see that side of my story.", Sprint 6; Sprint 4 had "Tap Gaming or Wildlife above to see that side of my story.", and before that "Gaming or wildlife? Pick one above."). Not Emilie's words yet, flagged for her approval.
 - **Menu button / menu sheet** (v8, Sprint 5): at ≤1060px a plain round outline button with three bars (→ X) opens the **menu sheet**, a kraft sheet with a torn bottom: the places in Dela, the work rows, then the language group. It replaces the plain menu panel.
 - **Work panel**: on desktop, "Selected work ▾" in the bar opens a paper sheet headed "Selected work." (with the orange dot) holding the three **work highlights** (Sea turtle on the beach?, Back to the Sea, Community in games) as cards.
 - **Partially sticky bar**: the nav hides while you scroll down and slides back as soon as you scroll up.
 - **Language switcher / language group**: EN · FR · ES · CA, as on her current site. From v8 it's one rounded outline group at the right end of the bar (in the menu sheet on phones), with a forest **pill** that slides to the chosen language. English only for now: FR, ES and CA are greyed out until every line is translated (Thomas, 26 Nov; reconfirmed for Sprint 5). Her current site already has her own translations for most of her copy.
-- **Nav links**: only links to sections that exist, in page order. From Sprint 5: About · What I do · Experience · Wildlife · Selected work ▾ (the work panel). Purpose is left out (Thomas, 26 Nov). The **current section** is bold in the bar.
+- **Nav links**: only links to sections that exist, in page order. From Sprint 5: About · What I do · Experience · Wildlife · Selected work ▾ (the work panel; in Sprint 6 it still only opens the panel, it doesn't scroll to `#work`, Thomas). Purpose is left out (Thomas, 26 Nov). The **current section** is bold in the bar.
 - **Experience section**: the section after the Purpose banner, i.e. the gaming side of her story. Sprint 3 built the picture, the number strips and the kraft sheet; Sprint 4 turns the kraft sheet into the **trail**.
 - **Gaming tag**: the orange torn tag "Gaming" (no question mark) on the café picture; it's the Experience section's heading.
 - **Café picture**: papercut gaming café (friends on orange sofas, arcade cabinets, coffee bar). It replaced a meetup scene that looked like a classroom.
@@ -47,9 +47,18 @@ A portfolio site for **Emilie Giraud**, a communications & community professiona
 - **Category tab**: the small square sage tag at the top of a work card ("Community & engagement" etc.).
 - **Torn picture edges**: the café and Mission Beach pictures are torn out of the page at the top and bottom (no fades). The Wildlife picture's top edge is torn out of the kraft sheet above it.
 - **How I can help section** (`#what-i-do`, content.md "Expertise"): head "How I can help" / "What I’m good at.", then three **help cards** (Communications, Community, Partnerships), each with an orange **word tag** (the Purpose banner's style), a title, the text and **skill tabs** (sage, one idea each).
-- **Wildlife section** (`#wildlife`): the Mission Beach picture with the green **Wildlife tag**, the head "And then, I am passionate about / the wildlife.", the intro, then the kicker "Conservation and rehabilitation hands-on experience" heading two **wildlife cards** (Mission Beach Wildcare, CRAM): papercut illustration, **place tab** (forest) + **activity tab** (sage), org name, subtitle, text with green highlights and **pills** (rounded, with a leaf-green dot).
+- **Wildlife section** (`#wildlife`): the Mission Beach picture with the green **Wildlife tag**, the head "And then, I am passionate about / the wildlife.", the intro, then the kicker "Conservation and rehabilitation hands-on experience" heading two **wildlife cards** (Mission Beach Wildcare, CRAM): her own photo (Sprint 6; Sprint 5 used papercut illustrations), **place tab** (forest) + **activity tab** (sage), org name, subtitle, text with green highlights and **pills** (rounded, with a leaf-green dot). The CRAM photo carries the required **CRAM credit**, a small paper label "Photography © Fundació CRAM" on the photo.
 - **Card stamps**: the double-ring orange company stamps at the bottom right of a work card. They shrink, then overlap, rather than wrap.
 - **Role rail**: inside one company with several roles (Scopely), a short line with a dot per role, latest first; the latest dot is filled orange.
+- **Selected work section** (`#work`, Sprint 6): the title "Selected work." (orange title dot, no kicker), then the **Selected work bands**.
+- **Selected work bands**: the three full-width torn bands (beach, open sea, game night), one per project, each overlapping the one above by 18px: tabs, a Dela title, a line of text, a CTA to the case page, and a cluster of **prints** (cream-bordered pictures with a hard shadow and a small tilt; captions under some). No print ever covers another print's caption or a slide's text.
+- **Place tab**: a forest-filled tab for the place (e.g. "Catalan coast"), with a leaf-green shadow. Used on the wildlife cards and the beach band.
+- **Call tag**: the free-standing orange "Call 112" tag in the beach band (no print box around it), never over a slide's text.
+- **Shore**: the page bottom on every page (`#ft-c`): the sand band with a torn top, the contact copy, three drifting torn-paper waves, and the **shore turtle**. It replaces any footer: no copyright, location or "Back to top" line. Written once in `site/partials/shore.html` and copied into every page by `tools/sync_partials.mjs` (Thomas, Sprint 6).
+- **Shore turtle**: the scroll-linked paper loggerhead (a simple SVG for now, Thomas). Scrolling down walks it from the dune into the sea, under the waves; scrolling up walks it back. It always faces its direction of travel. Reduced motion: it jumps to its place, no easing or paddling, and the waves stand still.
+- **Tracks**: the rung-shaped turtle tracks, behind the beach band's prints (hidden ≤860px) and behind the shore turtle (only along the part it has walked).
+- **Swipe hint**: the "‹ Swipe ›" pill on the hero, touch devices only. It nudges sideways (not under reduced motion) and fades after the first swipe or tag tap. On phones up to 400px it sits just above the choice labels, which leave no room between them.
+- **Seam drag**: dragging or swiping the hero sideways to move the seam. The seam follows the finger; on release it settles on Gaming (past 62%), Wildlife (under 38%) or the middle. Vertical swipes still scroll the page.
 - **content.md**: `../content.md`, every word of Emilie's copy. The single source of truth for text.
 
 ## Decisions (see docs/adr)
@@ -59,4 +68,4 @@ A portfolio site for **Emilie Giraud**, a communications & community professiona
 - ADR 0004: **plain static site** (HTML/CSS/vanilla JS, self-hosted fonts, no build step).
 
 ## Out of scope for now
-The case-study pages, everything after the Wildlife section (Beyond the desk, the Selected work section, Contact), real translations, CMS. These come in later conversations.
+The case-study pages, Beyond the desk, real translations, CMS. (Selected work and the page bottom, the shore, came in Sprint 6.) These come in later conversations.
