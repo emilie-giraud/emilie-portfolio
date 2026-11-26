@@ -783,7 +783,7 @@ for (const [w, touch] of [[1440, false], [390, true]]) {
   await open(`${ORIGIN}/`, { w, h: 900, touch });
   const r = await evaluate(`(async () => {
     const out = {}; document.documentElement.style.scrollBehavior = 'auto';
-    for (const id of ['about', 'what-i-do', 'experience', 'wildlife']) {
+    for (const id of ['about', 'what-i-do', 'experience', 'wildlife', 'work']) {   // work: Sprint 6
       const s = document.getElementById(id); scrollTo(0, id === 'about' ? 0 : s.getBoundingClientRect().top + scrollY - 80); await new Promise(r => setTimeout(r, 300));
       out[id] = [...document.querySelectorAll('#nav [aria-current]')].map(a => a.dataset.section).join(',');
     } return out; })()`);

@@ -172,7 +172,7 @@ img { display: block; }
   font: 400 15px/1 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--mute); text-decoration: none; white-space: nowrap;
 }
 .nav__links > li > a:hover, .nav__work-btn:hover, .nav__work-btn[aria-expanded="true"] { color: var(--forest); }
-.nav__links > li > a[aria-current] { color: var(--forest); font-weight: 700; }   /* the current section (nav.js) */
+.nav__links > li > a[aria-current], .nav__work-btn[aria-current] { color: var(--forest); font-weight: 700; }   /* the current section (nav.js) */
 .nav__chevron { width: 10px; height: 7px; flex: none; transition: rotate .2s; }
 .nav__work-btn[aria-expanded="true"] .nav__chevron { rotate: 180deg; }
 .no-js .nav__work-item { display: none; }   /* the panel needs JS */

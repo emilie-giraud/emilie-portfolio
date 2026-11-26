@@ -102,7 +102,7 @@
   if (document.fonts) document.fonts.ready.then(slide);
 
   /* ---------- current section ---------- */
-  const ids = ['about', 'what-i-do', 'experience', 'wildlife'];
+  const ids = ['about', 'what-i-do', 'experience', 'wildlife', 'work'];   // work: Sprint 6, bolds "Selected work ▾" (it still only opens its panel)
   const sections = ids.map(id => document.getElementById(id)).filter(Boolean);
   const marked = [...nav.querySelectorAll('[data-section]')];
   let current = '';
