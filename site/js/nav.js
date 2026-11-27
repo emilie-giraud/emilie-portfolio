@@ -6,6 +6,7 @@
    - Language group: links to this page in each language (Sprint 8); the forest pill sits under the current one.
    - Current section: the link whose section top is above 35% of the window gets aria-current. On a case page (Sprint 7) there are
      no sections: 'Selected work' is marked current in the HTML, and the work card and menu row of this page get aria-current=page.
+   - The logo on the homepage scrolls back to the top (smooth); place links glide to their section (CSS scroll-behavior).
    - Partially sticky bar: hides while scrolling down, back on any scroll up, near the top, on focus; stays while a panel is open.
    Layout and motion are CSS; without this file the bar shows the links and the page reads the same. */
 (() => {
@@ -57,6 +58,17 @@
   });
   // the menu sheet and the work panel never show on the other side of the breakpoint
   matchMedia('(max-width: 1060px)').addEventListener('change', close);
+
+  /* ---------- the logo: on the page it points to (the homepage), it glides back to the top instead of reloading ---------- */
+  const logo = nav.querySelector('.nav__logo');
+  if (logo) logo.addEventListener('click', e => {
+    const to = new URL(logo.href);
+    if (to.pathname.replace(/index.html$/, '') !== location.pathname.replace(/index.html$/, '')) return;
+    e.preventDefault();
+    close();
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
 
   /* ---------- copy the email ---------- */
   const copy = nav.querySelector('.nav__copy');

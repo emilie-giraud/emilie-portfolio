@@ -115,6 +115,7 @@
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }   /* menu links glide to their section */
 body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; overflow-x: clip; }
 a { color: inherit; }
 img { display: block; }
@@ -263,18 +264,24 @@ img { display: block; }
 .nav__connect-text { margin: -4px 0 10px; font: 400 15px/1.5 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
 .nav__linkedin { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 700 15px/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); text-decoration: none; }
 .nav__linkedin svg, .nav__email > svg { width: 20px; height: 20px; flex: none; }
+.nav__linkedin .ext-arrow { width: 11px; height: 11px; margin-left: -4px; }
+/* the external-link pictogram after "Find me on LinkedIn" (nav sheet + shore button) */
+.ext-arrow { flex: none; width: 12px; height: 12px; transition: translate .2s; }
+a:hover > .ext-arrow, a:hover .ext-arrow { translate: 1.5px -1.5px; }
+@media (prefers-reduced-motion: reduce) { .ext-arrow { transition: none; } }
 .nav__email {
   position: relative; display: flex; align-items: center; gap: 8px; margin-top: 6px; padding-top: 12px;
   border-top: 3px dashed rgba(30, 58, 47, .35);
   font: 400 15px/1.3 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest);
 }
 .nav__email-address { overflow-wrap: anywhere; }
+.nav__email .nav__copy { margin-left: -4px; }   /* sits right after the address */
 /* copy: a small icon button; on success the icon turns into a check and a quiet "Copied" fades in, then both settle back */
 .nav__copy {
-  position: relative; flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin: -4px -6px -4px 0; padding: 0;
+  position: relative; flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin: 0; padding: 0;
   border: 0; border-radius: 8px; background: none; color: #4E5B52; cursor: pointer; transition: background-color .2s, color .2s;
 }
-.nav__copy::after { content: ""; position: absolute; inset: -4px; }
+.nav__copy::after { content: ""; position: absolute; inset: -8px; }   /* small visible hover box, roomy tap area */
 .nav__copy:hover { background: rgba(30, 58, 47, .08); color: var(--forest); }
 .nav__copy svg { grid-area: 1 / 1; width: 18px; height: 18px; transition: opacity .2s, transform .3s var(--ease-v8); }
 .nav__copy-ok { opacity: 0; transform: scale(.6); color: #4F7A2A; }
@@ -321,7 +328,8 @@ img { display: block; }
 .nav__row img { width: 72px; height: 52px; object-fit: cover; box-shadow: 2px 2px 0 var(--forest); }
 .nav__row-title { display: block; font: 400 16px/1.15 "Dela Gothic One", Impact, sans-serif; }
 .nav__row-kicker { display: block; margin-top: 3px; font: 700 12.5px/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; color: #4E5B52; }
-.nav__menu-lang { margin: 22px 0 0; padding-top: 18px; border-top: 3px dashed rgba(30, 58, 47, .35); }
+.nav__menu-head--work { padding-top: 18px; border-top: 3px dashed rgba(30, 58, 47, .35); }   /* the dashed line sits above Selected work */
+.nav__menu-lang { margin: 22px 0 0; }
 .nav__langs--menu { display: inline-flex; }
 .nav__langs--menu a { width: 54px; height: 40px; font-size: 14.5px; }
 .nav__langs--menu .nav__langs-pill { width: 54px; }
