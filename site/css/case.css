@@ -112,15 +112,16 @@ h2.wildlife__label, h2.experience__label { font-size: inherit; font-weight: 400;
 .case-band { position: relative; background-color: var(--bc); background-image: var(--grain); clip-path: var(--torn); }
 
 /* ---------- Sea turtle on the beach? (S7.4, A · The rollout) ---------- */
-.turtles-art { position: relative; width: min(100%, 360px); }
+.turtles-art { position: relative; width: min(100%, 330px); }
 .turtles-art .case-print { rotate: -4deg; }
+.turtles-art .case-call { bottom: 0; }
 /* "Call 112": a free orange torn tag, over the slide's picture only (never its text, which sits in its top 55%) */
 .case-call { position: absolute; z-index: 3; right: -6%; bottom: 6%; margin: 0; rotate: -7deg; filter: drop-shadow(4px 4px 0 var(--gaming-ink)); }
 .case-call span {
   display: block; padding: 14px 24px 16px; background: var(--gaming); color: var(--gaming-ink); white-space: nowrap;
   font: 400 clamp(30px, 3.4vw, 48px)/1 "Dela Gothic One", Impact, sans-serif; clip-path: var(--torn-case-call);
 }
-@media (max-width: 860px) { .turtles-art { width: min(70%, 300px); } }
+@media (max-width: 860px) { .turtles-art { width: min(64%, 260px); } }
 
 .turtles-plan { padding-bottom: clamp(64px, 7vw, 100px); }
 .turtles-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 2.6vw, 36px); margin: clamp(28px, 3vw, 40px) 0 16px; padding: 0; list-style: none; }
