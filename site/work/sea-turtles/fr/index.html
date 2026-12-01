@@ -95,7 +95,7 @@
       <h1 class="case-head__title">Une tortue marine sur la plage ?</h1>
       <p class="case-lead">Un prototype de campagne de sensibilisation pour un centre fictif de sauvetage de la faune marine sur la côte catalane. Mon bénévolat à la Fundació CRAM a inspiré ce projet indépendant.</p>
       <nav aria-label="Sections de l’étude de cas">
-        <ul class="case-chips"><li><a class="case-chip" href="#carousel">Carrousels pour les réseaux sociaux</a></li><li><a class="case-chip" href="#faq">Affiche pour les usagers de la plage</a></li><li><a class="case-chip" href="#plan">Plan de campagne en une page</a></li></ul>
+        <ul class="case-chips"><li><a class="case-chip" href="#video">Vidéo de sensibilisation</a></li><li><a class="case-chip" href="#faq">Affiche pour les usagers de la plage</a></li><li><a class="case-chip" href="#plan">Plan de campagne en une page</a></li></ul>
       </nav>
     </div>
     <!-- carousel slide 1 as a tilted print, and the free "Call 112" tag (over the slide's picture, never its text) -->
@@ -128,25 +128,17 @@
           </div></div>
 
           <div class="roll__leg"><span class="roll__node" aria-hidden="true"></span><div>
-            <h3 class="case-h3">Lancez le carrousel sur le 112.</h3>
-            <p class="case-text roll__text">Publiez-le sur Instagram et Facebook. Invitez les sauveteurs, les campings, les communes du littoral et les créateurs de contenu sur la conservation à le relayer, avec un lien vers l’affiche. Si la mairie autorise un panneau sur la plage, ajoutez-y un QR code qui permet de consulter l’affiche sur téléphone.</p>
+            <h3 class="case-h3">Lancez la vidéo sur le 112.</h3>
+            <p class="case-text roll__text">Publiez-la en Reel sur Instagram et Facebook. Invitez les sauveteurs, les campings, les communes du littoral et les créateurs de contenu sur la conservation à la relayer, avec un lien vers l’affiche. Si la mairie autorise un panneau sur la plage, ajoutez-y un QR code qui permet de consulter l’affiche sur téléphone.</p>
 
-            <section class="roll__asset" id="carousel" aria-labelledby="car-h">
-              <div class="case-group"><h2 class="wildlife__label" id="car-h"><span style="--torn: var(--torn-case-tag-5)">Carrousels pour les réseaux sociaux</span></h2></div>
-              <!-- NEEDS EMILIE APPROVAL: the carousel controls' labels "Previous", "Next", "Slide 1"–"Slide 4" (screen readers) -->
-              <div class="car">
-                <div class="car__row" tabindex="0" role="region" aria-label="Carrousels pour les réseaux sociaux">
-                  <figure class="car__slide"><img src="../../../assets/work/sw-beach-encounter-1.webp" width="800" height="1000" loading="lazy" decoding="async" alt="CÔTE CATALANE. Une tortue marine sur la plage ? APPELEZ LE 112."></figure>
-                  <figure class="car__slide"><img src="../../../assets/work/sea-turtles/beach-encounter-2.webp" width="800" height="1000" loading="lazy" decoding="async" alt="PASSEZ L’APPEL. Indiquez votre position. Donnez le nom de la plage, l’accès le plus proche ou un point sur la carte. Suivez les consignes de l’opérateur."></figure>
-                  <figure class="car__slide"><img src="../../../assets/work/sea-turtles/beach-encounter-3.webp" width="800" height="1000" loading="lazy" decoding="async" alt="LAISSEZ-LUI DE L’ESPACE. Gardez vos distances. Laissez la tortue là où elle se trouve. Ne la touchez pas et ne la remettez pas à l’eau."></figure>
-                  <figure class="car__slide"><img src="../../../assets/work/sw-beach-encounter-4.webp" width="800" height="1000" loading="lazy" decoding="async" alt="PONTE. Elle est en train de pondre ? Restez à au moins 30 mètres. Gardez le silence, éteignez les lumières et le flash, et évitez de marcher sur ses traces."></figure>
-                </div>
-                <div class="car__ui">
-                  <button class="car__btn car__prev" type="button" aria-label="Précédent"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                  <div class="car__dots"><button type="button" aria-label="Diapositive 1"></button><button type="button" aria-label="Diapositive 2"></button><button type="button" aria-label="Diapositive 3"></button><button type="button" aria-label="Diapositive 4"></button></div>
-                  <button class="car__btn car__next" type="button" aria-label="Suivant"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                </div>
-              </div>
+            <section class="roll__asset" id="video" aria-labelledby="vid-h">
+              <div class="case-group"><h2 class="wildlife__label" id="vid-h"><span style="--torn: var(--torn-case-tag-5)">Vidéo de sensibilisation</span></h2></div>
+              <figure class="vid">
+                <video controls playsinline preload="none" width="720" height="1280" poster="../../assets/work/sea-turtles/call-112-video-poster.webp" aria-describedby="vid-cap">
+                  <source src="../../../assets/work/sea-turtles/call-112-video.mp4" type="video/mp4">
+                </video>
+                <figcaption class="case-text vid__cap" id="vid-cap">Une animation en papier découpé de 30 secondes. Lors d’une promenade matinale, une femme et son chien trouvent une tortue marine sur la plage. Elle appelle le 112, partage sa position et attend à bonne distance, son chien en laisse, jusqu’à l’arrivée des secours.</figcaption>
+              </figure>
             </section>
 
             <section class="roll__asset" id="faq" aria-labelledby="poster-h">
@@ -170,7 +162,7 @@
 
           <div class="roll__leg"><span class="roll__node" aria-hidden="true"></span><div>
             <h3 class="case-h3">Poursuivez avec un carrousel sur les espèces.</h3>
-            <p class="case-text roll__text">Proposez un indice visuel pour la tortue caouanne, la tortue verte et la tortue luth. Invitez aussi ces créateurs à partager le deuxième carrousel. Renvoyez vers la section illustrée sous l’affiche pour en savoir plus. Terminez par la même consigne : si vous trouvez une tortue marine sur une plage catalane, appelez le 112, quelle que soit l’espèce.</p>
+            <p class="case-text roll__text">Proposez un indice visuel pour la tortue caouanne, la tortue verte et la tortue luth. Invitez aussi ces créateurs à partager ce carrousel de suivi. Renvoyez vers la section illustrée sous l’affiche pour en savoir plus. Terminez par la même consigne : si vous trouvez une tortue marine sur une plage catalane, appelez le 112, quelle que soit l’espèce.</p>
             <section class="roll__asset" aria-labelledby="species-h">
               <h3 class="case-h3 roll__species-h" id="species-h">Les tortues marines les plus courantes en Méditerranée</h3>
               <ul class="species">
@@ -182,7 +174,7 @@
           </div></div>
 
           <div class="roll__leg"><span class="roll__node" aria-hidden="true"></span><div class="roll__measure">
-            <div class="case-card" style="--torn: var(--torn-case-card-2)"><p class="help__word help__word--green"><span style="--torn: var(--torn-case-tag-1)">Évaluation</span></p><p class="case-text">Avant le lancement, montrez la première carte à cinq personnes pendant cinq secondes et demandez-leur ce qu’elles feraient. Révisez-la si quelqu’un ne retient pas le 112 ou pense devoir déplacer la tortue. Pendant les quatre premières semaines, suivez les enregistrements, les partages et les consultations de l’affiche par canal. Si les partenaires du sauvetage disposent de données agrégées, vérifiez si les signalements indiquent une position exploitable. Il s’agit d’indicateurs proposés pour le prototype.</p></div>
+            <div class="case-card" style="--torn: var(--torn-case-card-2)"><p class="help__word help__word--green"><span style="--torn: var(--torn-case-tag-1)">Évaluation</span></p><p class="case-text">Avant le lancement, montrez la vidéo à cinq personnes et demandez-leur ce qu’elles feraient. Révisez-la si quelqu’un ne retient pas le 112 ou pense devoir déplacer la tortue. Pendant les quatre premières semaines, suivez les enregistrements, les partages et les consultations de l’affiche par canal. Si les partenaires du sauvetage disposent de données agrégées, vérifiez si les signalements indiquent une position exploitable. Il s’agit d’indicateurs proposés pour le prototype.</p></div>
           </div></div>
         </div>
         <span class="roll__turtle" aria-hidden="true"><svg viewBox="0 0 100 120"><g class="shore__flipper" style="transform-origin: 28px 40px"><path d="M30 42 6 22q-6 4-2 12l24 16z" fill="#9C7A45"/></g><g class="shore__flipper" style="transform-origin: 72px 40px; animation-direction: alternate-reverse"><path d="M70 42 94 22q6 4 2 12L72 50z" fill="#9C7A45"/></g><path d="M34 86 18 104q4 5 10 1l12-14z" fill="#9C7A45"/><path d="M66 86 82 104q-4 5-10 1L60 91z" fill="#9C7A45"/><ellipse cx="50" cy="16" rx="11" ry="13" fill="#B08B52"/><circle cx="45" cy="12" r="1.8" fill="#2a1a0b"/><circle cx="55" cy="12" r="1.8" fill="#2a1a0b"/><ellipse cx="50" cy="62" rx="30" ry="36" fill="#7A4A22"/><path d="M50 30l10 10-3 14H43l-3-14zM43 54h14l4 14-11 10-11-10zM39 79l11-1 11 1-4 13-7 3-7-3z" fill="#A9682F"/><path d="M26 44l14-4 3 14-17 6zM74 44l-14-4-3 14 17 6zM24 64l15-4 4 14-14 8zM76 64l-15-4-4 14 14 8z" fill="#94592A"/></svg></span>

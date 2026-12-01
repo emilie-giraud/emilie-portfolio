@@ -167,32 +167,10 @@ h2.wildlife__label, h2.experience__label { font-size: inherit; font-weight: 400;
   .roll__head, .roll__leg { grid-template-columns: 28px minmax(0, 1fr); column-gap: 16px; }
 }
 
-/* carousel: a swipe row (scroll-snap); all four fit on desktop (no arrows), arrows + dots when they don't */
-.car { --cw: calc((100% - 3 * 22px) / 4); position: relative; }
-.car__row {
-  display: grid; grid-auto-flow: column; grid-auto-columns: var(--cw); column-gap: 22px; overflow-x: auto;
-  scroll-snap-type: x mandatory; padding: 6px 0 18px; scrollbar-width: none; overscroll-behavior-x: contain;
-}
-.car__row::-webkit-scrollbar { display: none; }
-.car__row > * { scroll-snap-align: start; }
-.car__slide { margin: 0; }
-.car__slide img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 5px 6px 0 rgba(0, 0, 0, .22); }
-.car__ui { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
-.no-js .car__ui, .car.is-fit .car__ui { display: none; }
-.car__btn {
-  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--forest);
-  background: var(--paper); color: var(--forest); cursor: pointer; box-shadow: 2px 2px 0 var(--forest); transition: background-color .2s, color .2s, transform .2s;
-}
-.car__btn svg { width: 10px; height: 16px; }
-.car__prev svg { rotate: 180deg; }
-.car__btn:hover:not(:disabled) { background: var(--forest); color: var(--paper); transform: translateY(-1px); }
-.car__btn:disabled { opacity: .35; cursor: default; }
-.car__dots { display: flex; gap: 8px; }
-.car__dots button { position: relative; width: 12px; height: 12px; padding: 0; border-radius: 50%; border: 2px solid var(--forest); background: transparent; cursor: pointer; }
-.car__dots button::after { content: ""; position: absolute; inset: -12px -4px; }
-.car__dots button[aria-current="true"] { background: var(--forest); }
-@media (max-width: 1060px) { .car { --cw: min(44%, 300px); } }
-@media (max-width: 860px) { .car { --cw: min(76%, 300px); } }
+/* the awareness video: a vertical (9:16) film, printed like a tilted paper card */
+.vid { margin: 0; max-width: 340px; }
+.vid video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: var(--forest); box-shadow: 7px 7px 0 var(--forest); rotate: -1deg; }
+.vid__cap { margin-top: 22px; max-width: 46ch; }
 
 /* the Beachgoer Poster, rebuilt as a paper sheet */
 .poster { max-width: 820px; filter: drop-shadow(7px 7px 0 var(--forest)); }
