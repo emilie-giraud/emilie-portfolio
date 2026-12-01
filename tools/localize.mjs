@@ -122,7 +122,7 @@ async function localize(page, lang, dict, missing) {
       if (k.text !== undefined || k.raw) continue;
       if (k.attrs) {
         let a = k.attrs;
-        a = a.replace(/(\s)(href|src|srcset|imagesrcset)="([^"]*)"/g, (m, s, n, v) => `${s}${n}="${/srcset/.test(n) ? v.split(',').map(x => { const [u, ...d] = x.trim().split(/\s+/); return [reURL(u), ...d].join(' '); }).join(', ') : reURL(v)}"`);
+        a = a.replace(/(\s)(href|src|srcset|imagesrcset|poster)="([^"]*)"/g, (m, s, n, v) => `${s}${n}="${/srcset/.test(n) ? v.split(',').map(x => { const [u, ...d] = x.trim().split(/\s+/); return [reURL(u), ...d].join(' '); }).join(', ') : reURL(v)}"`);
         a = a.replace(new RegExp(`(\\s)(${ATTRS.join('|')})="([^"]*)"`, 'g'), (m, s, n, v) => { if (!/[A-Za-zÀ-ÿ]/.test(v)) return m; const x = t('@' + norm(v.replace(/&amp;/g, '&'))); return x === undefined ? m : `${s}${n}="${x.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`; });
         if (k.tag === 'meta' && /name="description"/.test(a)) a = a.replace(/content="([^"]*)"/, (m, v) => { const x = t('@' + norm(v)); return x === undefined ? m : `content="${x.replace(/"/g, '&quot;')}"`; });
         // the language group: links to this page in each language, the current one marked

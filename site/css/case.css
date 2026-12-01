@@ -222,19 +222,20 @@ h2.wildlife__label, h2.experience__label { font-size: inherit; font-weight: 400;
 /* species cards (the homepage's wildlife card) */
 .species { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 2.6vw, 36px); margin: 0; padding: 0; list-style: none; }
 .species .wildlife__pic { aspect-ratio: 1; }
+.species__mark {
+  position: absolute; z-index: 2; top: var(--y); translate: 0 -50%; rotate: -2deg; max-width: 60%; padding: 4px 9px 5px;
+  background: var(--paper); color: var(--forest); text-align: center; font: 700 clamp(11px, 1.05vw, 14px)/1.2 "Atkinson Hyperlegible", Verdana, sans-serif;
+  box-shadow: 3px 3px 0 var(--forest);
+}
+.species__mark--r { right: 4%; }
+.species__mark--l { left: 4%; }
 .species .wildlife__card-body { padding: 22px 24px 26px; }
 .species__name { margin: 0; font: 400 clamp(21px, 1.9vw, 26px)/1.15 "Dela Gothic One", Impact, sans-serif; color: var(--forest); }
 .species__latin { margin: 4px 0 10px; font: italic 400 16px/1.4 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--mute2); }
 @media (max-width: 860px) {
   .species { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
-  .species .wildlife__card-paper { flex-direction: row; }
-  .species .wildlife__pic { flex: 0 0 38%; aspect-ratio: auto; }
-  .species .wildlife__pic img { position: absolute; inset: 0; }
-}
-@media (max-width: 420px) {
-  .species .wildlife__card-paper { flex-direction: column; }
-  .species .wildlife__pic { flex: none; aspect-ratio: 16 / 10; }
-}
+  .species__mark { font-size: clamp(12px, 3.4vw, 15px); }
+}   /* the pictures stay square on phones: the labels sit over their arrows */
 @media (max-width: 700px) { .species .wildlife__card-body { padding: 22px 24px 26px; } }   /* the prototype keeps the desktop padding (main.css trims wildlife cards on phones) */
 
 /* ---------- Back to the Sea (S7.5, C · Brief in the margin) ---------- */
