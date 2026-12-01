@@ -184,19 +184,37 @@ h2.wildlife__label, h2.experience__label { font-size: inherit; font-weight: 400;
   font: 700 16px/1 "Atkinson Hyperlegible", Verdana, sans-serif; clip-path: var(--torn-case-call);
 }
 .poster__call strong { display: block; margin-top: 4px; font: 400 clamp(40px, 4.4vw, 64px)/1 "Dela Gothic One", Impact, sans-serif; }
-.poster__ins { margin: 24px 0 0; padding: 18px 0 0; border-top: 3px dashed var(--line); }
-.poster__ins p { margin: 0; font: 400 18px/1.55 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
-.poster__ins p + p { margin-top: 6px; }
-.poster__ins strong { background: linear-gradient(transparent 58%, var(--peach) 58%); }
-.poster__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 30px; margin: 24px 0 0; }
-.poster__grid > div { padding-top: 14px; border-top: 3px solid var(--forest); }
-.poster__grid h4 { margin: 0 0 6px; font: 400 19px/1.15 "Dela Gothic One", Impact, sans-serif; color: var(--forest); }
-.poster__grid p { margin: 0; font: 400 16px/1.55 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
+.poster__scene { margin: 24px 0 0; }
+.poster__scene img { display: block; width: 100%; height: auto; box-shadow: 5px 6px 0 rgba(0, 0, 0, .18); }
+.poster__steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 28px 0 0; padding: 0; list-style: none; text-align: center; }
+.poster__steps li { counter-increment: step; }
+.poster__steps img { display: block; width: min(150px, 80%); height: auto; margin: 0 auto 10px; }
+.poster__steps h4 { margin: 0 0 6px; font: 400 clamp(19px, 1.8vw, 24px)/1.12 "Dela Gothic One", Impact, sans-serif; color: var(--forest); }
+.poster__steps h4::before {
+  content: counter(step); display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; margin-right: .4em; vertical-align: .08em;
+  border-radius: 50%; background: var(--forest); color: var(--paper); font-size: .72em;
+}
+.poster__steps p { margin: 0; font: 400 16px/1.5 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
+.poster__warn {
+  margin: 28px 0 0; padding: 14px 20px 16px; rotate: -1deg; text-align: center; background: var(--gaming); color: var(--gaming-ink);
+  font: 400 clamp(17px, 1.7vw, 22px)/1.25 "Dela Gothic One", Impact, sans-serif; box-shadow: 5px 5px 0 var(--gaming-ink);
+}
+.poster__dl { margin-top: 26px; }
+.poster__dl a { color: var(--forest); font-weight: 700; }
+.poster__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 30px; margin: 30px 0 0; }
+.poster__grid > div { padding-top: 12px; border-top: 2px dashed var(--forest); }
+.poster__grid h4 { margin: 0 0 4px; font: 400 17px/1.15 "Dela Gothic One", Impact, sans-serif; color: var(--forest); }
+.poster__grid p { margin: 0; font: 400 15px/1.5 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
 .poster__es { margin: 26px 0 0; padding: 16px 18px 18px; background-color: var(--sage); background-image: var(--grain); box-shadow: 3px 3px 0 var(--forest); }
 .poster__es h4 { margin: 0 0 6px; font: 700 16px/1.2 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
 .poster__es p { margin: 0; font: italic 400 16px/1.55 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
 @media (max-width: 560px) {
   .poster__grid { grid-template-columns: minmax(0, 1fr); }
+  .poster__steps { grid-template-columns: minmax(0, 1fr); gap: 18px; text-align: left; }
+  .poster__steps li { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 16px; align-items: center; }
+  .poster__steps img { grid-row: span 2; width: 92px; margin: 0; }
+  .poster__steps h4 { align-self: end; }
+  .poster__steps p { align-self: start; }
   .poster__top { flex-direction: column; gap: 14px; }
   .poster__call { rotate: -3deg; }
 }
