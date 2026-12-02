@@ -21,7 +21,7 @@ import { join, dirname, relative, resolve, posix } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..'), SITE = join(ROOT, 'site');
 export const LANGS = ['fr', 'es', 'ca'];
-export const PAGES = ['index.html', 'work/sea-turtles/index.html', 'work/back-to-the-sea/index.html', 'work/communications-in-games/index.html'];
+export const PAGES = ['index.html', 'work/sea-turtles/index.html', 'work/back-to-the-sea/index.html', 'work/communications-in-games/index.html', 'work/content-lab/index.html'];
 // where a page lives in a language: home → <lang>/, a case page → work/<page>/<lang>/ (as on her live site)
 export const localPath = (page, lang) => lang === 'en' ? page : page === 'index.html' ? `${lang}/index.html` : page.replace(/index\.html$/, `${lang}/index.html`);
 const mode = process.argv.includes('--check') ? 'check' : process.argv.includes('--list') ? 'list' : 'write';

@@ -296,13 +296,13 @@ a:hover > .ext-arrow, a:hover .ext-arrow { translate: 1.5px -1.5px; }
 .no-js .nav__copy { display: none; }   /* without JS the address is plain text to select */
 
 /* Selected work panel (desktop): centred, three cards on a subgrid of four rows (picture / kicker / title / link) */
-.nav__sheet--work { left: 50%; translate: -50% 0; width: min(940px, 92vw); margin-top: 12px; filter: drop-shadow(6px 6px 0 var(--forest)); }
+.nav__sheet--work { left: 50%; translate: -50% 0; width: min(1120px, 94vw); margin-top: 12px; filter: drop-shadow(6px 6px 0 var(--forest)); }
 .nav__sheet--work .nav__sheet-paper { clip-path: var(--torn-sheet-work); }
 .nav__work-head { display: flex; align-items: center; gap: 14px; margin: 2px 0 20px; }
 .nav__work-head::after { content: ""; flex: 1; border-top: 3px dashed rgba(30, 58, 47, .35); }
 .nav__work-heading { margin: 0; font: 400 24px/1.1 "Dela Gothic One", Impact, sans-serif; color: var(--forest); white-space: nowrap; }
 .nav__work-dot { display: inline-block; width: .22em; height: .22em; margin-left: .06em; border-radius: 50%; background: var(--gaming-deep); box-shadow: 2px 2px 0 var(--gaming-ink); }
-.nav__works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 22px; margin: 0; padding: 0; list-style: none; }
+.nav__works { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 22px; margin: 0; padding: 0; list-style: none; }
 .nav__works > li, .nav__work { display: grid; grid-template-rows: subgrid; row-gap: 0; align-items: start; }
 .nav__works > li { grid-row: span 4; }
 .nav__work { grid-row: 1 / -1; color: var(--forest); text-decoration: none; }
@@ -1004,6 +1004,21 @@ a:hover > .ext-arrow, a:hover .ext-arrow { translate: 1.5px -1.5px; }
 .work__cluster--sea .work__print--a { width: 72%; right: 0; top: 6%; rotate: 3deg; }
 /* game night: torn tiles (follow-up). The key image full width (16:9), two below (4:3); torn on every edge, hard brown shadow,
    no tilt, no border; captions are paper labels on the picture */
+/* Content lab (Dec 2026): the fourth band, forest, with two phone-screen prints (9:16) of the newest pieces */
+.work__band--lab { --bc: var(--forest); --ink: var(--paper); }
+.work__band--lab .work__tab { box-shadow: 2px 2px 0 var(--wildlife); }
+.work__band--lab .work__cta:hover { filter: drop-shadow(3px 3px 0 var(--wildlife)); }
+.work__band--lab .work__cta:hover span { background: var(--paper); color: var(--forest); }
+.work__band--lab .work__cta:focus-visible { outline-color: var(--paper); }
+.work__cluster--lab { height: clamp(420px, 40vw, 560px); }
+.work__cluster--lab .work__print img { aspect-ratio: 9 / 16; object-fit: cover; }
+.work__cluster--lab .work__print--a { width: 40%; left: 10%; top: 0; rotate: -4deg; }
+.work__cluster--lab .work__print--b { width: 36%; right: 6%; top: 12%; rotate: 5deg; }
+@media (max-width: 860px) {
+  .work__cluster--lab .work__print--a, .work__cluster--lab .work__print--b { width: calc(50% - 7px); }
+  .work__cluster--lab .work__print--a { rotate: -3deg; }
+  .work__cluster--lab .work__print--b { rotate: 3deg; margin-top: 22px; }
+}
 .work__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .work__tile { position: relative; margin: 0; filter: drop-shadow(5px 5px 0 var(--gaming-ink)); }
 .work__tile--key { grid-column: 1 / -1; }

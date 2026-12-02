@@ -51,7 +51,8 @@ if (document.documentElement.lang === 'en') { const l = /[?&]lang=(fr|es|ca)(?=&
       <li class="nav__work-item">
         <button class="nav__work-btn" type="button" data-panel="work" data-section="work" aria-expanded="false" aria-controls="nav-work">Selected work<svg class="nav__chevron" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <!-- NEEDS EMILIE APPROVAL: "Selected work.", the kickers and link lines, "Community in games" (for "Communications & community in games").
-             Addresses as on her live site (Sprint 7: work/sea-turtles/, work/back-to-the-sea/, work/communications-in-games/) -->
+             Addresses as on her live site (Sprint 7: work/sea-turtles/, work/back-to-the-sea/, work/communications-in-games/).
+             Content lab (Dec 2026): work/content-lab/, a growing collection, newest first. NEEDS EMILIE APPROVAL: its kicker and link line -->
         <div class="nav__sheet nav__sheet--work" id="nav-work" role="region" aria-label="Selected work">
           <div class="nav__sheet-paper">
             <div class="nav__work-head"><p class="nav__work-heading">Selected work<span class="nav__work-dot"><span class="visually-hidden">.</span></span></p></div>
@@ -59,6 +60,7 @@ if (document.documentElement.lang === 'en') { const l = /[?&]lang=(fr|es|ca)(?=&
           <li><a class="nav__work nav__work--wild" href="work/sea-turtles/"><img src="assets/work/sea-turtles/vignette.webp" width="1024" height="640" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Catalan coast</p><p class="nav__work-title">Sea turtle on the beach?</p><span class="nav__work-go">Explore the campaign ›</span></a></li>
           <li><a class="nav__work nav__work--wild" href="work/back-to-the-sea/"><img src="assets/work/eg-loggerhead-at-sea.webp" width="640" height="427" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Self-initiated portfolio project</p><p class="nav__work-title">Back to the Sea</p><span class="nav__work-go">Explore the story ›</span></a></li>
           <li><a class="nav__work nav__work--games" href="work/communications-in-games/"><img src="assets/work/eg-console-mobile.webp" width="640" height="572" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Professional case study</p><p class="nav__work-title">Community in games</p><span class="nav__work-go">Explore the case studies ›</span></a></li>
+          <li><a class="nav__work nav__work--wild" href="work/content-lab/"><img src="assets/work/content-lab/vignette.webp" width="1024" height="640" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Reels, animations and experiments</p><p class="nav__work-title">Content lab</p><span class="nav__work-go">Open the lab ›</span></a></li>
             </ul>
           </div>
         </div>
@@ -76,6 +78,7 @@ if (document.documentElement.lang === 'en') { const l = /[?&]lang=(fr|es|ca)(?=&
         <li><a class="nav__row" href="work/sea-turtles/"><img src="assets/work/sea-turtles/vignette.webp" width="1024" height="640" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Sea turtle on the beach?</span><span class="nav__row-kicker">Catalan coast</span></span></a></li>
         <li><a class="nav__row" href="work/back-to-the-sea/"><img src="assets/work/eg-loggerhead-at-sea.webp" width="640" height="427" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Back to the Sea</span><span class="nav__row-kicker">Self-initiated portfolio project</span></span></a></li>
         <li><a class="nav__row" href="work/communications-in-games/"><img src="assets/work/eg-console-mobile.webp" width="640" height="572" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Community in games</span><span class="nav__row-kicker">Professional case study</span></span></a></li>
+        <li><a class="nav__row" href="work/content-lab/"><img src="assets/work/content-lab/vignette.webp" width="1024" height="640" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Content lab</span><span class="nav__row-kicker">Reels, animations and experiments</span></span></a></li>
         </ul>
         <div class="nav__menu-lang">
           <div class="nav__langs nav__langs--menu" role="group" aria-label="Website language"><span class="nav__langs-pill" aria-hidden="true"></span><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="fr/" lang="fr" hreflang="fr" aria-label="Français">FR</a><a href="es/" lang="es" hreflang="es" aria-label="Español">ES</a><a href="ca/" lang="ca" hreflang="ca" aria-label="Català">CA</a></div>
@@ -404,6 +407,22 @@ if (document.documentElement.lang === 'en') { const l = /[?&]lang=(fr|es|ca)(?=&
             <figure class="work__tile work__tile--key"><span style="--torn: var(--torn-tile-1)"><img src="assets/work/sw-stumble-creator-program.webp" width="1000" height="563" loading="lazy" decoding="async" alt=""></span><figcaption>Creator programme · Scopely</figcaption></figure>
             <figure class="work__tile"><span style="--torn: var(--torn-tile-2)"><img src="assets/work/sw-destiny-launch.webp" width="1000" height="563" loading="lazy" decoding="async" alt=""></span><figcaption>Destiny · PlayStation</figcaption></figure>
             <figure class="work__tile"><span style="--torn: var(--torn-tile-3)"><img src="assets/work/sw-tmnt-pizza-party.webp" width="750" height="375" loading="lazy" decoding="async" alt=""></span><figcaption>Stumble Guys × TMNT</figcaption></figure>
+          </div>
+        </div>
+      </article>
+      <!-- Content lab (Dec 2026): a growing collection of her reels, animations and experiments, newest first. The prints show the newest pieces
+           as phone screens. NEEDS EMILIE APPROVAL: the tabs, "Content lab", the text, the CTA, the captions -->
+      <article class="work__band work__band--lab" style="--torn: var(--torn-band-sea)" aria-labelledby="work-lab">
+        <div class="work__in">
+          <div class="work__copy">
+            <p class="work__tabs"><span class="work__tab">Reels</span> <span class="work__tab">Animations</span> <span class="work__tab">Experiments</span></p>
+            <h3 class="work__big" id="work-lab">Content lab</h3>
+            <p class="work__text">Things I’m making and trying, from finished campaign pieces to experiments. Newest first.</p>
+            <a class="work__cta work__cta--green" href="work/content-lab/"><span style="--torn: var(--torn-sw-cta-2)">Open the lab<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+          <div class="work__cluster work__cluster--lab" aria-hidden="true">
+            <figure class="work__print work__print--a"><img src="assets/work/content-lab/print-casiopea.webp" width="480" height="854" loading="lazy" decoding="async" alt=""><figcaption>Newest · Casiopea’s release</figcaption></figure>
+            <figure class="work__print work__print--b"><img src="assets/work/sea-turtles/call-112-video-poster.webp" width="720" height="1280" loading="lazy" decoding="async" alt=""><figcaption>Call 112 · paper-cut animation</figcaption></figure>
           </div>
         </div>
       </article>
