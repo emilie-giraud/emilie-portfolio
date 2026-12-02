@@ -52,7 +52,8 @@ if (document.documentElement.lang === 'en') { const l = /[?&]lang=(fr|es|ca)(?=&
       <li class="nav__work-item">
         <button class="nav__work-btn" type="button" data-panel="work" data-section="work" aria-expanded="false" aria-controls="nav-work">Projectes destacats<svg class="nav__chevron" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <!-- NEEDS EMILIE APPROVAL: "Selected work.", the kickers and link lines, "Community in games" (for "Communications & community in games").
-             Addresses as on her live site (Sprint 7: work/sea-turtles/, work/back-to-the-sea/, work/communications-in-games/) -->
+             Addresses as on her live site (Sprint 7: work/sea-turtles/, work/back-to-the-sea/, work/communications-in-games/).
+             Content lab (Dec 2026): work/content-lab/, a growing collection, newest first. NEEDS EMILIE APPROVAL: its kicker and link line -->
         <div class="nav__sheet nav__sheet--work" id="nav-work" role="region" aria-label="Projectes destacats">
           <div class="nav__sheet-paper">
             <div class="nav__work-head"><p class="nav__work-heading">Projectes destacats<span class="nav__work-dot"><span class="visually-hidden">.</span></span></p></div>
@@ -60,6 +61,7 @@ if (document.documentElement.lang === 'en') { const l = /[?&]lang=(fr|es|ca)(?=&
           <li><a class="nav__work nav__work--wild" href="../work/sea-turtles/ca/"><img src="../assets/work/sea-turtles/vignette.webp" width="1024" height="640" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Costa catalana</p><p class="nav__work-title">Una tortuga marina a la platja?</p><span class="nav__work-go">Veure la campanya ›</span></a></li>
           <li><a class="nav__work nav__work--wild" href="../work/back-to-the-sea/ca/"><img src="../assets/work/eg-loggerhead-at-sea.webp" width="640" height="427" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Projecte personal</p><p class="nav__work-title">Tornada al mar</p><span class="nav__work-go">Descobreix la seva història ›</span></a></li>
           <li><a class="nav__work nav__work--games" href="../work/communications-in-games/ca/"><img src="../assets/work/eg-console-mobile.webp" width="640" height="572" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Projecte professional</p><p class="nav__work-title">Comunitats i videojocs</p><span class="nav__work-go">Veure els casos ›</span></a></li>
+          <li><a class="nav__work nav__work--wild" href="../work/content-lab/ca/"><img src="../assets/work/content-lab/vignette.webp" width="1024" height="640" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Reels, animacions i experiments</p><p class="nav__work-title">Laboratori de continguts</p><span class="nav__work-go">Entrar al laboratori ›</span></a></li>
             </ul>
           </div>
         </div>
@@ -77,6 +79,7 @@ if (document.documentElement.lang === 'en') { const l = /[?&]lang=(fr|es|ca)(?=&
         <li><a class="nav__row" href="../work/sea-turtles/ca/"><img src="../assets/work/sea-turtles/vignette.webp" width="1024" height="640" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Una tortuga marina a la platja?</span><span class="nav__row-kicker">Costa catalana</span></span></a></li>
         <li><a class="nav__row" href="../work/back-to-the-sea/ca/"><img src="../assets/work/eg-loggerhead-at-sea.webp" width="640" height="427" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Tornada al mar</span><span class="nav__row-kicker">Projecte personal</span></span></a></li>
         <li><a class="nav__row" href="../work/communications-in-games/ca/"><img src="../assets/work/eg-console-mobile.webp" width="640" height="572" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Comunitats i videojocs</span><span class="nav__row-kicker">Projecte professional</span></span></a></li>
+        <li><a class="nav__row" href="../work/content-lab/ca/"><img src="../assets/work/content-lab/vignette.webp" width="1024" height="640" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Laboratori de continguts</span><span class="nav__row-kicker">Reels, animacions i experiments</span></span></a></li>
         </ul>
         <div class="nav__menu-lang">
           <div class="nav__langs nav__langs--menu" role="group" aria-label="Llengua del web"><span class="nav__langs-pill" aria-hidden="true"></span><a href="../" lang="en" hreflang="en" aria-label="English">EN</a><a href="../fr/" lang="fr" hreflang="fr" aria-label="Français">FR</a><a href="../es/" lang="es" hreflang="es" aria-label="Español">ES</a><a href="./" lang="ca" hreflang="ca" aria-label="Català" aria-current="true">CA</a></div>
@@ -405,6 +408,22 @@ if (document.documentElement.lang === 'en') { const l = /[?&]lang=(fr|es|ca)(?=&
             <figure class="work__tile work__tile--key"><span style="--torn: var(--torn-tile-1)"><img src="../assets/work/sw-stumble-creator-program.webp" width="1000" height="563" loading="lazy" decoding="async" alt=""></span><figcaption>Programa de creadors · Scopely</figcaption></figure>
             <figure class="work__tile"><span style="--torn: var(--torn-tile-2)"><img src="../assets/work/sw-destiny-launch.webp" width="1000" height="563" loading="lazy" decoding="async" alt=""></span><figcaption>Destiny · PlayStation</figcaption></figure>
             <figure class="work__tile"><span style="--torn: var(--torn-tile-3)"><img src="../assets/work/sw-tmnt-pizza-party.webp" width="750" height="375" loading="lazy" decoding="async" alt=""></span><figcaption>Stumble Guys × TMNT</figcaption></figure>
+          </div>
+        </div>
+      </article>
+      <!-- Content lab (Dec 2026): a growing collection of her reels, animations and experiments, newest first. The prints show the newest pieces
+           as phone screens. NEEDS EMILIE APPROVAL: the tabs, "Content lab", the text, the CTA, the captions -->
+      <article class="work__band work__band--lab" style="--torn: var(--torn-band-sea)" aria-labelledby="work-lab">
+        <div class="work__in">
+          <div class="work__copy">
+            <p class="work__tabs"><span class="work__tab">Reels</span> <span class="work__tab">Animacions</span> <span class="work__tab">Experiments</span></p>
+            <h3 class="work__big" id="work-lab">Laboratori de continguts</h3>
+            <p class="work__text">El que creo i el que provo, des de peces de campanya acabades fins a experiments. El més recent primer.</p>
+            <a class="work__cta work__cta--green" href="../work/content-lab/ca/"><span style="--torn: var(--torn-sw-cta-2)">Entrar al laboratori<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+          <div class="work__cluster work__cluster--lab" aria-hidden="true">
+            <figure class="work__print work__print--a"><img src="../assets/work/content-lab/print-casiopea.webp" width="480" height="854" loading="lazy" decoding="async" alt=""><figcaption>Novetat · L’alliberament de la Casiopea</figcaption></figure>
+            <figure class="work__print work__print--b"><img src="../assets/work/sea-turtles/call-112-video-poster.webp" width="720" height="1280" loading="lazy" decoding="async" alt=""><figcaption>Truca al 112 · animació de paper retallat</figcaption></figure>
           </div>
         </div>
       </article>

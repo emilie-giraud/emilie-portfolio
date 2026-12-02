@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 export const LANGS = ['en', 'fr', 'es', 'ca'];
-const PAGES = [['home', ''], ['turtles', 'work/sea-turtles/'], ['sea', 'work/back-to-the-sea/'], ['games', 'work/communications-in-games/']];
+const PAGES = [['home', ''], ['turtles', 'work/sea-turtles/'], ['sea', 'work/back-to-the-sea/'], ['games', 'work/communications-in-games/'], ['lab', 'work/content-lab/']];
 const url = (path, l) => l === 'en' ? path : path ? `${path}${l}/` : `${l}/`;
 const WIDTHS = [1440, 1280, 1060, 1000, 860, 768, 700, 430, 390, 360];
 const LOADALL = `(async () => { for (const i of document.querySelectorAll('img')) { i.loading = 'eager'; if (!i.complete) await new Promise(r => { i.onload = i.onerror = r; }); } return true; })()`;

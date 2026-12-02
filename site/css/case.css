@@ -389,3 +389,28 @@ h2.wildlife__label, h2.experience__label { font-size: inherit; font-weight: 400;
   .quiz__choices button, .case-back svg { transition: none !important; }
   .car__row { scroll-behavior: auto; }
 }
+
+/* ---------- Content lab (Dec 2026): a growing list of pieces, newest first ---------- */
+.lab-art { width: min(100%, 300px); }
+.lab-art .case-print { rotate: 3deg; }
+.lab-art .case-print img { aspect-ratio: 9 / 16; object-fit: cover; }
+@media (max-width: 860px) { .lab-art { width: min(56%, 230px); } }
+.lab-band { --bc: var(--sand); padding: clamp(64px, 7vw, 100px) 0 clamp(72px, 8vw, 110px); }
+.lab__list { display: grid; gap: clamp(48px, 6vw, 80px); margin: clamp(28px, 3vw, 44px) 0 0; padding: 0; list-style: none; }
+.lab__item { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.lab__vid { max-width: 300px; }
+.lab__item:nth-child(even) .lab__vid video { rotate: 1deg; }
+.lab__body { max-width: 62ch; }
+.lab__date { align-self: center; margin-left: 4px; font: 700 14px/1 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--mute2); }
+.lab__title { margin: 16px 0 12px; font: 400 clamp(26px, 2.8vw, 40px)/1.05 "Dela Gothic One", Impact, sans-serif; color: var(--forest); text-wrap: balance; }
+.lab__notes { display: grid; gap: 10px; margin: 20px 0 0; padding: 18px 20px; background: var(--print); box-shadow: 5px 5px 0 var(--forest); }
+.lab__notes div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px; }
+.lab__notes dt { font: 700 15px/1.55 "Atkinson Hyperlegible", Verdana, sans-serif; color: #4F7A2A; }
+.lab__notes dd { margin: 0; font: 400 16px/1.55 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
+.lab__body .work__cta { margin-top: 26px; }
+@media (max-width: 760px) {
+  .lab__item { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .lab__vid { width: min(78%, 300px); }
+  .lab__body { justify-self: stretch; }
+  .lab__notes div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
