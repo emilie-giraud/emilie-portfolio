@@ -414,3 +414,13 @@ h2.wildlife__label, h2.experience__label { font-size: inherit; font-weight: 400;
   .lab__body { justify-self: stretch; }
   .lab__notes div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
+/* a picture set instead of a video (Poil de Maître, Dec 2026): poster + mockup side by side, the wide illustration under them */
+@media (min-width: 761px) { .lab__item--set { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); } }
+.lab__set { display: grid; grid-template-columns: 1.38fr 1fr; gap: 18px 16px; align-items: end; }
+.lab__shot { display: block; padding: 6px; transition: translate .2s; }
+.lab__shot:hover, .lab__shot:focus-visible { translate: 0 -3px; }
+.lab__shot--poster { rotate: -2deg; }
+.lab__shot--mockup { rotate: 2.5deg; }
+.lab__shot--wide { grid-column: 1 / -1; rotate: -1deg; }
+@media (max-width: 860px) { .lab__set { width: min(100%, 460px); } }
+@media (prefers-reduced-motion: reduce) { .lab__shot { transition: none; } .lab__shot:hover { translate: none; } }
