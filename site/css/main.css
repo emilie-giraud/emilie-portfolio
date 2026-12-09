@@ -962,6 +962,13 @@ a:hover > .ext-arrow, a:hover .ext-arrow { translate: 1.5px -1.5px; }
 .work__band--sea .work__tab { box-shadow: 2px 2px 0 var(--wildlife); }
 .work__tab--orange { background-color: #F6D3BE; box-shadow: 2px 2px 0 var(--gaming-ink); color: var(--gaming-ink); }
 .work__big { margin: 16px 0 0; font: 400 clamp(40px, 5.2vw, 76px)/1 "Dela Gothic One", Impact, sans-serif; color: var(--ink); text-wrap: balance; }
+/* translated titles: the longest single word must fit the column (FR "communautés" is 9.4em wide in Dela, ES "Comunicación" 8.5em,
+   CA "comunitats" 7.8em; "Comms & community" never needs it) */
+.work__copy { container-type: inline-size; }
+:root:lang(fr) { --big-em: 9.6; }
+:root:lang(es) { --big-em: 8.7; }
+:root:lang(ca) { --big-em: 8; }
+:root:not(:lang(en)) .work__big { font-size: min(clamp(40px, 5.2vw, 76px), 100cqi / var(--big-em, 9.6)); }
 .work__text { max-width: 46ch; margin: 12px 0 0; font: 400 19px/1.6 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--ink); }
 .work__text strong { font-weight: 700; }
 /* CTAs: the torn button of the Trail's cards, green on the beach and the open sea, paper on game night */
