@@ -371,14 +371,14 @@ a:hover > .ext-arrow, a:hover .ext-arrow { translate: 1.5px -1.5px; }
      Figure height: 80% of the hero. When space gets tight, the labels first slide inwards
      over her hands (down to 0.3 figure-widths from the centre, i.e. covering hand and wrist);
      only then does she shrink. --lw = widest label, measured.
-     Last term: room for the tagline above her head (see .hero__hello). Her hair starts 2.5%
-     down the figure, so her head top is 100cqh - .975 * --fh; the tagline sits 22px above it,
+     Last term: room for the tagline above her head (see .hero__hello). Her hair starts 5.2%
+     down the figure, so her head top is 100cqh - .948 * --fh; the tagline sits 22px above it,
      is --tf + 31px tall, its -2deg tilt adds about .14 * --tf + 1px above, and its top stays
      at least 14px under the hero's top edge. */
   --lf: clamp(26px, 2.7vw, 38px);
   --lw: calc(var(--lf) * 5.4 + 66px);   /* widest label ("Gaming?", tilted), measured: 60px padding + text */
   --tf: clamp(26px, 2.9vw, 42px);       /* tagline font size */
-  --fh: min(80cqh, 96cqw / 1.1587, (50cqw - var(--lw) - 12px) / .3 / 1.1587, (100cqh - 68px - 1.14 * var(--tf)) / .975);
+  --fh: min(80cqh, 96cqw / 1.1587, (50cqw - var(--lw) - 12px) / .3 / 1.1587, (100cqh - 68px - 1.14 * var(--tf)) / .948);
   --fw: calc(var(--fh) * 1.1587);
   position: relative;
   height: var(--h);
@@ -420,7 +420,7 @@ a:hover > .ext-arrow, a:hover .ext-arrow { translate: 1.5px -1.5px; }
 /* ---------- tagline "Hi, I'm Emilie!": torn paper tag centred above her head ---------- */
 .hero__hello {
   position: absolute; z-index: 4; left: 50%; margin: 0;
-  bottom: calc(var(--fh) * .975 + 22px);
+  bottom: calc(var(--fh) * .948 + 22px);
   transform: translateX(-50%);
   translate: calc(var(--mx) * 10px * var(--pa)) calc((var(--my) + 1) * 3px * var(--pa));   /* moves with her */
   filter: drop-shadow(5px 4px 0 var(--forest));
@@ -1135,15 +1135,15 @@ a:hover > .ext-arrow, a:hover .ext-arrow { translate: 1.5px -1.5px; }
   .hero {
     /* Thomas, 26 Nov: no empty band above the tagline. The hero is as tall as she is (plus the tagline's room), not 70% of
        the screen, and she is a little wider than the screen (106%): only her fingertips, under the labels, are cropped */
-    --h: min(calc(106vw / 1.1587 * .975 + 76px), max(280px, 100svh - 64px));
+    --h: min(calc(106vw / 1.1587 * .948 + 76px), max(280px, 100svh - 64px));
     --lf: clamp(18px, 5.2vw, 22px);
     --tf: 24px;
     /* room for the tagline above her head: 14px from the top, 4px of tilt, 46px tall, 12px gap */
-    --fh: min(106cqw / 1.1587, (100cqh - 76px) / .975);
+    --fh: min(106cqw / 1.1587, (100cqh - 76px) / .948);
   }
   /* the backgrounds lose some ceiling and sky instead (Thomas): taller than the hero, anchored at the bottom */
   .world__bg { inset: auto 0 0; height: 122%; object-position: 50% 100%; }
-  .hero__hello { bottom: calc(var(--fh) * .975 + 12px); }
+  .hero__hello { bottom: calc(var(--fh) * .948 + 12px); }
   .hero__hello-paper { padding: 10px 18px 12px; }
   /* labels side by side at her hands, near the bottom (Thomas, 25 Nov): too wide for her
      fingertips on a phone, so they sit over her hands, clear of the bottom edge */
