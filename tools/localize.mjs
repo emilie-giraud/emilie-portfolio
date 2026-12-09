@@ -21,6 +21,7 @@ import { join, dirname, relative, resolve, posix } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..'), SITE = join(ROOT, 'site');
 export const LANGS = ['fr', 'es', 'ca'];
+const LOCALES = { en: 'en_GB', fr: 'fr_FR', es: 'es_ES', ca: 'ca_ES' };   // og:locale
 export const PAGES = ['index.html', 'work/sea-turtles/index.html', 'work/back-to-the-sea/index.html', 'work/communications-in-games/index.html', 'work/content-lab/index.html'];
 // where a page lives in a language: home → <lang>/, a case page → work/<page>/<lang>/ (as on her live site)
 export const localPath = (page, lang) => lang === 'en' ? page : page === 'index.html' ? `${lang}/index.html` : page.replace(/index\.html$/, `${lang}/index.html`);
@@ -125,6 +126,20 @@ async function localize(page, lang, dict, missing) {
         a = a.replace(/(\s)(href|src|srcset|imagesrcset|poster)="([^"]*)"/g, (m, s, n, v) => `${s}${n}="${/srcset/.test(n) ? v.split(',').map(x => { const [u, ...d] = x.trim().split(/\s+/); return [reURL(u), ...d].join(' '); }).join(', ') : reURL(v)}"`);
         a = a.replace(new RegExp(`(\\s)(${ATTRS.join('|')})="([^"]*)"`, 'g'), (m, s, n, v) => { if (!/[A-Za-zÀ-ÿ]/.test(v)) return m; const x = t('@' + norm(v.replace(/&amp;/g, '&'))); return x === undefined ? m : `${s}${n}="${x.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`; });
         if (k.tag === 'meta' && /name="description"/.test(a)) a = a.replace(/content="([^"]*)"/, (m, v) => { const x = t('@' + norm(v)); return x === undefined ? m : `content="${x.replace(/"/g, '&quot;')}"`; });
+        // link previews (Open Graph): the same title and description as the page's <title> and meta description,
+        // this page's address in that language, the picture in that language when there is one (home-fr.jpg…), and the locale
+        if (k.tag === 'meta' && /property="og:/.test(a)) {
+          const prop = a.match(/property="og:([^"]+)"/)[1];
+          a = a.replace(/content="([^"]*)"/, (m, v) => {
+            if (prop === 'title') { const x = t(norm(v)); return x === undefined ? m : `content="${x.replace(/"/g, '&quot;')}"`; }
+            if (prop === 'description') { const x = t('@' + norm(v)); return x === undefined ? m : `content="${x.replace(/"/g, '&quot;')}"`; }
+            if (prop === 'url') return `content="${v.match(/^https:\/\/[^/]+\//)[0]}${posix.dirname(localPath(page, lang))}/"`;
+            if (prop === 'image') { const there = v.replace(/-en\.jpg$/, `-${lang}.jpg`); return existsSync(join(SITE, there.replace(/^https:\/\/[^/]+\//, ''))) ? `content="${there}"` : m; }
+            if (prop === 'locale') return `content="${LOCALES[lang]}"`;
+            if (prop === 'locale:alternate') return v === LOCALES[lang] ? `content="${LOCALES.en}"` : m;   // the other three
+            return m;
+          });
+        }
         // the language group: links to this page in each language, the current one marked
         // and the <link rel="alternate" hreflang> in the head: this same page in that language
         if (/hreflang="/.test(a)) {
