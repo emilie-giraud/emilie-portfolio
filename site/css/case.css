@@ -414,3 +414,36 @@ h2.wildlife__label, h2.experience__label { font-size: inherit; font-weight: 400;
   .lab__body { justify-self: stretch; }
   .lab__notes div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
+
+/* ---------- Naxos Wild Crew (Dec 2026): a strategy proposal, high level ---------- */
+.nwc-art { width: min(100%, 520px); }
+.nwc-art .case-print { rotate: 2deg; }
+@media (max-width: 860px) { .nwc-art { width: min(92%, 460px); } }
+.nwc-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 0; }
+.nwc-sec { padding-bottom: clamp(56px, 6vw, 88px); }
+.nwc-last { padding-bottom: clamp(72px, 8vw, 110px); }
+.nwc-intro { max-width: 62ch; margin-top: 18px; }
+.nwc-cards { display: grid; gap: 28px clamp(24px, 2.6vw, 36px); margin: clamp(24px, 3vw, 36px) 0 0; padding: 0; list-style: none; }
+.nwc-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nwc-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nwc-cards > * { filter: drop-shadow(6px 6px 0 var(--wildlife)); }
+.nwc-cards > :nth-child(2) { filter: drop-shadow(6px 6px 0 var(--forest)); }
+.nwc-cards .case-card { height: 100%; padding: 26px 28px 30px; }
+.nwc-cards .help__word + .case-text, .nwc-cards .case-h3 + .case-text { margin-top: 14px; }
+.nwc-num { margin: 0 0 6px; font: 400 clamp(40px, 4.4vw, 60px)/1 "Dela Gothic One", Impact, sans-serif; color: var(--forest); }
+.nwc-insight { --bc: var(--forest); padding: clamp(80px, 8vw, 120px) 0 clamp(88px, 9vw, 130px); margin-bottom: clamp(56px, 6vw, 88px); }
+.nwc-quote { max-width: 22ch; margin: 26px 0 0; font: 400 clamp(32px, 4vw, 58px)/1.08 "Dela Gothic One", Impact, sans-serif; color: var(--paper); text-wrap: balance; }
+.nwc-insight__text { max-width: 62ch; margin-top: 22px; color: var(--paper); }
+.nwc-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(32px, 4vw, 64px); margin-top: clamp(24px, 3vw, 36px); }
+.nwc-list { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.nwc-list li { position: relative; padding-left: 22px; font: 400 17px/1.55 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--forest); }
+.nwc-list li::before { content: ""; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--wildlife); box-shadow: 1px 1px 0 var(--forest); }
+.nwc-list strong { font-weight: 700; }
+.nwc-channels { max-width: 70ch; margin-top: 28px; padding: 18px 20px; background: var(--print); box-shadow: 5px 5px 0 var(--forest); }
+.nwc-message { --bc: var(--sand); padding: clamp(80px, 8vw, 120px) 0 clamp(88px, 9vw, 130px); margin-bottom: clamp(56px, 6vw, 88px); }
+.nwc-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(24px, 2.6vw, 36px); margin-top: clamp(36px, 4vw, 52px); }
+.nwc-line { margin: 0; font: 400 clamp(21px, 2vw, 28px)/1.2 "Dela Gothic One", Impact, sans-serif; color: var(--forest); text-wrap: balance; }
+.nwc-note { margin: 18px 0 0; font: 700 14px/1.4 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--mute2); }
+@media (max-width: 860px) {
+  .nwc-cards--3, .nwc-cards--2, .nwc-split, .nwc-lines { grid-template-columns: minmax(0, 1fr); }
+}

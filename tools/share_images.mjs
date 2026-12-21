@@ -16,6 +16,7 @@ const CASES = {   // page → its picture, and which part of it to keep when cro
   'back-to-the-sea': ['work/back-to-the-sea/release-illustration-1200.webp', '50% 55%'],
   'communications-in-games': ['work/eg-console-mobile.webp', '50% 50%'],
   'content-lab': ['work/content-lab/vignette.webp', '50% 50%'],
+  'naxos-wild-crew': ['work/naxos-wild-crew/cover.webp', '50% 50%'],   // the deck's cover (English text in it, the same in every language)
 };
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' };
 const server = createServer(async (req, res) => {
