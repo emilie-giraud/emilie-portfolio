@@ -63,12 +63,14 @@ if (document.documentElement.lang === 'en') { const l = /[?&]lang=(fr|es|ca)(?=&
         <button class="nav__work-btn" type="button" data-panel="work" data-section="work" aria-expanded="false" aria-controls="nav-work">Projets choisis<svg class="nav__chevron" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <!-- NEEDS EMILIE APPROVAL: "Selected work.", the kickers and link lines, "Community in games" (for "Communications & community in games").
              Addresses as on her live site (Sprint 7: work/sea-turtles/, work/back-to-the-sea/, work/communications-in-games/).
-             Content lab (Dec 2026): work/content-lab/, a growing collection, newest first. NEEDS EMILIE APPROVAL: its kicker and link line -->
+             Content lab (Dec 2026): work/content-lab/, a growing collection, newest first. NEEDS EMILIE APPROVAL: its kicker and link line.
+             Naxos Wild Crew (Dec 2026): work/naxos-wild-crew/, a strategy proposal. NEEDS EMILIE APPROVAL: its kicker and link line -->
         <div class="nav__sheet nav__sheet--work" id="nav-work" role="region" aria-label="Projets choisis">
           <div class="nav__sheet-paper">
             <div class="nav__work-head"><p class="nav__work-heading">Projets choisis<span class="nav__work-dot"><span class="visually-hidden">.</span></span></p></div>
             <ul class="nav__works">
           <li><a class="nav__work nav__work--wild" href="../work/sea-turtles/fr/"><img src="../assets/work/sea-turtles/vignette.webp" width="1024" height="640" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Côte catalane</p><p class="nav__work-title">Une tortue marine sur la plage ?</p><span class="nav__work-go">Découvrir la campagne ›</span></a></li>
+          <li><a class="nav__work nav__work--wild" href="../work/naxos-wild-crew/fr/"><img src="../assets/work/naxos-wild-crew/vignette.webp" width="800" height="450" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Proposition de stratégie</p><p class="nav__work-title">Naxos Wild Crew</p><span class="nav__work-go">Découvrir la stratégie ›</span></a></li>
           <li><a class="nav__work nav__work--wild" href="../work/back-to-the-sea/fr/"><img src="../assets/work/eg-loggerhead-at-sea.webp" width="640" height="427" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Projet personnel</p><p class="nav__work-title">Retour à la mer</p><span class="nav__work-go">Découvrir son histoire ›</span></a></li>
           <li><a class="nav__work nav__work--games" href="../work/communications-in-games/fr/"><img src="../assets/work/eg-console-mobile.webp" width="640" height="572" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Projet professionnel</p><p class="nav__work-title">Communautés et jeu vidéo</p><span class="nav__work-go">Découvrir les études de cas ›</span></a></li>
           <li><a class="nav__work nav__work--wild" href="../work/content-lab/fr/"><img src="../assets/work/content-lab/vignette.webp" width="1024" height="640" loading="lazy" decoding="async" alt=""><p class="nav__work-kicker">Reels, animations et expérimentations</p><p class="nav__work-title">Labo de contenu</p><span class="nav__work-go">Entrer dans le labo ›</span></a></li>
@@ -87,6 +89,7 @@ if (document.documentElement.lang === 'en') { const l = /[?&]lang=(fr|es|ca)(?=&
         <p class="nav__menu-head nav__menu-head--work">Projets choisis</p>
         <ul class="nav__rows">
         <li><a class="nav__row" href="../work/sea-turtles/fr/"><img src="../assets/work/sea-turtles/vignette.webp" width="1024" height="640" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Une tortue marine sur la plage ?</span><span class="nav__row-kicker">Côte catalane</span></span></a></li>
+        <li><a class="nav__row" href="../work/naxos-wild-crew/fr/"><img src="../assets/work/naxos-wild-crew/vignette.webp" width="800" height="450" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Naxos Wild Crew</span><span class="nav__row-kicker">Proposition de stratégie</span></span></a></li>
         <li><a class="nav__row" href="../work/back-to-the-sea/fr/"><img src="../assets/work/eg-loggerhead-at-sea.webp" width="640" height="427" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Retour à la mer</span><span class="nav__row-kicker">Projet personnel</span></span></a></li>
         <li><a class="nav__row" href="../work/communications-in-games/fr/"><img src="../assets/work/eg-console-mobile.webp" width="640" height="572" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Communautés et jeu vidéo</span><span class="nav__row-kicker">Projet professionnel</span></span></a></li>
         <li><a class="nav__row" href="../work/content-lab/fr/"><img src="../assets/work/content-lab/vignette.webp" width="1024" height="640" loading="lazy" decoding="async" alt=""><span><span class="nav__row-title">Labo de contenu</span><span class="nav__row-kicker">Reels, animations et expérimentations</span></span></a></li>
@@ -402,6 +405,21 @@ if (document.documentElement.lang === 'en') { const l = /[?&]lang=(fr|es|ca)(?=&
           </div>
           <div class="work__cluster work__cluster--sea" aria-hidden="true">
             <figure class="work__print work__print--a"><img src="../assets/work/sw-release-illustration.webp" width="1000" height="667" loading="lazy" decoding="async" alt=""><figcaption>Remise à l’eau le 22 septembre 2025</figcaption></figure>
+          </div>
+        </div>
+      </article>
+      <!-- Naxos Wild Crew (Dec 2026): her volunteer recruitment strategy for Naxos Wildlife Protection, shown as a proposal.
+           NEEDS EMILIE APPROVAL: the tabs, the text, the CTA, the caption -->
+      <article class="work__band work__band--naxos" style="--torn: var(--torn-band-beach)" aria-labelledby="work-naxos">
+        <div class="work__in">
+          <div class="work__copy">
+            <p class="work__tabs"><span class="work__tab work__tab--place">Naxos, Grèce</span> <span class="work__tab work__tab--orange">Proposition de stratégie</span></p>
+            <h3 class="work__big" id="work-naxos">Naxos Wild Crew</h3>
+            <p class="work__text">Comment trouver des bénévoles locaux là où le bénévolat ne fait pas partie de la vie locale ? Une stratégie de recrutement que j’ai proposée à Naxos Wildlife Protection.</p>
+            <a class="work__cta work__cta--green" href="../work/naxos-wild-crew/fr/"><span style="--torn: var(--torn-sw-cta-1)">Découvrir la stratégie<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+          <div class="work__cluster work__cluster--sea work__cluster--naxos" aria-hidden="true">
+            <figure class="work__print work__print--a"><img src="../assets/work/naxos-wild-crew/cover.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""><figcaption>Proposition · décembre 2026</figcaption></figure>
           </div>
         </div>
       </article>
