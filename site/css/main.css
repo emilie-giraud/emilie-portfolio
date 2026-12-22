@@ -915,6 +915,16 @@ a:hover > .ext-arrow, a:hover .ext-arrow { translate: 1.5px -1.5px; }
   content: ""; display: inline-block; vertical-align: middle; width: 10px; height: 10px; margin-right: 8px; transform: translateY(-.5px);
   border-radius: 50%; background: var(--wildlife); box-shadow: 1px 1px 0 var(--forest);
 }
+/* three cards (Naxos Wildlife Protection added Dec 2026): side by side on desktop; between 861 and 1060px the third spans the row with a wider picture */
+@media (min-width: 1061px) { .wildlife__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 861px) and (max-width: 1060px) {
+  .wildlife__cards > li:nth-child(3) { grid-column: 1 / -1; }
+  .wildlife__cards > li:nth-child(3) .wildlife__pic { aspect-ratio: 16 / 7; }
+}
+.wildlife__tabs span { padding-block: 4px 5px; line-height: 1.2; }   /* a long activity tab can wrap in the three-card row */
+.wildlife__credit--right { left: auto; right: 12px; }   /* keeps the NWP logo (bottom left of their photo) visible */
+.wildlife__link { color: inherit; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.wildlife__link:hover { text-decoration-color: var(--wildlife); }
 @media (max-width: 860px) {
   .wildlife__cards { grid-template-columns: minmax(0, 1fr); }
 }
